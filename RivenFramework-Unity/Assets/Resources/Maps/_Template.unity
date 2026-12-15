@@ -974,7 +974,7 @@ GameObject:
   - component: {fileID: 1121858485}
   - component: {fileID: 1121858484}
   m_Layer: 0
-  m_Name: Camera
+  m_Name: Placeholder Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1568,7 +1568,7 @@ GameObject:
   - component: {fileID: 1503276194}
   - component: {fileID: 1503276193}
   m_Layer: 0
-  m_Name: Square
+  m_Name: Placeholder Enemies
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1687,7 +1687,7 @@ GameObject:
   - component: {fileID: 1658673443}
   - component: {fileID: 1658673442}
   m_Layer: 0
-  m_Name: Square (1)
+  m_Name: Placeholder Party
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

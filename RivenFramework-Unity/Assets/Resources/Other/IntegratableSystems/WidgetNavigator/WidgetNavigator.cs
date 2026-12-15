@@ -35,6 +35,13 @@ public class WidgetNavigator : MonoBehaviour
     [SerializeField] private bool hideIndicatorOnInactive;
 
     [SerializeField] private bool resetSelectedOnInactive;
+    
+    [Tooltip("How far a direction has to be pushed to register an input")]
+    [SerializeField] private float inputThreshold = 0.5f;
+    [Tooltip("How long an input can be held before it repeats")]
+    [SerializeField] private float repeatDelay = 0.4f;
+    [Tooltip("How long between repeats")]
+    [SerializeField] private float repeatInterval = 0.12f;
 
 
     /*-----[ External Variables ]-------------------------------------------------------------------------------------*/
@@ -46,12 +53,14 @@ public class WidgetNavigator : MonoBehaviour
     private bool initialized;
     [Tooltip("If this is enabled, navigation inputs are disabled")]
     private bool initialInputDelay;
+    private Vector2Int heldDirection;
+    private float nextRepeatTime;
 
 
     /*-----[ Reference Variables ]------------------------------------------------------------------------------------*/
     public List<WidgetSelectable> selectableElements;
     public UnityEvent OnNavigatable, OnBack;
-    private InputActions.Menu3DActions inputActions;
+    private InputActions.Menu2DActions inputActions;
 
 
     #endregion
@@ -62,7 +71,7 @@ public class WidgetNavigator : MonoBehaviour
     private void Start()
     {
         // Setup inputs
-        inputActions = new InputActions().Menu3D;
+        inputActions = new InputActions().Menu2D;
         inputActions.Enable();
     }
 
@@ -113,35 +122,67 @@ public class WidgetNavigator : MonoBehaviour
     /// </summary>
     private void GetIndexingInputs()
     {
+        Vector2Int moveDirection = ReadMoveDirection(out Vector2Int pressedDirection);
         if (initialInputDelay) return;
         switch (navigationMode)
         {
             case NavigationMode.Vertical:
-                MoveIndexSelection(inputActions.Move.ReadValue<Vector2>().y>0.1, -1);
-                MoveIndexSelection(inputActions.Move.ReadValue<Vector2>().y<-0.1, 1);
-                if (inputActions.Move.ReadValue<Vector2>().x<-0.1) AdjacentNavigation(true);
-                if (inputActions.Move.ReadValue<Vector2>().x>0.1) AdjacentNavigation(false);
+                MoveIndexSelection(moveDirection.y > 0, -1);
+                MoveIndexSelection(moveDirection.y < 0, 1);
+                if (moveDirection.x < 0) AdjacentNavigation(true);
+                if (moveDirection.x > 0) AdjacentNavigation(false);
                 break;
             case NavigationMode.Horizontal:
-                MoveIndexSelection(inputActions.Move.ReadValue<Vector2>().x<-0.1, -1);
-                MoveIndexSelection(inputActions.Move.ReadValue<Vector2>().x>0.1, 1);
-                if (inputActions.Move.ReadValue<Vector2>().y>0.1) AdjacentNavigation(true);
-                if (inputActions.Move.ReadValue<Vector2>().y<-0.1) AdjacentNavigation(false);
+                MoveIndexSelection(moveDirection.x < 0, -1);
+                MoveIndexSelection(moveDirection.x > 0, 1);
+                if (moveDirection.y > 0) AdjacentNavigation(true);
+                if (moveDirection.y < 0) AdjacentNavigation(false);
                 break;
         }
 
-        if (inputActions.Interact.WasPressedThisFrame() || 
-            ((!pressingRightDoesNotTryNavigate) && inputActions.Move.ReadValue<Vector2>().x>0.1))
+        if (inputActions.Interact.WasPressedThisFrame() || (!pressingRightDoesNotTryNavigate && pressedDirection.x > 0))
         {
             if (selectableElements.Count != 0) selectableElements[currentIndex].Interact();
         }
-
-        if (inputActions.Action.WasPressedThisFrame() || 
-            (!pressingRightDoesNotTryNavigate && inputActions.Move.ReadValue<Vector2>().x<-0.1))
+ 
+        if (inputActions.Action.WasPressedThisFrame() || (!pressingRightDoesNotTryNavigate && pressedDirection.x < 0))
         {
             OnBack.Invoke();
         }
     }    
+    
+    
+    private Vector2Int ReadMoveDirection(out Vector2Int pressedDirection)
+    {
+        Vector2 input = inputActions.Move.ReadValue<Vector2>();
+        Vector2Int currentDirection = new Vector2Int(ToStep(input.x), ToStep(input.y));
+ 
+        pressedDirection = new Vector2Int(
+            currentDirection.x != heldDirection.x ? currentDirection.x : 0,
+            currentDirection.y != heldDirection.y ? currentDirection.y : 0);
+ 
+        if (currentDirection != heldDirection)
+        {
+            heldDirection = currentDirection;
+            nextRepeatTime = Time.unscaledTime + repeatDelay;
+            return pressedDirection;
+        }
+ 
+        if (currentDirection != Vector2Int.zero && Time.unscaledTime >= nextRepeatTime)
+        {
+            nextRepeatTime = Time.unscaledTime + repeatInterval;
+            return currentDirection;
+        }
+ 
+        return Vector2Int.zero;
+    }
+ 
+    private int ToStep(float axisValue)
+    {
+        if (axisValue > inputThreshold) return 1;
+        if (axisValue < -inputThreshold) return -1;
+        return 0;
+    }
     
     private void MoveIndexSelection(bool check, int incrementIndex)
     {
