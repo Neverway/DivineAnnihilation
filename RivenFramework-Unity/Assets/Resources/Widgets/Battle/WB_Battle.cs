@@ -34,6 +34,9 @@ public class WB_Battle : MonoBehaviour
         [SerializeField] private Image partySPBar;
         [SerializeField] private TMP_Text partySP;
         [SerializeField] private Image partySPBarFade;
+        [Header("Menu")]
+        [SerializeField] private WidgetNavigator actionsNavigator;
+        [SerializeField] private WB_Battle_Targeting targeting;
         private GI_PartyManager partyManager;
         private GI_BattleManager battleManager;
         #endregion
@@ -79,11 +82,10 @@ public class WB_Battle : MonoBehaviour
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
-        [ContextMenu("Test/Commit Attack")]
-        private void TestAttack() => battleManager.CommitAction(new BattleActionSelection { type = BattleActionType.Attack });
-
-        [ContextMenu("Test/Commit Defend")]
-        private void TestDefend() => battleManager.CommitAction(new BattleActionSelection { type = BattleActionType.Defend });
+        public void ChooseAttack() => BeginTargeting(BattleActionType.Attack, TargetDefault.Enemies);
+        public void ChooseDefend() => BeginTargeting(BattleActionType.Defend, TargetDefault.Self);
+        public void ChooseItem()   { /* TODO: open the item list, then BeginTargeting(Item, Self) */ }
+        public void ChooseAction() { /* TODO: open the action list, then BeginTargeting(Action, ...) */ }
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
@@ -154,6 +156,10 @@ public class WB_Battle : MonoBehaviour
         private void HandleActiveMemberChanged(int _index)
         {
             RefreshShelfFocus();
+
+            var isActionPhase = _index >= 0;
+            if (isActionPhase) actionsNavigator.ResetSelectedIndex();
+            actionsNavigator.SetIsNavigating(isActionPhase);
         }
 
         private void HandleActionCommitted(int _index, BattleActionSelection _selection)
@@ -183,6 +189,14 @@ public class WB_Battle : MonoBehaviour
             BattleActionType.Defend => defendColor,
             _ => Color.white
         };
+        
+        
+        private void BeginTargeting(BattleActionType _type, TargetDefault _default)
+        {
+            actionsNavigator.SetIsNavigating(false);
+            targeting.BeginTargeting(_default, _target => battleManager.CommitAction(
+                new BattleActionSelection { type = _type, target = _target }), () => actionsNavigator.SetIsNavigating(true));
+        }
         #endregion
         #endregion
     }
