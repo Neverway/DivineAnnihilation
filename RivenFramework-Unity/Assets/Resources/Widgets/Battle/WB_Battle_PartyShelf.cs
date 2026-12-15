@@ -28,7 +28,7 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         public Image border; // recolored to whatever the characters selected action is
         public Image backgroundGradient; // recolored to whatever the characters selected action is
 
-        // (TODO Some sort of reference to the character this shelf is linked to)
+        public PartyMember member { get; private set; }
         #endregion
 
         #region----------------( External )--------------------------------------------------------------------------- //
@@ -48,7 +48,25 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         #endregion
 
         #region----------------( External )--------------------------------------------------------------------------- //
+        public void Bind(PartyMember _member)
+        {
+            member = _member;
+            name.text = member.DisplayName;
+            portrait.sprite = member.Icon;
+            Refresh();
+        }
 
+        public void Refresh()
+        {
+            hp.text = $"HP {member.currentStats.health}/{member.data.stats.health}";
+            // sp once the stats exist
+        }
+
+        public void SetActionColor(Color _color)
+        {
+            border.color = _color;
+            backgroundGradient.color = _color;
+        }
         #endregion
 
         #region----------------( Internal )--------------------------------------------------------------------------- //
