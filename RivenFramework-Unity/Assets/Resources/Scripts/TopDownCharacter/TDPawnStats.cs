@@ -9,9 +9,11 @@
 //
 //====================================================================================================================//
 
+using System;
 using RivenFramework;
 using UnityEngine;
 
+[Serializable]
     public class TDPawnStats : PawnStats
     {
         public override object Clone()
@@ -19,7 +21,6 @@ using UnityEngine;
             return MemberwiseClone();
         }
 
-        public string name;
-        public int spiritPower;
-        public Sprite portraitIcon;
+        public float spiritPower;
+        public bool shareSpiritPowerWithParty;
     }

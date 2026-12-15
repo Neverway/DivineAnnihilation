@@ -9,25 +9,40 @@
 //
 //====================================================================================================================//
 
-using System;
+using DG.Tweening;
 using RivenFramework;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
-    public class WB_Battle : MonoBehaviour
+public class WB_Battle : MonoBehaviour
     {
         #region====================================( Variables )======================================================//
         #region----------------( Inspector )--------------------------------------------------------------------------//
+        [SerializeField] private float fillDuration = 0.2f;
+
+        [Header("Action Colors")] 
+        [SerializeField] private Color attackColor;
+        [SerializeField] private Color actionColor;
+        [SerializeField] private Color itemColor;
+        [SerializeField] private Color defendColor;
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
-
+        [Header("References")]
         [SerializeField] private WB_Battle_PartyShelf[] partyShelves;
+        [SerializeField] private Image partySPBar;
+        [SerializeField] private TMP_Text partySP;
+        [SerializeField] private Image partySPBarFade;
+        private GI_PartyManager partyManager;
+        private GI_BattleManager battleManager;
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
+        private Tween partySPTween;
         #endregion
         #endregion
 
@@ -36,31 +51,138 @@ using UnityEngine;
 
         private void Start()
         {
+            partyManager = GameInstance.Get<GI_PartyManager>();
+            battleManager = GameInstance.Get<GI_BattleManager>();
+            partyManager.OnPartyStatsChanged += RefreshAll;
+            battleManager.OnActiveMemberChanged += HandleActiveMemberChanged;
+            battleManager.OnActionCommitted += HandleActionCommitted;
+
+            Canvas.ForceUpdateCanvases();
             InitializePartyShelves();
+            RefreshPartySP(true);
+
+            battleManager.BeginActionPhase();
+        }
+
+        
+        private void OnDestroy()
+        {
+            if (partyManager != null) partyManager.OnPartyStatsChanged -= RefreshAll;
+            if (battleManager != null)
+            {
+                battleManager.OnActiveMemberChanged -= HandleActiveMemberChanged;
+                battleManager.OnActionCommitted -= HandleActionCommitted;
+            }
+            partySPTween?.Kill();
         }
 
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
+        [ContextMenu("Test/Commit Attack")]
+        private void TestAttack() => battleManager.CommitAction(new BattleActionSelection { type = BattleActionType.Attack });
+
+        [ContextMenu("Test/Commit Defend")]
+        private void TestDefend() => battleManager.CommitAction(new BattleActionSelection { type = BattleActionType.Defend });
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
         private void InitializePartyShelves()
         {
-            var partyManager = GameInstance.Get<GI_PartyManager>();
-            
-            var partyMemberCount = partyManager.currentParty.Count;
             for (var index = 0; index < partyShelves.Length; index++)
             {
                 // Show only the shelves for the amount of characters in the party
-                var partyShelf = partyShelves[index];
-                partyShelf.gameObject.SetActive(index <= partyMemberCount);
-                
+                var isActive = index < partyManager.Count;
+                partyShelves[index].gameObject.SetActive(isActive);
                 // Link the shelf info to a party member
+                if (isActive) partyShelves[index].Bind(partyManager.Get(index));
             }
-            
-            
         }
+        
+        private void RefreshAll()
+        {
+            foreach (var shelf in partyShelves)
+                if (shelf.gameObject.activeSelf) shelf.Refresh();
+            RefreshPartySP();
+        }
+
+        private void RefreshPartySP(bool _instant = false)
+        {
+            var max = partyManager.GetSharedMaxSP();
+            var current = partyManager.GetSharedSP();
+            var hasPool = max > 0;
+
+            partySPBar.gameObject.SetActive(hasPool);
+            partySPBarFade.gameObject.SetActive(hasPool);
+            partySP.gameObject.SetActive(hasPool);
+            if (!hasPool) return;
+
+            partySP.text = ToVerticalText($"SP {Mathf.CeilToInt(current)}/{Mathf.CeilToInt(max)}");
+            SetPartySPFill(current / max, _instant);
+        }
+        
+        private void SetPartySPFill(float _target, bool _instant)
+        {
+            partySPTween?.Kill();
+            if (_instant)
+            {
+                ApplyPartySPFill(_target);
+                return;
+            }
+
+            partySPTween = DOTween
+                .To(() => partySPBar.fillAmount, ApplyPartySPFill, _target, fillDuration)
+                .SetEase(Ease.OutCubic)
+                .SetLink(gameObject);
+        }
+        
+        private void ApplyPartySPFill(float _value)
+        {
+            partySPBar.fillAmount = _value;
+
+            var gradient = partySPBarFade.rectTransform;
+            var pos = gradient.anchoredPosition;
+            pos.y = _value * partySPBar.rectTransform.rect.height;
+            gradient.anchoredPosition = pos;
+        }
+        
+        private static string ToVerticalText(string _text)
+        {
+            return string.Join("\n", _text.Replace(" ", "").ToCharArray());
+        }
+        
+        private void HandleActiveMemberChanged(int _index)
+        {
+            RefreshShelfFocus();
+        }
+
+        private void HandleActionCommitted(int _index, BattleActionSelection _selection)
+        {
+            partyShelves[_index].SetActionColor(GetActionColor(_selection.type));
+        }
+
+        private void RefreshShelfFocus()
+        {
+            var active = battleManager.activeMemberIndex;
+            for (var index = 0; index < partyShelves.Length; index++)
+            {
+                if (!partyShelves[index].gameObject.activeSelf) continue;
+
+                var focus = active < 0 ? ShelfFocus.Neutral
+                    : index == active ? ShelfFocus.Active
+                    : ShelfFocus.Dimmed;
+                partyShelves[index].SetFocus(focus);
+            }
+        }
+
+        private Color GetActionColor(BattleActionType _type) => _type switch
+        {
+            BattleActionType.Attack => attackColor,
+            BattleActionType.Action => actionColor,
+            BattleActionType.Item => itemColor,
+            BattleActionType.Defend => defendColor,
+            _ => Color.white
+        };
         #endregion
         #endregion
     }

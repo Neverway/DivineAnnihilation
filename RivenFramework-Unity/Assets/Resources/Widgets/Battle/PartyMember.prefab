@@ -357,6 +357,7 @@ GameObject:
   - component: {fileID: 7102227514748129600}
   - component: {fileID: 2153694742805893386}
   - component: {fileID: 642823470825683446}
+  - component: {fileID: 7795449673275552203}
   m_Layer: 0
   m_Name: PartyMember
   m_TagString: Untagged
@@ -436,6 +437,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ShowMaskGraphic: 1
+--- !u!114 &7795449673275552203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4184249202209098940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31ff2382fceb4e86c90098851567cd24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nameText: {fileID: 7933160079045002689}
+  portrait: {fileID: 2626582603317546569}
+  hp: {fileID: 1758944726935024854}
+  sp: {fileID: 7974579284684596066}
+  hpbar: {fileID: 9077891611117782749}
+  spbar: {fileID: 4563003929694075108}
+  border: {fileID: 2153694742805893386}
+  backgroundGradient: {fileID: 6287809886969137268}
 --- !u!1 &4779681445804891948
 GameObject:
   m_ObjectHideFlags: 0
@@ -448,7 +469,7 @@ GameObject:
   - component: {fileID: 3702893543032994800}
   - component: {fileID: 6287809886969137268}
   m_Layer: 0
-  m_Name: Image
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1049,6 +1070,18 @@ PrefabInstance:
       addedObject: {fileID: 3820564944863723597}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 900266b7698829b43b1e750d41fb5fd4, type: 3}
+--- !u!114 &4563003929694075108 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3502165927026522889, guid: 900266b7698829b43b1e750d41fb5fd4,
+    type: 3}
+  m_PrefabInstance: {fileID: 1137504973081543661}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &7577895846737073073 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7413807484377223260, guid: 900266b7698829b43b1e750d41fb5fd4,
@@ -1295,3 +1328,15 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 5575763137573486036}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &9077891611117782749 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3502165927026522889, guid: 900266b7698829b43b1e750d41fb5fd4,
+    type: 3}
+  m_PrefabInstance: {fileID: 5575763137573486036}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

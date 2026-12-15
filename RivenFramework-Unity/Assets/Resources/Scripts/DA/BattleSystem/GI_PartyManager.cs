@@ -20,12 +20,14 @@ using UnityEngine;
     {
         #region====================================( Variables )======================================================//
         #region----------------( Inspector )--------------------------------------------------------------------------//
-        [Tooltip("This holds the list of the players current party in order. The first character in the party is the leader.")]
         public List<PartyMember> currentParty;
+        [Tooltip("This holds the list of the players current party in order. The first character in the party is the leader.")]
+        [SerializeField] private List<TDPawn> startingParty;
         #endregion
 
         #region----------------( Reference )-------------------------------------------------------------------------- //
         public event Action OnPartyChanged;
+        public event Action OnPartyStatsChanged;
         #endregion
 
         #region----------------( External )--------------------------------------------------------------------------- //
@@ -41,15 +43,102 @@ using UnityEngine;
         #region====================================( Functions )====================================================== //
 
         #region----------------( Inherited )-------------------------------------------------------------------------- //
-
+        private void Awake()
+        {
+            currentParty = new List<PartyMember>();
+            foreach (var prefab in startingParty) AddMember(prefab);
+        }
         #endregion
 
         #region----------------( External )--------------------------------------------------------------------------- //
         public int Count => currentParty.Count;
         public PartyMember Get(int index) => currentParty[index];
-        public void AddMember(string characterId) { }
-        public void RemoveMember(string characterId) { }
-        public void Reorder(int from, int to) { }
+        public void AddMember(TDPawn _prefab)
+        {
+            currentParty.Add(new PartyMember
+            {
+                characterId = _prefab.id,
+                prefab = _prefab,
+                currentStats = (TDPawnStats)_prefab.TDDefaultStats.Clone(),
+                equippedItemIds = new List<string>(),
+                inventoryItemIds = new List<string>()
+            });
+            OnPartyChanged?.Invoke();
+        }
+
+        public void RemoveMember(string _characterId)
+        {
+            currentParty.RemoveAll(_member => _member.characterId == _characterId);
+            OnPartyChanged?.Invoke();
+        }
+
+        public void Reorder(int _from, int _to)
+        {
+            var member = currentParty[_from];
+            currentParty.RemoveAt(_from);
+            currentParty.Insert(_to, member);
+            OnPartyChanged?.Invoke();
+        }
+        
+        public float GetSharedSP()
+        {
+            float total = 0;
+            foreach (var member in currentParty)
+            {
+                if (member.currentStats.shareSpiritPowerWithParty) 
+                    total += member.currentStats.spiritPower;
+            }
+            return total;
+        }
+
+        public float GetSharedMaxSP()
+        {
+            float total = 0;
+            foreach (var member in currentParty)
+            {
+                if (member.currentStats.shareSpiritPowerWithParty) 
+                    total += member.MaxStats.spiritPower;
+            }
+            return total;
+        }
+
+        public bool TrySpendSP(PartyMember _caster, float _cost)
+        {
+            if (_caster.currentStats.shareSpiritPowerWithParty)
+            {
+                if (GetSharedSP() < _cost) return false;
+                var remaining = _cost - DrainSP(_caster, _cost); // caster pays first
+                foreach (var member in currentParty)
+                {
+                    if (remaining <= 0) break;
+                    if (member == _caster || !member.currentStats.shareSpiritPowerWithParty) continue;
+                    remaining -= DrainSP(member, remaining);
+                }
+            }
+            else
+            {
+                if (_caster.currentStats.spiritPower < _cost) return false;
+                _caster.currentStats.spiritPower -= _cost;
+            }
+
+            NotifyStatsChanged();
+            return true;
+        }
+
+        public void GainSP(PartyMember _member, float _amount)
+        {
+            _member.currentStats.spiritPower = Mathf.Min(_member.currentStats.spiritPower + _amount, _member.MaxStats.spiritPower);
+            NotifyStatsChanged();
+        }
+
+        public void NotifyStatsChanged() => OnPartyStatsChanged?.Invoke();
+
+        private float DrainSP(PartyMember _member, float _amount)
+        {
+            var taken = Mathf.Min(_member.currentStats.spiritPower, _amount);
+            _member.currentStats.spiritPower -= taken;
+            return taken;
+        }
         #endregion
 
         #region----------------( Internal )--------------------------------------------------------------------------- //
@@ -63,12 +152,13 @@ using UnityEngine;
     public class PartyMember
     {
         public string characterId;
-        public CharacterStats currentStats; // Cloned data.stast
+        public TDPawnStats currentStats; // Cloned data.stast
         public List<string> equippedItemIds; // Stored in the order Weapon, Utility, Consumable, Defense
         public List<string> inventoryItemIds;
 
-        [NonSerialized] public CharacterData data; // Resolved from ProjectDatabase on load
+        [NonSerialized] public TDPawn prefab;
 
-        public string DisplayName => data.actorName;
-        public Sprite Icon => data.icon;
+        public TDPawnStats MaxStats => prefab.TDDefaultStats;
+        public string DisplayName => prefab.displayName;
+        public Sprite Icon => prefab.portrait;
     }

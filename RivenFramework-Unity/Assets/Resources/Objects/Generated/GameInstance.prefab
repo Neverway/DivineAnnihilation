@@ -25,6 +25,8 @@ GameObject:
   - component: {fileID: 1249841930750964347}
   - component: {fileID: 4662360372656819566}
   - component: {fileID: 5663611723246624689}
+  - component: {fileID: 4316793722065082032}
+  - component: {fileID: 6524215442768372709}
   m_Layer: 0
   m_Name: GameInstance
   m_TagString: Untagged
@@ -418,7 +420,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4298151654670827244}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6bcafdb5faf577bfbd5c03e6fe4e704, type: 3}
   m_Name: 
@@ -1027,3 +1029,33 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &4316793722065082032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4298151654670827244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01619393079ba41f7920b76691a231cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentParty: []
+  startingParty:
+  - {fileID: 1956832168465236650, guid: c92a7b572d1c3ef75bdab06c70e34bd4, type: 3}
+  - {fileID: 1956832168465236650, guid: 15fb2023b9b9c1a09ab1443d10dce941, type: 3}
+  - {fileID: 1956832168465236650, guid: 02a6853a79de732eeb031850f9cc1674, type: 3}
+  - {fileID: 1956832168465236650, guid: e04fe5cf2ef1fd56bba8e2ba8fc7b52b, type: 3}
+--- !u!114 &6524215442768372709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4298151654670827244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81778f2374b15aa03bf4f757db6fd121, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

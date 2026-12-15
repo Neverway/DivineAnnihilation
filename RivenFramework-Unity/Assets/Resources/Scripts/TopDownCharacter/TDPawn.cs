@@ -16,9 +16,11 @@ using UnityEngine;
     {
         #region====================================( Variables )======================================================//
         #region----------------( Inspector )--------------------------------------------------------------------------//
+        [Header("Party Member")]
+        public Sprite portrait;
         #endregion
 
-        #region----------------( Reference )--------------------------------------------------------------------------//\
+        #region----------------( Reference )--------------------------------------------------------------------------//
         public TDPawnStats TDDefaultStats;
         public TDPawnStats TDCurrentStats => (TDPawnStats)currentStats;
         public TDPawnActions TDaction => (TDPawnActions)action;
@@ -36,9 +38,22 @@ using UnityEngine;
 
         #region====================================( Functions )======================================================//
         #region----------------( Inherited )--------------------------------------------------------------------------//
+        public void Awake()
+        {
+            physicsbody = GetComponent<Rigidbody>();
+            viewPoint = transform.Find("ViewPoint");
+
+            defaultStats = TDDefaultStats;
+            currentStats = (TDPawnStats)TDDefaultStats.Clone();
+            action = new TDPawnActions();
+        }
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
+        public void BindToPartyMember(PartyMember _member)
+        {
+            currentStats = _member.currentStats;
+        }
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
