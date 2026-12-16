@@ -491,6 +491,7 @@ MonoBehaviour:
   startingOpacity: 0.636
   ringLifetime: 1.35
   snapToPixelGrid: 0
+  prewarm: 1
   punchStrength: 0.1
   punchDuration: 0.2
   punchVibrato: 5

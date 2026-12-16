@@ -25,7 +25,8 @@ public class FXPixelEcho : MonoBehaviour
         [SerializeField, Min(0)] private int upDownTravelPixels = 2;
         [SerializeField, Range(0f, 1f)] private float startingOpacity = 0.8f;
         [SerializeField] private float ringLifetime = 1.4f;
-        [SerializeField] private bool snapToPixelGrid = false; // on = chunky, stepped movement
+        [SerializeField] private bool snapToPixelGrid = false;
+        [SerializeField] private bool prewarm = false;
         
         [Header("Selection Punch")]
         [SerializeField] private float punchStrength = 0.12f;
@@ -84,6 +85,7 @@ public class FXPixelEcho : MonoBehaviour
                 .SetLoops(InfiniteLoops, LoopType.Restart)
                 .SetUpdate(true)
                 .SetLink(gameObject);
+            if (prewarm) DrawRings(LoopStart);
         }
  
         public void Stop()
@@ -109,7 +111,7 @@ public class FXPixelEcho : MonoBehaviour
             {
                 float ringProgress = loopProgress - (float)ringIndex / rings.Length;
      
-                bool isWaiting = ringProgress < LoopStart && loopTween.CompletedLoops() == 0;
+                bool isWaiting = !prewarm && ringProgress < LoopStart && loopTween.CompletedLoops() == 0;
                 rings[ringIndex].gameObject.SetActive(!isWaiting);
                 if (isWaiting) continue;
      
