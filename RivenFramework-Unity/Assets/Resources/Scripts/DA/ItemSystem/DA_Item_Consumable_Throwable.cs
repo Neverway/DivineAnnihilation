@@ -9,6 +9,7 @@
 //
 //====================================================================================================================//
 
+using RivenFramework;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "DA/Items/Consumable/Throwable", fileName = "Throwable_")]
@@ -18,6 +19,7 @@ using UnityEngine;
         #region----------------( Inspector )--------------------------------------------------------------------------//
         [Tooltip("This is the object that gets created when this item is 'thrown'")]
         public GameObject throwableProjectilePrefab;
+        public float damage;
 
         #endregion
 
@@ -42,6 +44,10 @@ using UnityEngine;
         #endregion
 
         #region----------------( External )--------------------------------------------------------------------------- //
+        public override void Use(Pawn _user, Pawn _target)
+        {
+            BattleCombat.Damage(_target, damage);
+        }
 
         #endregion
 

@@ -62,6 +62,7 @@ public class WB_Battle : MonoBehaviour
             battleManager.OnActiveMemberChanged += HandleActiveMemberChanged;
             battleManager.OnActionCommitted += HandleActionCommitted;
             battleManager.OnActionCleared += HandleActionCleared;
+            battleManager.OnPhaseChanged += HandlePhaseChanged;
 
             Canvas.ForceUpdateCanvases();
             InitializePartyShelves();
@@ -79,6 +80,7 @@ public class WB_Battle : MonoBehaviour
                 battleManager.OnActiveMemberChanged -= HandleActiveMemberChanged;
                 battleManager.OnActionCommitted -= HandleActionCommitted;
                 battleManager.OnActionCleared -= HandleActionCleared;
+                battleManager.OnPhaseChanged -= HandlePhaseChanged;
             }
             partySPTween?.Kill();
         }
@@ -196,6 +198,13 @@ public class WB_Battle : MonoBehaviour
         private void HandleActionCleared(int _index)
         {
             partyShelves[_index].ResetActionColor();
+        }
+        
+        private void HandlePhaseChanged(BattlePhase _phase)
+        {
+            if (_phase != BattlePhase.Action) return;
+            foreach (var shelf in partyShelves)
+                if (shelf.gameObject.activeSelf) shelf.ResetActionColor();
         }
 
         private void RefreshShelfFocus()

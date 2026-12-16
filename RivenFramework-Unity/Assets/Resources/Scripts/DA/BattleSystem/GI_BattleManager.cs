@@ -10,6 +10,7 @@
 //====================================================================================================================//
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using RivenFramework;
 using UnityEngine;
@@ -18,6 +19,12 @@ using UnityEngine;
     {
         #region====================================( Variables )======================================================//
         #region----------------( Inspector )--------------------------------------------------------------------------//
+        [Header("Execution")]
+        [SerializeField] private float stepDelay = 0.6f;
+        [SerializeField] private float unarmedAttackPower = 1f;
+        [SerializeField] private float spGainOnAttack = 10f;
+        [SerializeField] private float spGainOnDefend = 10f;
+        [SerializeField] private bool loopBackToActionPhase = true;
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
@@ -34,10 +41,15 @@ using UnityEngine;
         public event Action<int> OnActionCleared;
         public IReadOnlyList<Pawn> PartyPawns { get; private set; } = new List<Pawn>();
         public IReadOnlyList<Pawn> EnemyPawns { get; private set; } = new List<Pawn>();
+        public event Action<BattleActionSelection> OnExecutionStepStarted;
+        public event Action<BattleActionSelection, bool> OnExecutionStepFinished;
+        public event Action OnAllEnemiesDefeated;
+        public IReadOnlyCollection<Pawn> GuardedPawns => guardedPawns;
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
         private readonly List<BattleActionSelection> selections = new();
+        private readonly HashSet<Pawn> guardedPawns = new();
         #endregion
         #endregion
 
@@ -96,6 +108,94 @@ using UnityEngine;
         {
             SetActiveMember(-1);
             SetPhase(BattlePhase.Execution);
+            StartCoroutine(RunExecution());
+        }
+        
+        private IEnumerator RunExecution()
+        {
+            var steps = new List<BattleActionSelection>(selections);
+            foreach (var selection in steps)
+            {
+                var actor = GetPawn(selection.member);
+                OnExecutionStepStarted?.Invoke(selection);
+
+                var canPerform = actor != null && !actor.isDead && selection.target != null && !selection.target.isDead;
+                if (canPerform)
+                {
+                    var result = new MicroGameResult();
+                    yield return StartCoroutine(PlayMicroGame(selection, result));
+                    ResolveAction(selection, actor, result);
+                }
+                else Debug.Log($"Skipped {selection.type} for {selection.member.DisplayName}: actor or target is down");
+
+                partyManager.NotifyStatsChanged();
+                OnExecutionStepFinished?.Invoke(selection, canPerform);
+                if (canPerform) yield return new WaitForSeconds(stepDelay);
+            }
+
+            if (AllEnemiesDefeated())
+            {
+                OnAllEnemiesDefeated?.Invoke();
+                yield break;
+            }
+
+            SetPhase(BattlePhase.Battlefield);
+            // TODO: enemy turn goes here
+            if (loopBackToActionPhase)
+            {
+                yield return new WaitForSeconds(1f);
+                BeginActionPhase();
+            }
+        }
+        
+        private IEnumerator PlayMicroGame(BattleActionSelection _selection, MicroGameResult _result)
+        {
+            // TODO: pick the micro-game from the action. Attack can check `weapon is DA_Item_Weapon_Bladed` and so on
+            _result.success = 1f;
+            yield return null;
+        }
+
+        private void ResolveAction(BattleActionSelection _selection, Pawn _actor, MicroGameResult _result)
+        {
+            switch (_selection.type)
+            {
+                case BattleActionType.Attack:
+                {
+                    var weapon = _selection.member.inventory.weapon;
+                    var power = weapon != null ? weapon.attackPower : unarmedAttackPower;
+                    var damage = power * _result.success;
+                    if (damage > 0f)
+                    {
+                        BattleCombat.Damage(_selection.target, damage);
+                        partyManager.GainSP(_selection.member, spGainOnAttack);
+                    }
+                    break;
+                }
+                case BattleActionType.Defend:
+                    guardedPawns.Add(_selection.target);
+                    partyManager.GainSP(_selection.member, spGainOnDefend);
+                    break;
+                case BattleActionType.Item:
+                    if (_selection.item == null) break;
+                    _selection.item.Use(_actor, _selection.target);
+                    _selection.member.inventory.Remove(_selection.item);
+                    break;
+                case BattleActionType.Action:
+                    break;
+            }
+        }
+
+        private Pawn GetPawn(PartyMember _member)
+        {
+            var index = partyManager.currentParty.IndexOf(_member);
+            return index >= 0 && index < PartyPawns.Count ? PartyPawns[index] : null;
+        }
+
+        private bool AllEnemiesDefeated()
+        {
+            foreach (var enemy in EnemyPawns)
+                if (enemy != null && !enemy.isDead) return false;
+            return true;
         }
 
         private void SetPhase(BattlePhase _phase)
@@ -136,4 +236,9 @@ using UnityEngine;
         public BattleActionType type;
         public Pawn target;
         public DA_Item_Consumable item;
+    }
+    
+    public class MicroGameResult
+    {
+        public float success = 1f;
     }

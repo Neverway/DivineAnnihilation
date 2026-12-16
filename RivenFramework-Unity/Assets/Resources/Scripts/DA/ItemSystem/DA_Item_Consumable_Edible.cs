@@ -9,6 +9,7 @@
 //
 //====================================================================================================================//
 
+using RivenFramework;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "DA/Items/Consumable/Edible", fileName = "Edible_")]
@@ -34,6 +35,11 @@ using UnityEngine;
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
+        public override void Use(Pawn _user, Pawn _target)
+        {
+            BattleCombat.Heal(_target, healAmount);
+        }
+
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
