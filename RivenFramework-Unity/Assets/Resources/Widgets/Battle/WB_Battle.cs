@@ -9,6 +9,7 @@
 //
 //====================================================================================================================//
 
+using System;
 using DG.Tweening;
 using RivenFramework;
 using TMPro;
@@ -37,6 +38,7 @@ public class WB_Battle : MonoBehaviour
         [Header("Menu")]
         [SerializeField] private WidgetNavigator actionsNavigator;
         [SerializeField] private WB_Battle_Targeting targeting;
+        [SerializeField] private WB_Battle_ItemList itemList;
         private GI_PartyManager partyManager;
         private GI_BattleManager battleManager;
         #endregion
@@ -96,7 +98,7 @@ public class WB_Battle : MonoBehaviour
 
         public void ChooseItem()
         {
-             /* TODO: open the item list, then BeginTargeting(Item, Self) */
+            OpenItemList();
         }
 
         public void ChooseAction()
@@ -218,13 +220,34 @@ public class WB_Battle : MonoBehaviour
             BattleActionType.Defend => defendColor,
             _ => Color.white
         };
+
+        private void OpenItemList()
+        {
+            var consumables = battleManager.GetActiveMember().inventory.GetConsumables();
+            if (consumables.Count == 0) return; // TODO: some "nothing to use" feedback
+
+            actionsNavigator.SetIsNavigating(false);
+            itemList.Open(
+                consumables,
+                _index =>
+                {
+                    itemList.Close();
+                    BeginTargeting(BattleActionType.Item, TargetDefault.Self, consumables[_index], OpenItemList);
+                },
+                () =>
+                {
+                    itemList.Close();
+                    actionsNavigator.SetIsNavigating(true);
+                });
+        }
         
-        
-        private void BeginTargeting(BattleActionType _type, TargetDefault _default)
+        private void BeginTargeting(BattleActionType _type, TargetDefault _default, DA_Item_Consumable _item = null, Action _onCancel = null)
         {
             actionsNavigator.SetIsNavigating(false);
-            targeting.BeginTargeting(_default, _target => battleManager.CommitAction(
-                new BattleActionSelection { type = _type, target = _target }), () => actionsNavigator.SetIsNavigating(true));
+            targeting.BeginTargeting(
+                _default,
+                _target => battleManager.CommitAction(new BattleActionSelection { type = _type, target = _target, item = _item }),
+                _onCancel ?? (() => actionsNavigator.SetIsNavigating(true)));
         }
         #endregion
         #endregion

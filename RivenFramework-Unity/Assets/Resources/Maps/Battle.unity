@@ -1344,11 +1344,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2889915681102038430, guid: b1f44fba639153d2abbfcb45294cb7af,
-        type: 3}
-      propertyPath: worldOffset.y
-      value: 0.25
-      objectReference: {fileID: 0}
     - target: {fileID: 2923750455988147004, guid: b1f44fba639153d2abbfcb45294cb7af,
         type: 3}
       propertyPath: m_AnchorMax.y

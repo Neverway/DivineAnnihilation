@@ -9,6 +9,7 @@
 //
 //====================================================================================================================//
 
+using System.Text.RegularExpressions;
 using UnityEngine;
 
     public class DA_Item : ScriptableObject
@@ -38,6 +39,7 @@ using UnityEngine;
         private void OnValidate()
         {
             if (string.IsNullOrEmpty(id)) id = name;
+            if (string.IsNullOrEmpty(displayName)) GenerateDisplayName();
         }
         #endregion
 
@@ -45,6 +47,27 @@ using UnityEngine;
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
+        
+            
+        [ContextMenu("Generate ID & Name")]
+        private void GenerateIDAndName()
+        {
+            GenerateID();
+            GenerateDisplayName();
+        }
+
+        [ContextMenu("Generate ID")]
+        private void GenerateID()
+        {
+            id = name;
+        }
+
+        [ContextMenu("Generate Display Name")]
+        private void GenerateDisplayName()
+        {
+            displayName = Regex.Replace(name, "([a-z])([A-Z])", "$1 $2");
+            displayName = Regex.Replace(displayName, "^[^_]*_", "");
+        }
         #endregion
         #endregion
     }

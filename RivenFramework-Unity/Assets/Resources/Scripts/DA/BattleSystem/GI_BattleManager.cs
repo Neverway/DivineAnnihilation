@@ -135,4 +135,5 @@ using UnityEngine;
         public PartyMember member;
         public BattleActionType type;
         public Pawn target;
+        public DA_Item_Consumable item;
     }

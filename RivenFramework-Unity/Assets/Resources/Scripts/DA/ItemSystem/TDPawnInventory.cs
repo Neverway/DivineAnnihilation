@@ -14,7 +14,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
     [Serializable]
-    public class TDPawnInventory : MonoBehaviour
+    public class TDPawnInventory
     {
         #region====================================( Variables )======================================================//
         #region----------------( Inspector )--------------------------------------------------------------------------//

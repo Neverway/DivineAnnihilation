@@ -67,6 +67,53 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
         type: 3}
+      propertyPath: startingInventory.weapon
+      value: 
+      objectReference: {fileID: 11400000, guid: 74a8134af0d92e13aacf818efb431745,
+        type: 2}
+    - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
+      propertyPath: startingInventory.defense
+      value: 
+      objectReference: {fileID: 11400000, guid: 6ff09978e8b6282cc811ea4b7afa7b09,
+        type: 2}
+    - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
+      propertyPath: startingInventory.items.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
+      propertyPath: startingInventory.items.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 0a62d713e41bc27849f4fea794e1f5c5,
+        type: 2}
+    - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
+      propertyPath: startingInventory.items.Array.data[1]
+      value: 
+      objectReference: {fileID: 11400000, guid: 0a62d713e41bc27849f4fea794e1f5c5,
+        type: 2}
+    - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
+      propertyPath: startingInventory.items.Array.data[2]
+      value: 
+      objectReference: {fileID: 11400000, guid: 0a62d713e41bc27849f4fea794e1f5c5,
+        type: 2}
+    - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
+      propertyPath: startingInventory.items.Array.data[3]
+      value: 
+      objectReference: {fileID: 11400000, guid: 9ec8046cb8c17db4eb80c9cf3931a30e,
+        type: 2}
+    - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
+      propertyPath: startingInventory.items.Array.data[4]
+      value: 
+      objectReference: {fileID: 11400000, guid: 9ec8046cb8c17db4eb80c9cf3931a30e,
+        type: 2}
+    - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
       propertyPath: TDDefaultStats.shareSpiritPowerWithParty
       value: 1
       objectReference: {fileID: 0}

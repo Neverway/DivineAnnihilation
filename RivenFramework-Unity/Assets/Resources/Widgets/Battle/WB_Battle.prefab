@@ -665,6 +665,7 @@ MonoBehaviour:
   partySPBarFade: {fileID: 4968249127684877613}
   actionsNavigator: {fileID: 5660857276580060374}
   targeting: {fileID: 2889915681102038430}
+  itemList: {fileID: 8749341375335355763}
 --- !u!114 &2889915681102038430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -679,9 +680,119 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   reticle: {fileID: 9174258483235835894}
   battleCamera: {fileID: 0}
-  worldOffset: {x: 0, y: 0.2, z: 0}
+  worldOffset: {x: 0, y: 0.25, z: 0}
   enableWrapping: 0
   inputThreshold: 0.5
+--- !u!1 &5986525790619160133
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 782974857735274565}
+  - component: {fileID: 7453558894800491807}
+  - component: {fileID: 7669469899529942907}
+  - component: {fileID: 8749341375335355763}
+  m_Layer: 0
+  m_Name: ItemList
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &782974857735274565
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5986525790619160133}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9175038585022873355}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 193, y: 0}
+  m_SizeDelta: {x: -416, y: -30}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7453558894800491807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5986525790619160133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 1
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
+--- !u!114 &7669469899529942907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5986525790619160133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78ccee2318b8c4253aa40efc42efcf9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  activelyNavigating: 0
+  navigationMode: 0
+  pressingRightDoesNotTryNavigate: 1
+  enableWrapping: 0
+  hideIndicatorOnInactive: 0
+  resetSelectedOnInactive: 0
+  inputThreshold: 0.5
+  repeatDelay: 0.4
+  repeatInterval: 0.12
+  currentIndex: 0
+  selectableElements: []
+  OnNavigatable:
+    m_PersistentCalls:
+      m_Calls: []
+  OnBack:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &8749341375335355763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5986525790619160133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a0e9a136f5a1139953c5e8e6e4b39e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  navigator: {fileID: 7669469899529942907}
+  rowContainer: {fileID: 782974857735274565}
+  rowPrefab: {fileID: -7314368630992835184, guid: 9fc5c4195b46520e0b37c572cd1a0cfb,
+    type: 3}
+  descriptionText: {fileID: 0}
 --- !u!1 &6110293815303721147
 GameObject:
   m_ObjectHideFlags: 0
@@ -783,12 +894,12 @@ GameObject:
   - component: {fileID: 5054499170078060816}
   - component: {fileID: 6433007206570307521}
   m_Layer: 0
-  m_Name: Text (TMP)
+  m_Name: MonoText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4828017648230565172
 RectTransform:
   m_ObjectHideFlags: 0
@@ -938,6 +1049,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4828017648230565172}
+  - {fileID: 782974857735274565}
   m_Father: {fileID: 2280372157298583087}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
