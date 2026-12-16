@@ -31,6 +31,7 @@ using UnityEngine;
         public event Action<BattlePhase> OnPhaseChanged;
         public event Action<int> OnActiveMemberChanged;
         public event Action<int, BattleActionSelection> OnActionCommitted;
+        public event Action<int> OnActionCleared;
         public IReadOnlyList<Pawn> PartyPawns { get; private set; } = new List<Pawn>();
         public IReadOnlyList<Pawn> EnemyPawns { get; private set; } = new List<Pawn>();
         #endregion
@@ -67,6 +68,20 @@ using UnityEngine;
 
             if (activeMemberIndex + 1 < partyManager.Count) SetActiveMember(activeMemberIndex + 1);
             else BeginExecutionPhase();
+        }
+        
+        public bool CanGoBack => phase == BattlePhase.Action && activeMemberIndex > 0;
+        
+        public void GoBack()
+        {
+            if (!CanGoBack) return;
+
+            var previousIndex = activeMemberIndex - 1;
+            if (selections.Count > previousIndex)
+                selections.RemoveRange(previousIndex, selections.Count - previousIndex);
+
+            OnActionCleared?.Invoke(previousIndex);
+            SetActiveMember(previousIndex);
         }
         
         public void SetCombatants(IReadOnlyList<Pawn> _party, IReadOnlyList<Pawn> _enemies)

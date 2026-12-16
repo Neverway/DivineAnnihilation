@@ -419,7 +419,19 @@ MonoBehaviour:
       m_Calls: []
   OnBack:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3581943719997622148}
+        m_TargetAssemblyTypeName: WB_Battle, Assembly-CSharp
+        m_MethodName: GoBack
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3274428515990103195
 GameObject:
   m_ObjectHideFlags: 0
@@ -667,7 +679,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   reticle: {fileID: 9174258483235835894}
   battleCamera: {fileID: 0}
-  worldOffset: {x: 0, y: 0, z: 0}
+  worldOffset: {x: 0, y: 0.2, z: 0}
   enableWrapping: 0
   inputThreshold: 0.5
 --- !u!1 &6110293815303721147

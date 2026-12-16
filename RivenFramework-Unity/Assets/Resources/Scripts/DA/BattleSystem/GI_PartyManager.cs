@@ -60,8 +60,7 @@ using UnityEngine;
                 characterId = _prefab.id,
                 prefab = _prefab,
                 currentStats = (TDPawnStats)_prefab.TDDefaultStats.Clone(),
-                equippedItemIds = new List<string>(),
-                inventoryItemIds = new List<string>()
+                inventory = _prefab.startingInventory.Clone()
             });
             OnPartyChanged?.Invoke();
         }
@@ -153,8 +152,7 @@ using UnityEngine;
     {
         public string characterId;
         public TDPawnStats currentStats; // Cloned data.stast
-        public List<string> equippedItemIds; // Stored in the order Weapon, Utility, Consumable, Defense
-        public List<string> inventoryItemIds;
+        public TDPawnInventory inventory;
 
         [NonSerialized] public TDPawn prefab;
 

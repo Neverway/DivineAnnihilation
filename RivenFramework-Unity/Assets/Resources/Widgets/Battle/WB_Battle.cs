@@ -59,6 +59,7 @@ public class WB_Battle : MonoBehaviour
             partyManager.OnPartyStatsChanged += RefreshAll;
             battleManager.OnActiveMemberChanged += HandleActiveMemberChanged;
             battleManager.OnActionCommitted += HandleActionCommitted;
+            battleManager.OnActionCleared += HandleActionCleared;
 
             Canvas.ForceUpdateCanvases();
             InitializePartyShelves();
@@ -75,6 +76,7 @@ public class WB_Battle : MonoBehaviour
             {
                 battleManager.OnActiveMemberChanged -= HandleActiveMemberChanged;
                 battleManager.OnActionCommitted -= HandleActionCommitted;
+                battleManager.OnActionCleared -= HandleActionCleared;
             }
             partySPTween?.Kill();
         }
@@ -82,10 +84,30 @@ public class WB_Battle : MonoBehaviour
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
-        public void ChooseAttack() => BeginTargeting(BattleActionType.Attack, TargetDefault.Enemies);
-        public void ChooseDefend() => BeginTargeting(BattleActionType.Defend, TargetDefault.Self);
-        public void ChooseItem()   { /* TODO: open the item list, then BeginTargeting(Item, Self) */ }
-        public void ChooseAction() { /* TODO: open the action list, then BeginTargeting(Action, ...) */ }
+        public void ChooseAttack()
+        {
+            BeginTargeting(BattleActionType.Attack, TargetDefault.Enemies);
+        }
+
+        public void ChooseDefend()
+        {
+            BeginTargeting(BattleActionType.Defend, TargetDefault.Self);
+        }
+
+        public void ChooseItem()
+        {
+             /* TODO: open the item list, then BeginTargeting(Item, Self) */
+        }
+
+        public void ChooseAction()
+        {
+             /* TODO: open the action list, then BeginTargeting(Action, ...) */
+        }
+        public void GoBack()
+        {
+            battleManager.GoBack();
+        }
+
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
@@ -159,12 +181,19 @@ public class WB_Battle : MonoBehaviour
 
             var isActionPhase = _index >= 0;
             if (isActionPhase) actionsNavigator.ResetSelectedIndex();
-            actionsNavigator.SetIsNavigating(isActionPhase);
+
+            if (actionsNavigator.activelyNavigating != isActionPhase)
+                actionsNavigator.SetIsNavigating(isActionPhase);
         }
 
         private void HandleActionCommitted(int _index, BattleActionSelection _selection)
         {
             partyShelves[_index].SetActionColor(GetActionColor(_selection.type));
+        }
+        
+        private void HandleActionCleared(int _index)
+        {
+            partyShelves[_index].ResetActionColor();
         }
 
         private void RefreshShelfFocus()

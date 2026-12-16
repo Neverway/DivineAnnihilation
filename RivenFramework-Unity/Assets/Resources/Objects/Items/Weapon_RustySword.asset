@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0caa050f74540a690876ffe3f287d6b, type: 3}
+  m_Name: Weapon_RustySword
+  m_EditorClassIdentifier: 
+  id: Weapon_RustySword
+  displayName: Rusty Sword
+  description: 
+  icon: {fileID: 21300000, guid: dd402f7f6334ab9a68b53fab6a03b18c, type: 3}
+  stackSize: 1
+  canDiscard: 0
+  attackPower: 10

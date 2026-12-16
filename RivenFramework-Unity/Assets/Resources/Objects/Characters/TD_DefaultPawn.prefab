@@ -124,9 +124,9 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: a0307ee4f36628493beeac1053c60c01, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 26a36c3cc0679d229b34f4cc05755bf8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 1
+  m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1, y: 1}
@@ -146,8 +146,9 @@ GameObject:
   - component: {fileID: 5977134874804832867}
   - component: {fileID: 1956832168465236650}
   - component: {fileID: 276479557439573204}
+  - component: {fileID: -5214302360751863057}
   m_Layer: 0
-  m_Name: TD_Howelfen_Fox
+  m_Name: TD_DefaultPawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -183,9 +184,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7442c3a914245f181aa3a5761d49a37e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  guid: d7f4fb65-feca-4d22-a1dc-926cd20ea319
-  id: TD_Howelfen_Fox
-  displayName: Fox
+  guid: 4c6db7a7-6257-4892-8f89-f3794996874e
+  id: TD_DefaultPawn
+  displayName: Default Pawn
   tags: []
   team: {fileID: 0}
   isDead: 0
@@ -195,7 +196,8 @@ MonoBehaviour:
   viewPoint: {fileID: 9213084192462905601}
   physObjectAttachmentPoint: {fileID: 671283642460717236}
   platformYOffset: 0
-  portrait: {fileID: 21300000, guid: 95ca2574552831b85b19928d8acc3bf1, type: 3}
+  portrait: {fileID: 21300000, guid: dd19454766ea9e10ba7b89ad92ee1891, type: 3}
+  startingInventory: {fileID: -5214302360751863057}
   TDDefaultStats:
     health: 100
     invulnerabilityTime: 1
@@ -203,10 +205,11 @@ MonoBehaviour:
     alliedTeams: []
     opposedTeams: []
     spiritPower: 100
-    shareSpiritPowerWithParty: 1
+    shareSpiritPowerWithParty: 0
   physicsbody: {fileID: 0}
   interactionPrefab: {fileID: 2444235702127718979, guid: 725c5b70fb134786d8042beab3ac77f3,
     type: 3}
+  inventory: {fileID: 0}
 --- !u!54 &276479557439573204
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -234,6 +237,23 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-5214302360751863057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5280812314677545379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 960821c5e901f2111abc1c8bcd14be07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  items: []
+  weapon: {fileID: 0}
+  utility: {fileID: 0}
+  consumable: {fileID: 0}
+  defense: {fileID: 0}
 --- !u!1 &9015803877294436844
 GameObject:
   m_ObjectHideFlags: 0

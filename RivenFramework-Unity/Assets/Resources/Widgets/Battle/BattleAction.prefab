@@ -484,12 +484,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   echoColor: {r: 0.16078432, g: 0.43529412, b: 0.81960785, a: 1}
-  pixelSize: 3
-  ringCount: 2
-  sidewaysTravelPixels: 8
+  pixelSize: 4
+  ringCount: 4
+  sidewaysTravelPixels: 17
   upDownTravelPixels: 2
-  startingOpacity: 0.8
-  ringLifetime: 1.4
+  startingOpacity: 0.636
+  ringLifetime: 1.35
   snapToPixelGrid: 0
   punchStrength: 0.1
   punchDuration: 0.2

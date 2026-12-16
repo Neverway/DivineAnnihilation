@@ -18,6 +18,8 @@ using UnityEngine;
         #region----------------( Inspector )--------------------------------------------------------------------------//
         [Header("Party Member")]
         public Sprite portrait;
+        [Header("Items")]
+        public TDPawnInventory startingInventory;
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
@@ -27,6 +29,7 @@ using UnityEngine;
     
         [HideInInspector] public Rigidbody physicsbody;
         [SerializeField] public GameObject interactionPrefab;
+        [HideInInspector] public TDPawnInventory inventory;
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
@@ -45,6 +48,7 @@ using UnityEngine;
 
             defaultStats = TDDefaultStats;
             currentStats = (TDPawnStats)TDDefaultStats.Clone();
+            inventory = startingInventory.Clone();
             action = new TDPawnActions();
         }
         #endregion
@@ -53,6 +57,7 @@ using UnityEngine;
         public void BindToPartyMember(PartyMember _member)
         {
             currentStats = _member.currentStats;
+            inventory = _member.inventory;
         }
         #endregion
 

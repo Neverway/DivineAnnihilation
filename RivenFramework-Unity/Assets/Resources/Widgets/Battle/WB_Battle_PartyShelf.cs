@@ -48,6 +48,8 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         private CanvasGroup canvasGroup;
         private float restY;
         private bool restCaptured;
+        private Color defaultBorderColor;
+        private Color defaultBackgroundColor;
         #endregion
 
         #endregion
@@ -62,6 +64,8 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         public void Bind(PartyMember _member)
         {
             member = _member;
+            defaultBorderColor = border.color;
+            defaultBackgroundColor = backgroundGradient.color;
             nameText.text = member.DisplayName;
             portrait.sprite = member.Icon;
             Refresh();
@@ -85,6 +89,12 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         {
             border.color = _color;
             backgroundGradient.color = _color;
+        }
+        
+        public void ResetActionColor()
+        {
+            border.color = defaultBorderColor;
+            backgroundGradient.color = defaultBackgroundColor;
         }
         
         public void SetFocus(ShelfFocus _focus)

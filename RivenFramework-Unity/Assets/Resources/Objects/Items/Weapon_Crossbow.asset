@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 339018ac75f64e36a28a848e978f033d, type: 3}
+  m_Name: Weapon_Crossbow
+  m_EditorClassIdentifier: 
+  id: Weapon_Crossbow
+  displayName: 
+  description: 
+  icon: {fileID: 21300000, guid: ffa3ff8cddd0f5011832b8cca1b2de78, type: 3}
+  stackSize: 1
+  canDiscard: 1
+  attackPower: 10

@@ -420,13 +420,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4298151654670827244}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6bcafdb5faf577bfbd5c03e6fe4e704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   currentFont: {fileID: 0}
-  defaultFont: {fileID: 11400000, guid: 2c045bfe6fc79dc1cbe7fd011d751e32, type: 2}
+  defaultFont: {fileID: 11400000, guid: 424625f6bc6aacce48bc766c50f9cd01, type: 2}
   dyslexiaAssistFont: {fileID: 11400000, guid: eb1dbb2ed3db32cc4a3ffcbf6ca1405a, type: 2}
   widgetManager: {fileID: 1119601117232352500}
 --- !u!114 &4298148357587920968
@@ -1043,10 +1043,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentParty: []
   startingParty:
-  - {fileID: 1956832168465236650, guid: c92a7b572d1c3ef75bdab06c70e34bd4, type: 3}
-  - {fileID: 1956832168465236650, guid: 15fb2023b9b9c1a09ab1443d10dce941, type: 3}
-  - {fileID: 1956832168465236650, guid: 02a6853a79de732eeb031850f9cc1674, type: 3}
-  - {fileID: 1956832168465236650, guid: e04fe5cf2ef1fd56bba8e2ba8fc7b52b, type: 3}
+  - {fileID: 3347336451837875586, guid: 24ef9a120afcfd89d87e25788db60fb9, type: 3}
+  - {fileID: 7924498750467711394, guid: 2f8953fb1b01a6e6196d4ebbddc5318a, type: 3}
+  - {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3, type: 3}
+  - {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf, type: 3}
 --- !u!114 &6524215442768372709
 MonoBehaviour:
   m_ObjectHideFlags: 0
