@@ -45,6 +45,7 @@ using UnityEngine;
         public event Action<BattleActionSelection> OnExecutionStepStarted;
         public event Action<BattleActionSelection, bool> OnExecutionStepFinished;
         public event Action OnAllEnemiesDefeated;
+        public event Action OnPartyDefeated;
         public IReadOnlyCollection<Pawn> GuardedPawns => guardedPawns;
         #endregion
 
@@ -73,8 +74,15 @@ using UnityEngine;
             selections.Clear();
             if (partyManager.Count == 0) return;
 
+            var first = NextLivingMember(0);
+            if (first < 0)
+            {
+                OnPartyDefeated?.Invoke();
+                return;
+            }
+
             SetPhase(BattlePhase.Action);
-            SetActiveMember(0);
+            SetActiveMember(first);
         }
 
         public PartyMember GetActiveMember() => activeMemberIndex >= 0 ? partyManager.Get(activeMemberIndex) : null;
@@ -87,19 +95,25 @@ using UnityEngine;
             selections.Add(_selection);
             OnActionCommitted?.Invoke(activeMemberIndex, _selection);
 
-            if (activeMemberIndex + 1 < partyManager.Count) SetActiveMember(activeMemberIndex + 1);
+            var next = NextLivingMember(activeMemberIndex + 1);
+            if (next >= 0) SetActiveMember(next);
             else BeginExecutionPhase();
         }
         
-        public bool CanGoBack => phase == BattlePhase.Action && activeMemberIndex > 0;
-        
+        public bool CanGoBack
+        {
+            get { return phase == BattlePhase.Action && PreviousLivingMember(activeMemberIndex - 1) >= 0; }
+        }
+
         public void GoBack()
         {
             if (!CanGoBack) return;
 
-            var previousIndex = activeMemberIndex - 1;
-            if (selections.Count > previousIndex)
-                selections.RemoveRange(previousIndex, selections.Count - previousIndex);
+            var previousIndex = PreviousLivingMember(activeMemberIndex - 1);
+
+            var previousMember = partyManager.Get(previousIndex);
+            var at = selections.FindIndex(selection => selection.member == previousMember);
+            if (at >= 0) selections.RemoveRange(at, selections.Count - at);
 
             OnActionCleared?.Invoke(previousIndex);
             SetActiveMember(previousIndex);
@@ -124,7 +138,8 @@ using UnityEngine;
             for (var step = 0; step <= PartyPawns.Count; step++)
             {
                 var selection = GetSelectionFor(current);
-                if (selection == null || selection.type != BattleActionType.Defend || selection.target == null || selection.target == current)
+                if (selection == null || selection.type != BattleActionType.Defend
+                                      || selection.target == null || selection.target == current || selection.target.isDead)
                     return current;
                 current = selection.target;
             }
@@ -147,8 +162,7 @@ using UnityEngine;
             {
                 var actor = GetPawn(selection.member);
 
-                var canPerform = actor != null && !actor.isDead && selection.target != null && !selection.target.isDead;
-                if (canPerform)
+                var canPerform = actor != null && !actor.isDead && TargetIsValid(selection);                if (canPerform)
                 {
                     OnExecutionStepStarted?.Invoke(selection);
                     var result = new MicroGameResult();
@@ -237,6 +251,33 @@ using UnityEngine;
         {
             activeMemberIndex = _index;
             OnActiveMemberChanged?.Invoke(_index);
+        }
+        
+        private bool IsDown(int _index)
+        {
+            var pawn = _index >= 0 && _index < PartyPawns.Count ? PartyPawns[_index] : null;
+            return pawn != null ? pawn.isDead : partyManager.Get(_index).currentStats.health <= 0f;
+        }
+
+        private int NextLivingMember(int _from)
+        {
+            for (var index = _from; index < partyManager.Count; index++)
+                if (!IsDown(index)) return index;
+            return -1;
+        }
+
+        private int PreviousLivingMember(int _from)
+        {
+            for (var index = _from; index >= 0; index--)
+                if (!IsDown(index)) return index;
+            return -1;
+        }
+        
+        private static bool TargetIsValid(BattleActionSelection _selection)
+        {
+            if (_selection.target == null) return false;
+            if (!_selection.target.isDead) return true;
+            return _selection.type == BattleActionType.Item && _selection.item != null && _selection.item.CanUseOnDowned;
         }
         #endregion
         #endregion

@@ -106,7 +106,7 @@ public class LB_Battle : MonoBehaviour
         foreach (var pawn in Combatants())
         {
             AnimatorOf(pawn)?.SetPose(BattlePose.Stance);
-            AnimatorOf(pawn)?.SetFacing(partyFront);
+            AnimatorOf(pawn)?.SetFacing(FrontOf(pawn));
         }
     }
 

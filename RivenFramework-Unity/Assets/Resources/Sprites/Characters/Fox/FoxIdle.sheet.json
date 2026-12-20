@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "revision": "1797756517288997379",
+  "revision": "1797802476648062296",
   "png": "FoxIdle.png",
   "master": "",
   "ppu": 100,
@@ -497,6 +497,48 @@
         {
           "sprite": "ThinkRight-07f979e3_003",
           "ms": 350
+        }
+      ]
+    },
+    {
+      "id": "DownRight-db2faa4b",
+      "name": "DownRight",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "DownRight-db2faa4b_000",
+          "guid": "eadad359148bbcde3865157b2d177f73",
+          "x": 0,
+          "y": 576
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "DownRight-db2faa4b_000",
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "DownLeft-1a05cf26",
+      "name": "DownLeft",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "DownLeft-1a05cf26_000",
+          "guid": "4090ee0c187472b4b5c90fc694587130",
+          "x": 0,
+          "y": 640
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "DownLeft-1a05cf26_000",
+          "ms": 100
         }
       ]
     }

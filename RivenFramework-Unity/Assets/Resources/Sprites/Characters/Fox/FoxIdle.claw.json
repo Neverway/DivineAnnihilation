@@ -786,7 +786,12 @@
       "col": 2,
       "row": 18,
       "loop": true,
-      "steps": []
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 100
+        }
+      ]
     },
     {
       "id": "DownLeft-1a05cf26",
@@ -794,7 +799,12 @@
       "col": 3,
       "row": 18,
       "loop": true,
-      "steps": []
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 100
+        }
+      ]
     }
   ],
   "sheets": [

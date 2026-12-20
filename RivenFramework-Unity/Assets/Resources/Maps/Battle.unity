@@ -775,7 +775,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ed87fe28feb1cfeab3322bb721e51af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnOffset: {x: 0, y: 0.35, z: -0.1}
+  spawnOffset: {x: 0, y: 0.3, z: -0.1}
   riseDistance: 0.25
   holdTime: 0.5
   damageColor: {r: 1, g: 1, b: 1, a: 1}

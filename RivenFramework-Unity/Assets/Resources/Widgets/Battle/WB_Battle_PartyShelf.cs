@@ -22,6 +22,8 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         [SerializeField] private float raiseHeight = 20f;
         [SerializeField] private float dimmedAlpha = 0.5f;
         [SerializeField] private float focusDuration = 0.15f;
+        [SerializeField] private float downedLowerHeight = 20f;
+        [SerializeField] private Color downedColor = new Color(0.35f, 0.05f, 0.05f);
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
@@ -33,8 +35,8 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         public Image hpbar;
         public Image spbar;
 
-        public Image border; // recolored to whatever the characters selected action is
-        public Image backgroundGradient; // recolored to whatever the characters selected action is
+        public Image border;
+        public Image backgroundGradient;
 
         public PartyMember member { get; private set; }
         #endregion
@@ -50,6 +52,8 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         private bool restCaptured;
         private Color defaultBorderColor;
         private Color defaultBackgroundColor;
+        private bool downed;
+        private ShelfFocus focus = ShelfFocus.Neutral;
         #endregion
 
         #endregion
@@ -73,6 +77,8 @@ public class WB_Battle_PartyShelf : MonoBehaviour
 
         public void Refresh()
         {
+            SetDowned(member.currentStats.health <= 0f);
+            
             hp.text = $"HP {member.currentStats.health}/{member.MaxStats.health}";
             hpbar.fillAmount = member.currentStats.health / member.MaxStats.health;
 
@@ -87,17 +93,43 @@ public class WB_Battle_PartyShelf : MonoBehaviour
 
         public void SetActionColor(Color _color)
         {
-            border.color = _color;
-            backgroundGradient.color = _color;
+            if (downed) return;
+            ApplyColors(_color);
         }
         
         public void ResetActionColor()
         {
-            border.color = defaultBorderColor;
-            backgroundGradient.color = defaultBackgroundColor;
+            ApplyColors(downed ? downedColor : defaultBorderColor, downed ? downedColor : defaultBackgroundColor);
         }
         
         public void SetFocus(ShelfFocus _focus)
+        {
+            focus = _focus;
+            ApplyFocus();
+        }
+        #endregion
+
+        #region----------------( Internal )--------------------------------------------------------------------------- //
+        private void SetDowned(bool _downed)
+        {
+            if (downed == _downed) return;
+            downed = _downed;
+            ResetActionColor();
+            ApplyFocus();
+        }
+
+        private void ApplyColors(Color _color)
+        {
+            ApplyColors(_color, _color);
+        }
+
+        private void ApplyColors(Color _border, Color _background)
+        {
+            border.color = _border;
+            backgroundGradient.color = _background;
+        }
+
+        private void ApplyFocus()
         {
             if (!restCaptured)
             {
@@ -108,18 +140,14 @@ public class WB_Battle_PartyShelf : MonoBehaviour
                 restCaptured = true;
             }
 
-            var targetY = restY + (_focus == ShelfFocus.Active ? raiseHeight : 0f);
-            var targetAlpha = _focus == ShelfFocus.Dimmed ? dimmedAlpha : 1f;
+            var targetY = downed ? restY - downedLowerHeight : restY + (focus == ShelfFocus.Active ? raiseHeight : 0f);
+            var targetAlpha = focus == ShelfFocus.Dimmed ? dimmedAlpha : 1f;
 
             rect.DOKill();
             canvasGroup.DOKill();
             rect.DOAnchorPosY(targetY, focusDuration).SetEase(Ease.OutCubic).SetLink(gameObject);
             canvasGroup.DOFade(targetAlpha, focusDuration).SetLink(gameObject);
         }
-        #endregion
-
-        #region----------------( Internal )--------------------------------------------------------------------------- //
-
         #endregion
 
         #endregion

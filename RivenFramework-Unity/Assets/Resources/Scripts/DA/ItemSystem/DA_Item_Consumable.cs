@@ -17,6 +17,7 @@ using UnityEngine;
         #region====================================( Variables )======================================================//
         #region----------------( Inspector )--------------------------------------------------------------------------//
         public TargetDefault defaultTarget = TargetDefault.Self;
+        public bool CanUseOnDowned = false;
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//

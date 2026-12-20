@@ -60,7 +60,7 @@ using UnityEngine;
                 if (delta < -0.001f) Spawn(entry.pawn, Mathf.CeilToInt(-delta).ToString(), damageColor, 0f);
                 else if (delta > 0.001f) Spawn(entry.pawn, Mathf.CeilToInt(delta).ToString(), healColor, 0f);
 
-                if (entry.pawn.isDead && !entry.dead) Spawn(entry.pawn, "DOWN", downColor, 0.5f);
+                if (entry.pawn.isDead && !entry.dead) Spawn(entry.pawn, "DOWN", downColor, -0.05f);
                 entry.dead = entry.pawn.isDead;
             }
         }

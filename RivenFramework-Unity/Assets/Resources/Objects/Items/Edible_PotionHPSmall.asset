@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Edible_PotionHPSmall
   m_EditorClassIdentifier: 
   id: Edible_PotionHPSmall
-  displayName: 
+  displayName: Potion HPSmall
   description: 
   icon: {fileID: 21300000, guid: 23e5b2d0eb82c0595a13f7132cc414d7, type: 3}
   stackSize: 3
   canDiscard: 1
+  defaultTarget: 0
+  CanUseOnDowned: 1
   healAmount: 15

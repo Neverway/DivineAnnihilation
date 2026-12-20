@@ -43,6 +43,8 @@ using UnityEngine;
         private static readonly int FlashAmountId = Shader.PropertyToID("_FlashAmount");
         private MaterialPropertyBlock flashBlock;
         private Tween targetedTween;
+        private static readonly int IdleXId = Animator.StringToHash("IdleX");
+        private static readonly int IdleYId = Animator.StringToHash("IdleY");
         #endregion
         #endregion
 
@@ -88,7 +90,9 @@ using UnityEngine;
 
         public void SetFacing(float _direction)
         {
-            if (spriteRenderer) spriteRenderer.flipX = (_direction > 0f) != spriteFacesRight;
+            if (!animator) return;
+            animator.SetFloat(IdleXId, _direction > 0f ? 1f : -1f);
+            animator.SetFloat(IdleYId, 0f);
         }
         
         public void SetTargeted(bool _targeted)

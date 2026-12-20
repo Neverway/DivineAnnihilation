@@ -212,9 +212,9 @@ ScriptedImporter:
       frameIndex: 0
       cellRect:
         x: 10
-        y: 1024
-        width: 234
-        height: 189
+        y: 0
+        width: 245
+        height: 1213
       spriteId: aa299e561a8a0be538c47ffd414dc71c
     - name: Layer 1_Frame_1
       frameIndex: 1

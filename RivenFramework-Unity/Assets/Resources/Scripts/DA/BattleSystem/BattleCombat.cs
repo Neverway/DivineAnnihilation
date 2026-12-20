@@ -45,9 +45,16 @@ using UnityEngine;
             stats.invulnerabilityTime = original;
         }
 
-        public static void Heal(Pawn _target, float _amount)
+        public static void Heal(Pawn _target, float _amount, bool _canRevive = true)
         {
-            if (_target == null || _target.isDead || _amount <= 0f) return;
+            if (_target == null || _amount <= 0f) return;
+
+            if (_target.isDead)
+            {
+                if (!_canRevive) return;
+                _target.isDead = false;
+            }
+
             _target.ModifyHealth(_amount);
         }
         #endregion
