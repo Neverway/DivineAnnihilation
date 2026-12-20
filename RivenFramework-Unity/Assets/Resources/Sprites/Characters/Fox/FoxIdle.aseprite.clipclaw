@@ -1,0 +1,157 @@
+ClipClaw 1
+fill	0	192	64	1	#ef37ff
+fill	0	192	1	64	#ef37ff
+fill	0	256	1	64	#ef37ff
+fill	0	383	64	1	#ef37ff
+fill	0	320	1	64	#ef37ff
+fill	64	192	64	1	#ef37ff
+fill	64	383	64	1	#ef37ff
+fill	128	192	64	1	#ef37ff
+fill	128	383	64	1	#ef37ff
+fill	192	192	64	1	#ef37ff
+fill	255	192	1	64	#ef37ff
+fill	255	256	1	64	#ef37ff
+fill	192	383	64	1	#ef37ff
+fill	255	320	1	64	#ef37ff
+fill	0	384	64	1	#04b7ff
+fill	0	384	1	64	#04b7ff
+fill	0	448	1	64	#04b7ff
+fill	0	575	64	1	#04b7ff
+fill	0	512	1	64	#04b7ff
+fill	64	384	64	1	#04b7ff
+fill	64	575	64	1	#04b7ff
+fill	128	384	64	1	#04b7ff
+fill	128	575	64	1	#04b7ff
+fill	192	384	64	1	#04b7ff
+fill	255	384	1	64	#04b7ff
+fill	255	448	1	64	#04b7ff
+fill	192	575	64	1	#04b7ff
+fill	255	512	1	64	#04b7ff
+fill	0	576	64	1	#ffb300
+fill	0	576	1	64	#ffb300
+fill	0	640	1	64	#ffb300
+fill	0	767	64	1	#ffb300
+fill	0	704	1	64	#ffb300
+fill	64	576	64	1	#ffb300
+fill	64	767	64	1	#ffb300
+fill	128	576	64	1	#ffb300
+fill	128	767	64	1	#ffb300
+fill	192	576	64	1	#ffb300
+fill	255	576	1	64	#ffb300
+fill	255	640	1	64	#ffb300
+fill	192	767	64	1	#ffb300
+fill	255	704	1	64	#ffb300
+fill	0	768	64	1	#66bb6a
+fill	0	768	1	64	#66bb6a
+fill	0	832	1	64	#66bb6a
+fill	0	959	64	1	#66bb6a
+fill	0	896	1	64	#66bb6a
+fill	64	768	64	1	#66bb6a
+fill	64	959	64	1	#66bb6a
+fill	128	768	64	1	#66bb6a
+fill	128	959	64	1	#66bb6a
+fill	192	768	64	1	#66bb6a
+fill	255	768	1	64	#66bb6a
+fill	255	832	1	64	#66bb6a
+fill	192	959	64	1	#66bb6a
+fill	255	896	1	64	#66bb6a
+fill	0	960	64	1	#ff7043
+fill	0	960	1	64	#ff7043
+fill	0	1087	64	1	#ff7043
+fill	0	1024	1	64	#ff7043
+fill	64	960	64	1	#ff7043
+fill	64	1087	64	1	#ff7043
+fill	128	960	64	1	#ff7043
+fill	128	1087	64	1	#ff7043
+fill	192	960	64	1	#ff7043
+fill	255	960	1	64	#ff7043
+fill	192	1087	64	1	#ff7043
+fill	255	1024	1	64	#ff7043
+fill	0	1088	64	1	#e5e5e5
+fill	0	1088	1	64	#e5e5e5
+fill	0	1215	64	1	#e5e5e5
+fill	0	1152	1	64	#e5e5e5
+fill	64	1088	64	1	#e5e5e5
+fill	64	1215	64	1	#e5e5e5
+fill	128	1088	64	1	#e5e5e5
+fill	128	1215	64	1	#e5e5e5
+fill	192	1088	64	1	#e5e5e5
+fill	255	1088	1	64	#e5e5e5
+fill	192	1215	64	1	#e5e5e5
+fill	255	1152	1	64	#e5e5e5
+cell	0	0	64	64	#ffffff	IdleFront
+cell	64	0	64	64	#ffffff	IdleBack
+cell	128	0	64	64	#ffffff	IdleRight
+cell	192	0	64	64	#ffffff	IdleLeft
+cell	0	64	64	64	#ffffff	WalkFront
+cell	64	64	64	64	#ffffff	WalkBack
+cell	128	64	64	64	#ffffff	WalkRight
+cell	192	64	64	64	#ffffff	WalkLeft
+cell	0	192	64	64	#ef37ff	BladedChargeFront
+cell	64	192	64	64	#ef37ff	BladedChargeBack
+cell	128	192	64	64	#ef37ff	BladedChargeRight
+cell	192	192	64	64	#ef37ff	BladedChargeLeft
+cell	0	256	64	64	#ef37ff	BladedSwingFront
+cell	64	256	64	64	#ef37ff	BladedSwingBack
+cell	128	256	64	64	#ef37ff	BladedSwingRight
+cell	192	256	64	64	#ef37ff	BladedSwingLeft
+cell	0	320	64	64	#ef37ff	BladedIdleFront
+cell	64	320	64	64	#ef37ff	BladedIdleBack
+cell	128	320	64	64	#ef37ff	BladedIdleRight
+cell	192	320	64	64	#ef37ff	BladedIdleLeft
+cell	0	384	64	64	#04b7ff	BludgeoningChargeFront
+cell	64	384	64	64	#04b7ff	BludgeoningChargeBack
+cell	128	384	64	64	#04b7ff	BludgeoningChargeRight
+cell	192	384	64	64	#04b7ff	BludgeoningChargeLeft
+cell	0	448	64	64	#04b7ff	BludgeoningSwingFront
+cell	64	448	64	64	#04b7ff	BludgeoningSwingBack
+cell	128	448	64	64	#04b7ff	BludgeoningSwingRight
+cell	192	448	64	64	#04b7ff	BludgeoningSwingLeft
+cell	0	512	64	64	#04b7ff	BludgeoningIdleFront
+cell	64	512	64	64	#04b7ff	BludgeoningIdleBack
+cell	128	512	64	64	#04b7ff	BludgeoningIdleRight
+cell	192	512	64	64	#04b7ff	BludgeoningIdleLeft
+cell	0	576	64	64	#ffb300	PolearmChargeFront
+cell	64	576	64	64	#ffb300	PolearmChargeBack
+cell	128	576	64	64	#ffb300	PolearmChargeRight
+cell	192	576	64	64	#ffb300	PolearmChargeLeft
+cell	0	640	64	64	#ffb300	PolearmSwingFront
+cell	64	640	64	64	#ffb300	PolearmSwingBack
+cell	128	640	64	64	#ffb300	PolearmSwingRight
+cell	192	640	64	64	#ffb300	PolearmSwingLeft
+cell	0	704	64	64	#ffb300	PolearmIdleFront
+cell	64	704	64	64	#ffb300	PolearmIdleBack
+cell	128	704	64	64	#ffb300	PolearmIdleRight
+cell	192	704	64	64	#ffb300	PolearmIdleLeft
+cell	0	768	64	64	#66bb6a	RangedChargeFront
+cell	64	768	64	64	#66bb6a	RangedChargeBack
+cell	128	768	64	64	#66bb6a	RangedChargeRight
+cell	192	768	64	64	#66bb6a	RangedChargeLeft
+cell	0	832	64	64	#66bb6a	RangedSwingFront
+cell	64	832	64	64	#66bb6a	RangedSwingBack
+cell	128	832	64	64	#66bb6a	RangedSwingRight
+cell	192	832	64	64	#66bb6a	RangedSwingLeft
+cell	0	896	64	64	#66bb6a	RangedIdleFront
+cell	64	896	64	64	#66bb6a	RangedIdleBack
+cell	128	896	64	64	#66bb6a	RangedIdleRight
+cell	192	896	64	64	#66bb6a	RangedIdleLeft
+cell	0	128	64	64	#ffffff	ThinkFront
+cell	64	128	64	64	#ffffff	ThinkBack
+cell	128	128	64	64	#ffffff	ThinkRight
+cell	192	128	64	64	#ffffff	ThinkLeft
+cell	0	960	64	64	#ff7043	ItemChargeFront
+cell	64	960	64	64	#ff7043	ItemChargeBack
+cell	128	960	64	64	#ff7043	ItemChargeRight
+cell	192	960	64	64	#ff7043	ItemChargeLeft
+cell	0	1024	64	64	#ff7043	ItemReleaseFront
+cell	64	1024	64	64	#ff7043	ItemReleaseBack
+cell	128	1024	64	64	#ff7043	ItemReleaseRight
+cell	192	1024	64	64	#ff7043	ItemReleaseLeft
+cell	0	1088	64	64	#e5e5e5	HurtFront
+cell	64	1088	64	64	#e5e5e5	HurtBack
+cell	128	1088	64	64	#e5e5e5	HurtRight
+cell	192	1088	64	64	#e5e5e5	HurtLeft
+cell	0	1152	64	64	#e5e5e5	DownFront
+cell	64	1152	64	64	#e5e5e5	DownBack
+cell	128	1152	64	64	#e5e5e5	DownRight
+cell	192	1152	64	64	#e5e5e5	DownLeft

@@ -133,13 +133,13 @@ PrefabInstance:
     - target: {fileID: 6344535015495621136, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
         type: 3}
       propertyPath: m_FlipX
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6344535015495621136, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
         type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: fe8c2c4ed5dcf1b65afa616c54956cd9,
+      objectReference: {fileID: 1306879125, guid: e0d0d0a000ce7b3b79de12bea93aa046,
         type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

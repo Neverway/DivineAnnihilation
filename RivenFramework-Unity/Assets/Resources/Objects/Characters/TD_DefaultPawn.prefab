@@ -61,6 +61,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9143716181222339791}
   - component: {fileID: 6344535015495621136}
+  - component: {fileID: 6633918151647272564}
   m_Layer: 0
   m_Name: Sprite
   m_TagString: Untagged
@@ -135,6 +136,27 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &6633918151647272564
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 301759777167726172}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1fe7a4202c2f8b69484f575e0e6beecb, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &5280812314677545379
 GameObject:
   m_ObjectHideFlags: 0
@@ -219,6 +241,7 @@ MonoBehaviour:
     utility: {fileID: 0}
     consumable: {fileID: 0}
     defense: {fileID: 0}
+  animator: {fileID: 0}
 --- !u!54 &276479557439573204
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -1,0 +1,504 @@
+{
+  "format": 2,
+  "revision": "1797756517288997379",
+  "png": "FoxIdle.png",
+  "master": "",
+  "ppu": 100,
+  "cellW": 64,
+  "cellH": 64,
+  "pivotX": 0.5,
+  "pivotY": 0.0,
+  "animations": [
+    {
+      "id": "IdleFront-3845d9b2",
+      "name": "IdleFront",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "IdleFront-3845d9b2_000",
+          "guid": "b5dd42fbf4e92c3127abc156da399171",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "name": "IdleFront-3845d9b2_001",
+          "guid": "38659b1d9e9960b596df51c685a1172b",
+          "x": 64,
+          "y": 0
+        },
+        {
+          "name": "IdleFront-3845d9b2_002",
+          "guid": "24807cd9176feb3ccc0abb6dced84cc8",
+          "x": 128,
+          "y": 0
+        },
+        {
+          "name": "IdleFront-3845d9b2_003",
+          "guid": "d822ed0435cc4758fdae6a7b3668e5cf",
+          "x": 192,
+          "y": 0
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "IdleFront-3845d9b2_000",
+          "ms": 6000
+        },
+        {
+          "sprite": "IdleFront-3845d9b2_001",
+          "ms": 100
+        },
+        {
+          "sprite": "IdleFront-3845d9b2_000",
+          "ms": 6000
+        },
+        {
+          "sprite": "IdleFront-3845d9b2_002",
+          "ms": 100
+        },
+        {
+          "sprite": "IdleFront-3845d9b2_000",
+          "ms": 6000
+        },
+        {
+          "sprite": "IdleFront-3845d9b2_003",
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "IdleBack-175aa215",
+      "name": "IdleBack",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "IdleBack-175aa215_000",
+          "guid": "b637c48a95b885b79c56c6e0a7168485",
+          "x": 0,
+          "y": 64
+        },
+        {
+          "name": "IdleBack-175aa215_001",
+          "guid": "9fec32bc9ef104e4dc72c510820b8b18",
+          "x": 64,
+          "y": 64
+        },
+        {
+          "name": "IdleBack-175aa215_002",
+          "guid": "9f30a3a356b95b52a56ef4e28be82ba1",
+          "x": 128,
+          "y": 64
+        },
+        {
+          "name": "IdleBack-175aa215_003",
+          "guid": "f1e0bf6a33a6b8a12d2f8c6df4599bc5",
+          "x": 192,
+          "y": 64
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "IdleBack-175aa215_000",
+          "ms": 6000
+        },
+        {
+          "sprite": "IdleBack-175aa215_001",
+          "ms": 100
+        },
+        {
+          "sprite": "IdleBack-175aa215_000",
+          "ms": 6000
+        },
+        {
+          "sprite": "IdleBack-175aa215_002",
+          "ms": 100
+        },
+        {
+          "sprite": "IdleBack-175aa215_000",
+          "ms": 6000
+        },
+        {
+          "sprite": "IdleBack-175aa215_003",
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "IdleRight-cff116f5",
+      "name": "IdleRight",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "IdleRight-cff116f5_000",
+          "guid": "5c3de5d4bac00e6a1792e6dd7ef9c196",
+          "x": 0,
+          "y": 128
+        },
+        {
+          "name": "IdleRight-cff116f5_001",
+          "guid": "dbfd4f2d7f871ff281a83ef48591edc9",
+          "x": 64,
+          "y": 128
+        },
+        {
+          "name": "IdleRight-cff116f5_002",
+          "guid": "b5184ba0624f3a734a7f2ef44e62c65d",
+          "x": 128,
+          "y": 128
+        },
+        {
+          "name": "IdleRight-cff116f5_003",
+          "guid": "0e8eff9f919c6a5375652b4dd95556c8",
+          "x": 192,
+          "y": 128
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "IdleRight-cff116f5_000",
+          "ms": 6000
+        },
+        {
+          "sprite": "IdleRight-cff116f5_001",
+          "ms": 100
+        },
+        {
+          "sprite": "IdleRight-cff116f5_000",
+          "ms": 6000
+        },
+        {
+          "sprite": "IdleRight-cff116f5_002",
+          "ms": 100
+        },
+        {
+          "sprite": "IdleRight-cff116f5_000",
+          "ms": 6000
+        },
+        {
+          "sprite": "IdleRight-cff116f5_003",
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "IdleLeft-6cb73eee",
+      "name": "IdleLeft",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "IdleLeft-6cb73eee_000",
+          "guid": "57019cabae1adc52ad5c83465cbf3382",
+          "x": 0,
+          "y": 192
+        },
+        {
+          "name": "IdleLeft-6cb73eee_001",
+          "guid": "bf1535af1d74f7b16a1be2032b1a6955",
+          "x": 64,
+          "y": 192
+        },
+        {
+          "name": "IdleLeft-6cb73eee_002",
+          "guid": "fb102f0d3c060541a139bad17a5093f2",
+          "x": 128,
+          "y": 192
+        },
+        {
+          "name": "IdleLeft-6cb73eee_003",
+          "guid": "62d388ecbe9deff6f7e7abb4f9780584",
+          "x": 192,
+          "y": 192
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "IdleLeft-6cb73eee_000",
+          "ms": 6000
+        },
+        {
+          "sprite": "IdleLeft-6cb73eee_001",
+          "ms": 100
+        },
+        {
+          "sprite": "IdleLeft-6cb73eee_000",
+          "ms": 6000
+        },
+        {
+          "sprite": "IdleLeft-6cb73eee_002",
+          "ms": 100
+        },
+        {
+          "sprite": "IdleLeft-6cb73eee_000",
+          "ms": 6000
+        },
+        {
+          "sprite": "IdleLeft-6cb73eee_003",
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "walkFront-a2478958",
+      "name": "WalkFront",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "walkFront-a2478958_000",
+          "guid": "7df2062599a02f55c0e97545e2ee986a",
+          "x": 0,
+          "y": 256
+        },
+        {
+          "name": "walkFront-a2478958_001",
+          "guid": "c8086ab68f573cb0f45b51aad72f5422",
+          "x": 64,
+          "y": 256
+        },
+        {
+          "name": "walkFront-a2478958_002",
+          "guid": "0a998f672cb01c99cc0b3506b557406f",
+          "x": 128,
+          "y": 256
+        },
+        {
+          "name": "walkFront-a2478958_003",
+          "guid": "a45abe7eed78d500eff2cb980a2c2803",
+          "x": 192,
+          "y": 256
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "walkFront-a2478958_000",
+          "ms": 250
+        },
+        {
+          "sprite": "walkFront-a2478958_001",
+          "ms": 250
+        },
+        {
+          "sprite": "walkFront-a2478958_002",
+          "ms": 250
+        },
+        {
+          "sprite": "walkFront-a2478958_003",
+          "ms": 250
+        }
+      ]
+    },
+    {
+      "id": "WalkBack-68f6677a",
+      "name": "WalkBack",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "WalkBack-68f6677a_000",
+          "guid": "1ca457cc8b1f34a0d65c8dcc7e88cf8e",
+          "x": 0,
+          "y": 320
+        },
+        {
+          "name": "WalkBack-68f6677a_001",
+          "guid": "fe3bef9445918e489de0f3e9a76dac7c",
+          "x": 64,
+          "y": 320
+        },
+        {
+          "name": "WalkBack-68f6677a_002",
+          "guid": "e37b58c573ddeadc36fbfdfde2161568",
+          "x": 128,
+          "y": 320
+        },
+        {
+          "name": "WalkBack-68f6677a_003",
+          "guid": "1c481e9b94c9ccfef7ebda706a0b39a3",
+          "x": 192,
+          "y": 320
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "WalkBack-68f6677a_000",
+          "ms": 250
+        },
+        {
+          "sprite": "WalkBack-68f6677a_001",
+          "ms": 250
+        },
+        {
+          "sprite": "WalkBack-68f6677a_002",
+          "ms": 250
+        },
+        {
+          "sprite": "WalkBack-68f6677a_003",
+          "ms": 250
+        }
+      ]
+    },
+    {
+      "id": "WalkRight-03f93be6",
+      "name": "WalkRight",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "WalkRight-03f93be6_000",
+          "guid": "763f93799bf4a4e1cd4bd1539a161d4a",
+          "x": 0,
+          "y": 384
+        },
+        {
+          "name": "WalkRight-03f93be6_001",
+          "guid": "afee18be5c3f1f029ec550e4e9d6edcc",
+          "x": 64,
+          "y": 384
+        },
+        {
+          "name": "WalkRight-03f93be6_002",
+          "guid": "706b22944ecf0aa0723f6a3ae1cfbd62",
+          "x": 128,
+          "y": 384
+        },
+        {
+          "name": "WalkRight-03f93be6_003",
+          "guid": "5f46aae818613582001be2fc20985591",
+          "x": 192,
+          "y": 384
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "WalkRight-03f93be6_000",
+          "ms": 250
+        },
+        {
+          "sprite": "WalkRight-03f93be6_001",
+          "ms": 250
+        },
+        {
+          "sprite": "WalkRight-03f93be6_002",
+          "ms": 250
+        },
+        {
+          "sprite": "WalkRight-03f93be6_003",
+          "ms": 250
+        }
+      ]
+    },
+    {
+      "id": "WalkLeft-bedc2f87",
+      "name": "WalkLeft",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "WalkLeft-bedc2f87_000",
+          "guid": "e9dd31e4b923f64eaf06eb7d008c3948",
+          "x": 0,
+          "y": 448
+        },
+        {
+          "name": "WalkLeft-bedc2f87_001",
+          "guid": "99e2d3040b351d73447532484254c443",
+          "x": 64,
+          "y": 448
+        },
+        {
+          "name": "WalkLeft-bedc2f87_002",
+          "guid": "21215fce90f4d271fa2510aac5a2afeb",
+          "x": 128,
+          "y": 448
+        },
+        {
+          "name": "WalkLeft-bedc2f87_003",
+          "guid": "8d737a8a3012f9c3be26d8aacf7c8bfe",
+          "x": 192,
+          "y": 448
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "WalkLeft-bedc2f87_000",
+          "ms": 250
+        },
+        {
+          "sprite": "WalkLeft-bedc2f87_001",
+          "ms": 250
+        },
+        {
+          "sprite": "WalkLeft-bedc2f87_002",
+          "ms": 250
+        },
+        {
+          "sprite": "WalkLeft-bedc2f87_003",
+          "ms": 250
+        }
+      ]
+    },
+    {
+      "id": "ThinkRight-07f979e3",
+      "name": "ThinkRight",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "ThinkRight-07f979e3_000",
+          "guid": "ec2ccd6411711051533782b65f1e4007",
+          "x": 0,
+          "y": 512
+        },
+        {
+          "name": "ThinkRight-07f979e3_001",
+          "guid": "aa05178b9ec396aebf97057a97ad124f",
+          "x": 64,
+          "y": 512
+        },
+        {
+          "name": "ThinkRight-07f979e3_002",
+          "guid": "fd781e2a7c40824c3fc70a3e7d1a08df",
+          "x": 128,
+          "y": 512
+        },
+        {
+          "name": "ThinkRight-07f979e3_003",
+          "guid": "b13ad6d0fb821bff2f542d9d8874e825",
+          "x": 192,
+          "y": 512
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "ThinkRight-07f979e3_000",
+          "ms": 350
+        },
+        {
+          "sprite": "ThinkRight-07f979e3_001",
+          "ms": 350
+        },
+        {
+          "sprite": "ThinkRight-07f979e3_002",
+          "ms": 350
+        },
+        {
+          "sprite": "ThinkRight-07f979e3_003",
+          "ms": 350
+        }
+      ]
+    }
+  ]
+}

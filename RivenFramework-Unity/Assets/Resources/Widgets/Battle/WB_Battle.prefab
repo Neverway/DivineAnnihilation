@@ -660,6 +660,7 @@ MonoBehaviour:
   - {fileID: 2335581539947489135}
   - {fileID: 135911992941445101}
   - {fileID: 6832716926897293948}
+  partySPBarRoot: {fileID: 1490919838919639051}
   partySPBar: {fileID: 99597750750367964}
   partySP: {fileID: 1222863554781436840}
   partySPBarFade: {fileID: 4968249127684877613}
@@ -1640,16 +1641,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PartyMember
       objectReference: {fileID: 0}
-    - target: {fileID: 4563003929694075108, guid: 444dfe5057d503bd28951f899158bbb1,
-        type: 3}
-      propertyPath: m_FillAmount
-      value: 0.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 7974579284684596066, guid: 444dfe5057d503bd28951f899158bbb1,
-        type: 3}
-      propertyPath: m_text
-      value: SP  75 / 100
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1781,21 +1772,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2626582603317546569, guid: 444dfe5057d503bd28951f899158bbb1,
-        type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: c9c6bee8eee66096380ddfe98fbb5f25,
-        type: 3}
     - target: {fileID: 4184249202209098940, guid: 444dfe5057d503bd28951f899158bbb1,
         type: 3}
       propertyPath: m_Name
       value: PartyMember (3)
-      objectReference: {fileID: 0}
-    - target: {fileID: 7933160079045002689, guid: 444dfe5057d503bd28951f899158bbb1,
-        type: 3}
-      propertyPath: m_text
-      value: Sam
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2099,21 +2079,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2626582603317546569, guid: 444dfe5057d503bd28951f899158bbb1,
-        type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: 36b915dc6b9a74ad2bf277e489c702fc,
-        type: 3}
     - target: {fileID: 4184249202209098940, guid: 444dfe5057d503bd28951f899158bbb1,
         type: 3}
       propertyPath: m_Name
       value: PartyMember (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 7933160079045002689, guid: 444dfe5057d503bd28951f899158bbb1,
-        type: 3}
-      propertyPath: m_text
-      value: Miyu
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2630,26 +2599,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2626582603317546569, guid: 444dfe5057d503bd28951f899158bbb1,
-        type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: fb5f21f3d43c79279a32672e303054fe,
-        type: 3}
     - target: {fileID: 4184249202209098940, guid: 444dfe5057d503bd28951f899158bbb1,
         type: 3}
       propertyPath: m_Name
       value: PartyMember (2)
-      objectReference: {fileID: 0}
-    - target: {fileID: 7933160079045002689, guid: 444dfe5057d503bd28951f899158bbb1,
-        type: 3}
-      propertyPath: m_text
-      value: Casey
-      objectReference: {fileID: 0}
-    - target: {fileID: 7933160079045002689, guid: 444dfe5057d503bd28951f899158bbb1,
-        type: 3}
-      propertyPath: m_fontSize
-      value: 33.35
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

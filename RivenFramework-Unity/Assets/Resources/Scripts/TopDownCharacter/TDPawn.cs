@@ -30,6 +30,7 @@ using UnityEngine;
         [HideInInspector] public Rigidbody physicsbody;
         [SerializeField] public GameObject interactionPrefab;
         [HideInInspector] public TDPawnInventory inventory;
+        [HideInInspector] public Animator animator;
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
@@ -50,6 +51,8 @@ using UnityEngine;
             currentStats = (TDPawnStats)TDDefaultStats.Clone();
             inventory = startingInventory.Clone();
             action = new TDPawnActions();
+            OnPawnHurt += () => animator.Play("Hurt");
+            OnPawnDeath += () => animator.Play("Down");
         }
         #endregion
 

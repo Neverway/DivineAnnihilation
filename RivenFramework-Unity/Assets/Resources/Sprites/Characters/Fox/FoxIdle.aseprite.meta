@@ -1,0 +1,378 @@
+fileFormatVersion: 2
+guid: feea77e33131aef0fa5f78a36e347d78
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  previousAsepriteImporterSettings:
+    fileImportMode: 0
+    importHiddenLayers: 0
+    layerImportMode: 0
+    defaultPivotSpace: 0
+    defaultPivotAlignment: 7
+    customPivotPosition: {x: 0.5, y: 0.5}
+    spritePadding: 0
+    generateModelPrefab: 1
+    generateAnimationClips: 1
+    addSortingGroup: 1
+    addShadowCasters: 0
+  asepriteImporterSettings:
+    fileImportMode: 0
+    importHiddenLayers: 0
+    layerImportMode: 0
+    defaultPivotSpace: 0
+    defaultPivotAlignment: 7
+    customPivotPosition: {x: 0.5, y: 0.5}
+    spritePadding: 0
+    generateModelPrefab: 1
+    generateAnimationClips: 1
+    addSortingGroup: 1
+    addShadowCasters: 0
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 639330913484342960
+  textureAssetName: 
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  animatedSpriteImportData:
+  - name: FoxIdle
+    originalName: 
+    pivot: {x: 0.6, y: -2}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 320
+      height: 320
+    spriteID: ef3dc47f844acf687bb2e3ee25b83596
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+  - name: FoxIdle_Frame_1
+    originalName: 
+    pivot: {x: 0.5, y: -13.639343}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 332
+      width: 232
+      height: 61
+    spriteID: fdf7195a0ea6b4226bce84e502ae641b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 332}
+  - name: FoxIdle_Frame_2
+    originalName: 
+    pivot: {x: 0.5, y: -13.639343}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 244
+      y: 332
+      width: 232
+      height: 61
+    spriteID: 054170f9a317266ec9e145ffc7cf5c97
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 244, y: 332}
+  - name: FoxIdle_Frame_3
+    originalName: 
+    pivot: {x: 0.5, y: -13.639343}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 401
+      width: 232
+      height: 61
+    spriteID: 082c7ced3c399db2a9ec0247efaf0522
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 401}
+  spriteSheetImportData: []
+  asepriteLayers:
+  - layerIndex: 0
+    guid: 1317222744
+    name: Layer 1
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Layer 1_Frame_0
+      frameIndex: 0
+      cellRect:
+        x: 10
+        y: 1024
+        width: 234
+        height: 189
+      spriteId: aa299e561a8a0be538c47ffd414dc71c
+    - name: Layer 1_Frame_1
+      frameIndex: 1
+      cellRect:
+        x: 12
+        y: 1024
+        width: 232
+        height: 189
+      spriteId: 3527928e75a370330abf1f65e595a017
+    - name: Layer 1_Frame_2
+      frameIndex: 2
+      cellRect:
+        x: 10
+        y: 1024
+        width: 234
+        height: 189
+      spriteId: 6c60212d15b4dc8d3958a31038ce9d22
+    - name: Layer 1_Frame_3
+      frameIndex: 3
+      cellRect:
+        x: 12
+        y: 1024
+        width: 232
+        height: 189
+      spriteId: 82affb06da2aa92d0b5bf570c2cff0ae
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 1
+    guid: 1317223934
+    name: Layer 4
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Layer 4_Frame_0
+      frameIndex: 0
+      cellRect:
+        x: 160
+        y: 1050
+        width: 20
+        height: 34
+      spriteId: acfdefe41f9623085ab72385f570b8d8
+    - name: Layer 4_Frame_1
+      frameIndex: 1
+      cellRect:
+        x: 160
+        y: 1050
+        width: 20
+        height: 36
+      spriteId: 42d8cb1c437d16e629fa9681ad13ac47
+    - name: Layer 4_Frame_2
+      frameIndex: 2
+      cellRect:
+        x: 160
+        y: 1050
+        width: 20
+        height: 36
+      spriteId: 61a85bd3a8b67626a9e544053bdf4130
+    - name: Layer 4_Frame_3
+      frameIndex: 3
+      cellRect:
+        x: 160
+        y: 1050
+        width: 20
+        height: 36
+      spriteId: 983f14b7d0f77330eb2db15fe56d9629
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 2
+    guid: 1317224334
+    name: Layer 5
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Layer 5_Frame_0
+      frameIndex: 0
+      cellRect:
+        x: 144
+        y: 1037
+        width: 11
+        height: 24
+      spriteId: ba993353d130d5620adbf7defeeeb183
+    - name: Layer 5_Frame_1
+      frameIndex: 1
+      cellRect:
+        x: 144
+        y: 1037
+        width: 11
+        height: 24
+      spriteId: ac74a315ea2e28133bcc0c460d561a14
+    - name: Layer 5_Frame_2
+      frameIndex: 2
+      cellRect:
+        x: 144
+        y: 1037
+        width: 11
+        height: 24
+      spriteId: df220629000320bc4b314c9ba18999d1
+    - name: Layer 5_Frame_3
+      frameIndex: 3
+      cellRect:
+        x: 144
+        y: 1037
+        width: 11
+        height: 24
+      spriteId: 122a0c6e3e667be59a1c21573723519a
+    linkedCells: []
+    parentIndex: -1
+  platformSettings:
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Standalone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Server
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: WebGL
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  secondarySpriteTextures: []
+  spritePackingTag: 
+  canvasSize: {x: 256, y: 1216}

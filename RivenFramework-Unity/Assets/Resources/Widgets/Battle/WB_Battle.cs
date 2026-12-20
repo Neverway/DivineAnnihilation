@@ -32,6 +32,7 @@ public class WB_Battle : MonoBehaviour
         #region----------------( Reference )--------------------------------------------------------------------------//
         [Header("References")]
         [SerializeField] private WB_Battle_PartyShelf[] partyShelves;
+        [SerializeField] private GameObject partySPBarRoot;
         [SerializeField] private Image partySPBar;
         [SerializeField] private TMP_Text partySP;
         [SerializeField] private Image partySPBarFade;
@@ -140,9 +141,7 @@ public class WB_Battle : MonoBehaviour
             var current = partyManager.GetSharedSP();
             var hasPool = max > 0;
 
-            partySPBar.gameObject.SetActive(hasPool);
-            partySPBarFade.gameObject.SetActive(hasPool);
-            partySP.gameObject.SetActive(hasPool);
+            partySPBarRoot.gameObject.SetActive(hasPool);
             if (!hasPool) return;
 
             partySP.text = ToVerticalText($"SP {Mathf.CeilToInt(current)}/{Mathf.CeilToInt(max)}");

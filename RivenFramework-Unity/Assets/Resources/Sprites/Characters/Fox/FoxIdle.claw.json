@@ -1,0 +1,1452 @@
+{
+  "format": 2,
+  "ppu": 100,
+  "unityDir": "/home/lizband/Desktop/Computer/_GameProjects/DivineAnnihilation/RivenFramework-Unity/Assets/Resources/Sprites/Characters/Fox",
+  "cells": [
+    {
+      "id": "IdleFront-3845d9b2",
+      "name": "IdleFront",
+      "col": 0,
+      "row": 0,
+      "loop": true,
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 6000
+        },
+        {
+          "frame": 1,
+          "ms": 100
+        },
+        {
+          "frame": 0,
+          "ms": 6000
+        },
+        {
+          "frame": 2,
+          "ms": 100
+        },
+        {
+          "frame": 0,
+          "ms": 6000
+        },
+        {
+          "frame": 3,
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "IdleBack-175aa215",
+      "name": "IdleBack",
+      "col": 1,
+      "row": 0,
+      "loop": true,
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 6000
+        },
+        {
+          "frame": 1,
+          "ms": 100
+        },
+        {
+          "frame": 0,
+          "ms": 6000
+        },
+        {
+          "frame": 2,
+          "ms": 100
+        },
+        {
+          "frame": 0,
+          "ms": 6000
+        },
+        {
+          "frame": 3,
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "IdleRight-cff116f5",
+      "name": "IdleRight",
+      "col": 2,
+      "row": 0,
+      "loop": true,
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 6000
+        },
+        {
+          "frame": 1,
+          "ms": 100
+        },
+        {
+          "frame": 0,
+          "ms": 6000
+        },
+        {
+          "frame": 2,
+          "ms": 100
+        },
+        {
+          "frame": 0,
+          "ms": 6000
+        },
+        {
+          "frame": 3,
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "IdleLeft-6cb73eee",
+      "name": "IdleLeft",
+      "col": 3,
+      "row": 0,
+      "loop": true,
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 6000
+        },
+        {
+          "frame": 1,
+          "ms": 100
+        },
+        {
+          "frame": 0,
+          "ms": 6000
+        },
+        {
+          "frame": 2,
+          "ms": 100
+        },
+        {
+          "frame": 0,
+          "ms": 6000
+        },
+        {
+          "frame": 3,
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "walkFront-a2478958",
+      "name": "WalkFront",
+      "col": 0,
+      "row": 1,
+      "loop": true,
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 250
+        },
+        {
+          "frame": 1,
+          "ms": 250
+        },
+        {
+          "frame": 2,
+          "ms": 250
+        },
+        {
+          "frame": 3,
+          "ms": 250
+        }
+      ]
+    },
+    {
+      "id": "WalkBack-68f6677a",
+      "name": "WalkBack",
+      "col": 1,
+      "row": 1,
+      "loop": true,
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 250
+        },
+        {
+          "frame": 1,
+          "ms": 250
+        },
+        {
+          "frame": 2,
+          "ms": 250
+        },
+        {
+          "frame": 3,
+          "ms": 250
+        }
+      ]
+    },
+    {
+      "id": "WalkRight-03f93be6",
+      "name": "WalkRight",
+      "col": 2,
+      "row": 1,
+      "loop": true,
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 250
+        },
+        {
+          "frame": 1,
+          "ms": 250
+        },
+        {
+          "frame": 2,
+          "ms": 250
+        },
+        {
+          "frame": 3,
+          "ms": 250
+        }
+      ]
+    },
+    {
+      "id": "WalkLeft-bedc2f87",
+      "name": "WalkLeft",
+      "col": 3,
+      "row": 1,
+      "loop": true,
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 250
+        },
+        {
+          "frame": 1,
+          "ms": 250
+        },
+        {
+          "frame": 2,
+          "ms": 250
+        },
+        {
+          "frame": 3,
+          "ms": 250
+        }
+      ]
+    },
+    {
+      "id": "AttackBladedFront-7c00799c",
+      "name": "BladedChargeFront",
+      "col": 0,
+      "row": 3,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "AttackBladedBack-e5a1631d",
+      "name": "BladedChargeBack",
+      "col": 1,
+      "row": 3,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "AttackBladedRight-ca52e356",
+      "name": "BladedChargeRight",
+      "col": 2,
+      "row": 3,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "AttackBladedLeft-d4a10f23",
+      "name": "BladedChargeLeft",
+      "col": 3,
+      "row": 3,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BladedSwingFront-68214b9e",
+      "name": "BladedSwingFront",
+      "col": 0,
+      "row": 4,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BladedSwingBack-b19b3aa5",
+      "name": "BladedSwingBack",
+      "col": 1,
+      "row": 4,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BladedSwingRight-bd780ab5",
+      "name": "BladedSwingRight",
+      "col": 2,
+      "row": 4,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BladedSwingLeft-f69925ff",
+      "name": "BladedSwingLeft",
+      "col": 3,
+      "row": 4,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BludgeonChargeFront-7522d78f",
+      "name": "BladedIdleFront",
+      "col": 0,
+      "row": 5,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BladedIdleBack-ae939958",
+      "name": "BladedIdleBack",
+      "col": 1,
+      "row": 5,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BladedIdleRight-64ace201",
+      "name": "BladedIdleRight",
+      "col": 2,
+      "row": 5,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BladedIdleLeft-46340c5e",
+      "name": "BladedIdleLeft",
+      "col": 3,
+      "row": 5,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BludgeoningCharge-8dbce38b",
+      "name": "BludgeoningChargeFront",
+      "col": 0,
+      "row": 6,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BludgeoningChargeBack-06d13eb2",
+      "name": "BludgeoningChargeBack",
+      "col": 1,
+      "row": 6,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BludgeoningChargeRight-163e0669",
+      "name": "BludgeoningChargeRight",
+      "col": 2,
+      "row": 6,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BludgeoningChargeLeft-22447cf7",
+      "name": "BludgeoningChargeLeft",
+      "col": 3,
+      "row": 6,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BludgeoningSwing-fd0f126e",
+      "name": "BludgeoningSwingFront",
+      "col": 0,
+      "row": 7,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BludgeoningSwingBack-28fd7e56",
+      "name": "BludgeoningSwingBack",
+      "col": 1,
+      "row": 7,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BludgeoningSwingRight-943f02a8",
+      "name": "BludgeoningSwingRight",
+      "col": 2,
+      "row": 7,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BludgeoningSwingLeft-dda89f0c",
+      "name": "BludgeoningSwingLeft",
+      "col": 3,
+      "row": 7,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BludgeoningIdleFront-d87c9d34",
+      "name": "BludgeoningIdleFront",
+      "col": 0,
+      "row": 8,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BludgeoningIdleBack-82fb799c",
+      "name": "BludgeoningIdleBack",
+      "col": 1,
+      "row": 8,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BludgeoningIdleLeft-5b77538d",
+      "name": "BludgeoningIdleRight",
+      "col": 2,
+      "row": 8,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "BludgeoningIdleRight-08316d24",
+      "name": "BludgeoningIdleLeft",
+      "col": 3,
+      "row": 8,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "PolearmChargeFront-3e416652",
+      "name": "PolearmChargeFront",
+      "col": 0,
+      "row": 9,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "PolearmChargeBack-b4c8354f",
+      "name": "PolearmChargeBack",
+      "col": 1,
+      "row": 9,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "PolearmChargeRight-98846b65",
+      "name": "PolearmChargeRight",
+      "col": 2,
+      "row": 9,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "PolearmChargeLeft-9cdc26a5",
+      "name": "PolearmChargeLeft",
+      "col": 3,
+      "row": 9,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "PolearmSwingFront-a43be64f",
+      "name": "PolearmSwingFront",
+      "col": 0,
+      "row": 10,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "PolearmSwingBack-d27b2309",
+      "name": "PolearmSwingBack",
+      "col": 1,
+      "row": 10,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "PolearmSwingRight-3a31d799",
+      "name": "PolearmSwingRight",
+      "col": 2,
+      "row": 10,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "PolearmSwingLeft-cbe8bfa0",
+      "name": "PolearmSwingLeft",
+      "col": 3,
+      "row": 10,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "PolearmIdleFront-9be14286",
+      "name": "PolearmIdleFront",
+      "col": 0,
+      "row": 11,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "PolearmIdleBack-7d61161a",
+      "name": "PolearmIdleBack",
+      "col": 1,
+      "row": 11,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "PolearmIdleRight-de243593",
+      "name": "PolearmIdleRight",
+      "col": 2,
+      "row": 11,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "PolearmIdleLeft-6ee833f1",
+      "name": "PolearmIdleLeft",
+      "col": 3,
+      "row": 11,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "RangedChargeFront-db6610da",
+      "name": "RangedChargeFront",
+      "col": 0,
+      "row": 12,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "RangedChargeBack-2ec05796",
+      "name": "RangedChargeBack",
+      "col": 1,
+      "row": 12,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "RangedChargeLeft-8ab79273",
+      "name": "RangedChargeRight",
+      "col": 2,
+      "row": 12,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "RangedChargeLeft-cd04813e",
+      "name": "RangedChargeLeft",
+      "col": 3,
+      "row": 12,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "RangedSwingFront-f0b13fc8",
+      "name": "RangedSwingFront",
+      "col": 0,
+      "row": 13,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "RangedSwingBack-55c4a1fc",
+      "name": "RangedSwingBack",
+      "col": 1,
+      "row": 13,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "RangedSwingLeft-fa8652dd",
+      "name": "RangedSwingRight",
+      "col": 2,
+      "row": 13,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "RangedSwingLef-f0a41d97",
+      "name": "RangedSwingLeft",
+      "col": 3,
+      "row": 13,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "RangedIdleFront-2851f861",
+      "name": "RangedIdleFront",
+      "col": 0,
+      "row": 14,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "RangedIdleBack-c5d49fea",
+      "name": "RangedIdleBack",
+      "col": 1,
+      "row": 14,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "RangedIdleRight-c89c2b1e",
+      "name": "RangedIdleRight",
+      "col": 2,
+      "row": 14,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "RangedIdleLeft-3f9e07ce",
+      "name": "RangedIdleLeft",
+      "col": 3,
+      "row": 14,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "ThinkFront-85f71a55",
+      "name": "ThinkFront",
+      "col": 0,
+      "row": 2,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "ThinkBack-6539de12",
+      "name": "ThinkBack",
+      "col": 1,
+      "row": 2,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "ThinkRight-07f979e3",
+      "name": "ThinkRight",
+      "col": 2,
+      "row": 2,
+      "loop": true,
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 350
+        },
+        {
+          "frame": 1,
+          "ms": 350
+        },
+        {
+          "frame": 2,
+          "ms": 350
+        },
+        {
+          "frame": 3,
+          "ms": 350
+        }
+      ]
+    },
+    {
+      "id": "ThinkLeft-5bec8133",
+      "name": "ThinkLeft",
+      "col": 3,
+      "row": 2,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "ItemCharge-10de63be",
+      "name": "ItemChargeFront",
+      "col": 0,
+      "row": 15,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "ItemChargeBack-ec808cc7",
+      "name": "ItemChargeBack",
+      "col": 1,
+      "row": 15,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "ItemChargeRight-e86918ad",
+      "name": "ItemChargeRight",
+      "col": 2,
+      "row": 15,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "ItemChargeLeft-18243611",
+      "name": "ItemChargeLeft",
+      "col": 3,
+      "row": 15,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "ItemC-bec790cc",
+      "name": "ItemReleaseFront",
+      "col": 0,
+      "row": 16,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "ItemReleaseBack-35fa0f96",
+      "name": "ItemReleaseBack",
+      "col": 1,
+      "row": 16,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "ItemReleaseRight-b5df06e2",
+      "name": "ItemReleaseRight",
+      "col": 2,
+      "row": 16,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "ItemReleaseLeft-4f84163f",
+      "name": "ItemReleaseLeft",
+      "col": 3,
+      "row": 16,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "HurtFront-1afd8014",
+      "name": "HurtFront",
+      "col": 0,
+      "row": 17,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "HurtBack-87c78547",
+      "name": "HurtBack",
+      "col": 1,
+      "row": 17,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "HurtRight-f5856698",
+      "name": "HurtRight",
+      "col": 2,
+      "row": 17,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "HurtLeft-59be2e8d",
+      "name": "HurtLeft",
+      "col": 3,
+      "row": 17,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "DownFront-f60c6d19",
+      "name": "DownFront",
+      "col": 0,
+      "row": 18,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "DownBack-038f5cbf",
+      "name": "DownBack",
+      "col": 1,
+      "row": 18,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "DownRight-db2faa4b",
+      "name": "DownRight",
+      "col": 2,
+      "row": 18,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "DownLeft-1a05cf26",
+      "name": "DownLeft",
+      "col": 3,
+      "row": 18,
+      "loop": true,
+      "steps": []
+    }
+  ],
+  "sheets": [
+    {
+      "ase": "FoxIdle.aseprite",
+      "cellW": 64,
+      "cellH": 64,
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "pos": {
+        "IdleFront-3845d9b2": [
+          0,
+          0
+        ],
+        "IdleBack-175aa215": [
+          1,
+          0
+        ],
+        "IdleRight-cff116f5": [
+          2,
+          0
+        ],
+        "IdleLeft-6cb73eee": [
+          3,
+          0
+        ],
+        "walkFront-a2478958": [
+          0,
+          1
+        ],
+        "WalkBack-68f6677a": [
+          1,
+          1
+        ],
+        "WalkRight-03f93be6": [
+          2,
+          1
+        ],
+        "WalkLeft-bedc2f87": [
+          3,
+          1
+        ],
+        "AttackBladedFront-7c00799c": [
+          0,
+          3
+        ],
+        "AttackBladedBack-e5a1631d": [
+          1,
+          3
+        ],
+        "AttackBladedRight-ca52e356": [
+          2,
+          3
+        ],
+        "AttackBladedLeft-d4a10f23": [
+          3,
+          3
+        ],
+        "BladedSwingFront-68214b9e": [
+          0,
+          4
+        ],
+        "BladedSwingBack-b19b3aa5": [
+          1,
+          4
+        ],
+        "BladedSwingRight-bd780ab5": [
+          2,
+          4
+        ],
+        "BladedSwingLeft-f69925ff": [
+          3,
+          4
+        ],
+        "BludgeonChargeFront-7522d78f": [
+          0,
+          5
+        ],
+        "BladedIdleBack-ae939958": [
+          1,
+          5
+        ],
+        "BladedIdleRight-64ace201": [
+          2,
+          5
+        ],
+        "BladedIdleLeft-46340c5e": [
+          3,
+          5
+        ],
+        "BludgeoningCharge-8dbce38b": [
+          0,
+          6
+        ],
+        "BludgeoningChargeBack-06d13eb2": [
+          1,
+          6
+        ],
+        "BludgeoningChargeRight-163e0669": [
+          2,
+          6
+        ],
+        "BludgeoningChargeLeft-22447cf7": [
+          3,
+          6
+        ],
+        "BludgeoningSwing-fd0f126e": [
+          0,
+          7
+        ],
+        "BludgeoningSwingBack-28fd7e56": [
+          1,
+          7
+        ],
+        "BludgeoningSwingRight-943f02a8": [
+          2,
+          7
+        ],
+        "BludgeoningSwingLeft-dda89f0c": [
+          3,
+          7
+        ],
+        "BludgeoningIdleFront-d87c9d34": [
+          0,
+          8
+        ],
+        "BludgeoningIdleBack-82fb799c": [
+          1,
+          8
+        ],
+        "BludgeoningIdleLeft-5b77538d": [
+          2,
+          8
+        ],
+        "BludgeoningIdleRight-08316d24": [
+          3,
+          8
+        ],
+        "PolearmChargeFront-3e416652": [
+          0,
+          9
+        ],
+        "PolearmChargeBack-b4c8354f": [
+          1,
+          9
+        ],
+        "PolearmChargeRight-98846b65": [
+          2,
+          9
+        ],
+        "PolearmChargeLeft-9cdc26a5": [
+          3,
+          9
+        ],
+        "PolearmSwingFront-a43be64f": [
+          0,
+          10
+        ],
+        "PolearmSwingBack-d27b2309": [
+          1,
+          10
+        ],
+        "PolearmSwingRight-3a31d799": [
+          2,
+          10
+        ],
+        "PolearmSwingLeft-cbe8bfa0": [
+          3,
+          10
+        ],
+        "PolearmIdleFront-9be14286": [
+          0,
+          11
+        ],
+        "PolearmIdleBack-7d61161a": [
+          1,
+          11
+        ],
+        "PolearmIdleRight-de243593": [
+          2,
+          11
+        ],
+        "PolearmIdleLeft-6ee833f1": [
+          3,
+          11
+        ],
+        "RangedChargeFront-db6610da": [
+          0,
+          12
+        ],
+        "RangedChargeBack-2ec05796": [
+          1,
+          12
+        ],
+        "RangedChargeLeft-8ab79273": [
+          2,
+          12
+        ],
+        "RangedChargeLeft-cd04813e": [
+          3,
+          12
+        ],
+        "RangedSwingFront-f0b13fc8": [
+          0,
+          13
+        ],
+        "RangedSwingBack-55c4a1fc": [
+          1,
+          13
+        ],
+        "RangedSwingLeft-fa8652dd": [
+          2,
+          13
+        ],
+        "RangedSwingLef-f0a41d97": [
+          3,
+          13
+        ],
+        "RangedIdleFront-2851f861": [
+          0,
+          14
+        ],
+        "RangedIdleBack-c5d49fea": [
+          1,
+          14
+        ],
+        "RangedIdleRight-c89c2b1e": [
+          2,
+          14
+        ],
+        "RangedIdleLeft-3f9e07ce": [
+          3,
+          14
+        ],
+        "ThinkFront-85f71a55": [
+          0,
+          2
+        ],
+        "ThinkBack-6539de12": [
+          1,
+          2
+        ],
+        "ThinkRight-07f979e3": [
+          2,
+          2
+        ],
+        "ThinkLeft-5bec8133": [
+          3,
+          2
+        ],
+        "ItemCharge-10de63be": [
+          0,
+          15
+        ],
+        "ItemChargeBack-ec808cc7": [
+          1,
+          15
+        ],
+        "ItemChargeRight-e86918ad": [
+          2,
+          15
+        ],
+        "ItemChargeLeft-18243611": [
+          3,
+          15
+        ],
+        "ItemC-bec790cc": [
+          0,
+          16
+        ],
+        "ItemReleaseBack-35fa0f96": [
+          1,
+          16
+        ],
+        "ItemReleaseRight-b5df06e2": [
+          2,
+          16
+        ],
+        "ItemReleaseLeft-4f84163f": [
+          3,
+          16
+        ],
+        "HurtFront-1afd8014": [
+          0,
+          17
+        ],
+        "HurtBack-87c78547": [
+          1,
+          17
+        ],
+        "HurtRight-f5856698": [
+          2,
+          17
+        ],
+        "HurtLeft-59be2e8d": [
+          3,
+          17
+        ],
+        "DownFront-f60c6d19": [
+          0,
+          18
+        ],
+        "DownBack-038f5cbf": [
+          1,
+          18
+        ],
+        "DownRight-db2faa4b": [
+          2,
+          18
+        ],
+        "DownLeft-1a05cf26": [
+          3,
+          18
+        ]
+      },
+      "overrides": {},
+      "id": "b0d16382",
+      "name": "FoxIdle",
+      "exported": "FoxIdle",
+      "padX": 0,
+      "padY": 0,
+      "offX": 0,
+      "offY": 0,
+      "pivots": {
+        "IdleBack-175aa215": [
+          0.5,
+          0.0
+        ],
+        "IdleRight-cff116f5": [
+          0.5,
+          0.0
+        ],
+        "IdleLeft-6cb73eee": [
+          0.5,
+          0.0
+        ],
+        "IdleFront-3845d9b2": [
+          0.5,
+          0.0
+        ],
+        "walkFront-a2478958": [
+          0.5,
+          0.0
+        ],
+        "WalkBack-68f6677a": [
+          0.5,
+          0.0
+        ],
+        "WalkRight-03f93be6": [
+          0.5,
+          0.0
+        ],
+        "WalkLeft-bedc2f87": [
+          0.5,
+          0.0
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Bladed",
+      "color": "#ef37ff",
+      "slots": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "Bludgeoning",
+      "color": "#04b7ff",
+      "slots": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ]
+      ]
+    },
+    {
+      "name": "Polearm",
+      "color": "#ffb300",
+      "slots": [
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ]
+      ]
+    },
+    {
+      "name": "Ranged",
+      "color": "#66bb6a",
+      "slots": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          3,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "Item",
+      "color": "#ff7043",
+      "slots": [
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          3,
+          15
+        ],
+        [
+          3,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "Hurt",
+      "color": "#e5e5e5",
+      "slots": [
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          1,
+          18
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          3,
+          17
+        ],
+        [
+          3,
+          18
+        ]
+      ]
+    }
+  ],
+  "unityBase": "b0d16382"
+}
