@@ -35,6 +35,7 @@ using UnityEngine;
         public BattlePhase phase { get; private set; } = BattlePhase.None;
         public int activeMemberIndex { get; private set; } = -1;
         public IReadOnlyList<BattleActionSelection> Selections => selections;
+        public event Action OnBattleStarted;
         public event Action<BattlePhase> OnPhaseChanged;
         public event Action<int> OnActiveMemberChanged;
         public event Action<int, BattleActionSelection> OnActionCommitted;
@@ -58,6 +59,14 @@ using UnityEngine;
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
+        public void StartBattle()
+        {
+            partyManager = GameInstance.Get<GI_PartyManager>();
+            partyManager.ResetSP();
+            OnBattleStarted?.Invoke();
+            BeginActionPhase();
+        }
+        
         public void BeginActionPhase()
         {
             partyManager = GameInstance.Get<GI_PartyManager>();
@@ -69,7 +78,7 @@ using UnityEngine;
         }
 
         public PartyMember GetActiveMember() => activeMemberIndex >= 0 ? partyManager.Get(activeMemberIndex) : null;
-
+        
         public void CommitAction(BattleActionSelection _selection)
         {
             if (phase != BattlePhase.Action || activeMemberIndex < 0) return;
@@ -101,6 +110,26 @@ using UnityEngine;
             PartyPawns = _party;
             EnemyPawns = _enemies;
         }
+        
+        public BattleActionSelection GetSelectionFor(Pawn _pawn)
+        {
+            foreach (var selection in selections)
+                if (GetPawn(selection.member) == _pawn) return selection;
+            return null;
+        }
+        
+        public Pawn GetGuardRoot(Pawn _pawn)
+        {
+            var current = _pawn;
+            for (var step = 0; step <= PartyPawns.Count; step++)
+            {
+                var selection = GetSelectionFor(current);
+                if (selection == null || selection.type != BattleActionType.Defend || selection.target == null || selection.target == current)
+                    return current;
+                current = selection.target;
+            }
+            return _pawn;
+        }
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
@@ -117,11 +146,11 @@ using UnityEngine;
             foreach (var selection in steps)
             {
                 var actor = GetPawn(selection.member);
-                OnExecutionStepStarted?.Invoke(selection);
 
                 var canPerform = actor != null && !actor.isDead && selection.target != null && !selection.target.isDead;
                 if (canPerform)
                 {
+                    OnExecutionStepStarted?.Invoke(selection);
                     var result = new MicroGameResult();
                     yield return StartCoroutine(PlayMicroGame(selection, result));
                     ResolveAction(selection, actor, result);
@@ -172,7 +201,7 @@ using UnityEngine;
                     break;
                 }
                 case BattleActionType.Defend:
-                    guardedPawns.Add(_selection.target);
+                    guardedPawns.Add(GetGuardRoot(GetPawn(_selection.member)));
                     partyManager.GainSP(_selection.member, spGainOnDefend);
                     break;
                 case BattleActionType.Item:

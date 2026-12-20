@@ -40,6 +40,10 @@ using UnityEngine;
             BattleCombat.Heal(_target, healAmount);
         }
 
+        private void Reset()
+        {
+            defaultTarget = TargetDefault.Self;
+        }
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//

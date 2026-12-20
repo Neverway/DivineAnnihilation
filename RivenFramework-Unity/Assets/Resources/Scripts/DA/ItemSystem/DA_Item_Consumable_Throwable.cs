@@ -48,6 +48,11 @@ using UnityEngine;
         {
             BattleCombat.Damage(_target, damage);
         }
+        
+        private void Reset()
+        {
+            defaultTarget = TargetDefault.Enemies;
+        }
 
         #endregion
 

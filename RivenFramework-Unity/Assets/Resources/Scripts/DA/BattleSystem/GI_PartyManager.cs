@@ -129,15 +129,24 @@ using UnityEngine;
             _member.currentStats.spiritPower = Mathf.Min(_member.currentStats.spiritPower + _amount, _member.MaxStats.spiritPower);
             NotifyStatsChanged();
         }
-
-        public void NotifyStatsChanged() => OnPartyStatsChanged?.Invoke();
-
+        
         private float DrainSP(PartyMember _member, float _amount)
         {
             var taken = Mathf.Min(_member.currentStats.spiritPower, _amount);
             _member.currentStats.spiritPower -= taken;
             return taken;
         }
+        
+        public void ResetSP()
+        {
+            foreach (var member in currentParty) member.currentStats.spiritPower = 0f;
+        }
+
+        public void NotifyStatsChanged()
+        {
+            OnPartyStatsChanged?.Invoke();
+        }
+
         #endregion
 
         #region----------------( Internal )--------------------------------------------------------------------------- //

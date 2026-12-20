@@ -1,0 +1,102 @@
+//==========================================( Neverway 2027 )=========================================================//
+// Author
+//  Liz M.
+//
+// Contributors
+//
+//
+// Description
+//
+//====================================================================================================================//
+
+using System.Collections.Generic;
+using DG.Tweening;
+using RivenFramework;
+using TMPro;
+using UnityEngine;
+
+    public class BattleHitNumbers : MonoBehaviour
+    {
+        #region====================================( Variables )======================================================//
+        #region----------------( Inspector )--------------------------------------------------------------------------//
+        [SerializeField] private Vector3 spawnOffset = new Vector3(0f, 1.4f, 0f);
+        [SerializeField] private float riseDistance = 0.5f;
+        [SerializeField] private float holdTime = 0.5f;
+        [SerializeField] private Color damageColor = Color.white;
+        [SerializeField] private Color healColor = new Color(0.1f, 1f, 0.1f);
+        [SerializeField] private Color downColor = new Color(1f, 0.1f, 0.1f);
+        #endregion
+
+        #region----------------( Reference )--------------------------------------------------------------------------//
+        [SerializeField] private TextMeshPro numberPrefab;
+        private class Watched
+        {
+            public Pawn pawn; 
+            public float health; 
+            public bool dead;
+        }
+        private readonly List<Watched> watched = new();
+        #endregion
+
+        #region----------------( External )---------------------------------------------------------------------------//
+        #endregion
+
+        #region----------------( Internal )---------------------------------------------------------------------------//
+        #endregion
+        #endregion
+
+        #region====================================( Functions )======================================================//
+        #region----------------( Inherited )--------------------------------------------------------------------------//
+        private void Update()
+        {
+            for (var i = watched.Count - 1; i >= 0; i--)
+            {
+                var entry = watched[i];
+                if (entry.pawn == null) { watched.RemoveAt(i); continue; }
+
+                var delta = entry.pawn.currentStats.health - entry.health;
+                entry.health = entry.pawn.currentStats.health;
+
+                if (delta < -0.001f) Spawn(entry.pawn, Mathf.CeilToInt(-delta).ToString(), damageColor, 0f);
+                else if (delta > 0.001f) Spawn(entry.pawn, Mathf.CeilToInt(delta).ToString(), healColor, 0f);
+
+                if (entry.pawn.isDead && !entry.dead) Spawn(entry.pawn, "DOWN", downColor, 0.5f);
+                entry.dead = entry.pawn.isDead;
+            }
+        }
+        #endregion
+
+        #region----------------( External )---------------------------------------------------------------------------//
+        public void Watch(Pawn _pawn)
+        {
+            watched.Add(new Watched
+            {
+                pawn = _pawn, 
+                health = _pawn.currentStats.health, 
+                dead = _pawn.isDead
+            });
+        }
+        #endregion
+
+        #region----------------( Internal )---------------------------------------------------------------------------//
+        
+        private void Spawn(Pawn _pawn, string _text, Color _color, float _extraHeight)
+        {
+            var label = Instantiate(numberPrefab, _pawn.transform.position + spawnOffset + Vector3.up * _extraHeight, Camera.main ? Camera.main.transform.rotation : Quaternion.identity);
+            label.text = _text;
+            label.color = _color;
+
+            var baseScale = label.transform.localScale;
+            var startY = label.transform.position.y;
+            label.transform.localScale = baseScale * 1.8f;
+
+            DOTween.Sequence().SetLink(label.gameObject)
+                .Append(label.transform.DOScale(baseScale, 0.15f).SetEase(Ease.OutBack))
+                .Join(label.transform.DOMoveY(startY + riseDistance, 0.35f).SetEase(Ease.OutCubic))
+                .AppendInterval(holdTime)
+                .Append(DOTween.To(() => label.alpha, a => label.alpha = a, 0f, 0.25f))
+                .OnComplete(() => Destroy(label.gameObject));
+        }
+        #endregion
+        #endregion
+    }

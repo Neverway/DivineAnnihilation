@@ -701,6 +701,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 660662674}
+    - targetCorrespondingSourceObject: {fileID: 3237528726991617624, guid: e8e305fa18d0012b09c7e57181dba41a,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 660662679}
   m_SourcePrefab: {fileID: 100100000, guid: e8e305fa18d0012b09c7e57181dba41a, type: 3}
 --- !u!4 &660662667 stripped
 Transform:
@@ -755,6 +759,30 @@ MonoBehaviour:
   - {fileID: 1893101829818676835, guid: d42b8f1ca2de82cbfa575f45dd5e0788, type: 3}
   - {fileID: 1893101829818676835, guid: d42b8f1ca2de82cbfa575f45dd5e0788, type: 3}
   - {fileID: 1893101829818676835, guid: d42b8f1ca2de82cbfa575f45dd5e0788, type: 3}
+  hitNumbers: {fileID: 660662679}
+  guardDistance: 0.25
+  guardSpacing: 0.25
+  slideDuration: 0.25
+--- !u!114 &660662679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660662668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ed87fe28feb1cfeab3322bb721e51af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnOffset: {x: 0, y: 0.35, z: -0.1}
+  riseDistance: 0.25
+  holdTime: 0.5
+  damageColor: {r: 1, g: 1, b: 1, a: 1}
+  healColor: {r: 0.1, g: 1, b: 0.1, a: 1}
+  downColor: {r: 1, g: 0.1, b: 0.1, a: 1}
+  numberPrefab: {fileID: 652917266454943703, guid: 3e6783b4c9780cd2881f5712bc5b2787,
+    type: 3}
 --- !u!850595691 &793357494
 LightingSettings:
   m_ObjectHideFlags: 0

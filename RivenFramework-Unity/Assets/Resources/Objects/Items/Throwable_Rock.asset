@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Throwable_Rock
   m_EditorClassIdentifier: 
   id: Throwable_Rock
-  displayName: 
+  displayName: Rock
   description: 
   icon: {fileID: 21300000, guid: 6975cca29a3c17edb953d461c4c4d116, type: 3}
   stackSize: 8
   canDiscard: 1
+  defaultTarget: 2
   throwableProjectilePrefab: {fileID: 0}
+  damage: 0

@@ -59,6 +59,7 @@ public class WB_Battle : MonoBehaviour
         {
             partyManager = GameInstance.Get<GI_PartyManager>();
             battleManager = GameInstance.Get<GI_BattleManager>();
+            battleManager.OnBattleStarted += HandleBattleStarted;
             partyManager.OnPartyStatsChanged += RefreshAll;
             battleManager.OnActiveMemberChanged += HandleActiveMemberChanged;
             battleManager.OnActionCommitted += HandleActionCommitted;
@@ -68,8 +69,6 @@ public class WB_Battle : MonoBehaviour
             Canvas.ForceUpdateCanvases();
             InitializePartyShelves();
             RefreshPartySP(true);
-
-            battleManager.BeginActionPhase();
         }
 
         
@@ -78,6 +77,7 @@ public class WB_Battle : MonoBehaviour
             if (partyManager != null) partyManager.OnPartyStatsChanged -= RefreshAll;
             if (battleManager != null)
             {
+                battleManager.OnBattleStarted -= HandleBattleStarted;
                 battleManager.OnActiveMemberChanged -= HandleActiveMemberChanged;
                 battleManager.OnActionCommitted -= HandleActionCommitted;
                 battleManager.OnActionCleared -= HandleActionCleared;
@@ -178,6 +178,13 @@ public class WB_Battle : MonoBehaviour
             return string.Join("\n", _text.Replace(" ", "").ToCharArray());
         }
         
+        private void HandleBattleStarted()
+        {
+            foreach (var shelf in partyShelves)
+                if (shelf.gameObject.activeSelf) shelf.Refresh();
+            RefreshPartySP(true);
+        }
+        
         private void HandleActiveMemberChanged(int _index)
         {
             RefreshShelfFocus();
@@ -240,8 +247,7 @@ public class WB_Battle : MonoBehaviour
                 _index =>
                 {
                     itemList.Close();
-                    BeginTargeting(BattleActionType.Item, TargetDefault.Self, consumables[_index], OpenItemList);
-                },
+                    BeginTargeting(BattleActionType.Item, consumables[_index].defaultTarget, consumables[_index], OpenItemList);                },
                 () =>
                 {
                     itemList.Close();

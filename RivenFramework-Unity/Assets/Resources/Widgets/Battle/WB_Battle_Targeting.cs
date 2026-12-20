@@ -29,6 +29,7 @@ using UnityEngine;
         #region----------------( Reference )--------------------------------------------------------------------------//
         private GI_BattleManager battleManager;
         private Canvas rootCanvas;
+        [SerializeField] private LB_Battle battleLogic;
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
@@ -43,6 +44,7 @@ using UnityEngine;
         private Vector2Int heldDirection;
         private Action<Pawn> onConfirm;
         private Action onCancel;
+        private Pawn highlighted;
         #endregion
         #endregion
 
@@ -142,11 +144,20 @@ using UnityEngine;
             EndTargeting();
             onCancel?.Invoke();
         }
-
+        
+        private void SetHighlight(Pawn _pawn)
+        {
+            if (_pawn == highlighted) return;
+            if (highlighted != null && highlighted.TryGetComponent(out TDPawn_BattleAnimator previous)) previous.SetTargeted(false);
+            highlighted = _pawn;
+            if (highlighted != null && highlighted.TryGetComponent(out TDPawn_BattleAnimator next)) next.SetTargeted(true);
+        }
+        
         private void EndTargeting()
         {
             isTargeting = false;
             reticle.gameObject.SetActive(false);
+            SetHighlight(null);
         }
 
         private void MoveReticle()
@@ -154,9 +165,13 @@ using UnityEngine;
             var list = CurrentList();
             if (list.Count == 0) return;
             var pawn = list[Mathf.Clamp(index, 0, list.Count - 1)];
+            SetHighlight(pawn);
 
             if (!battleCamera) battleCamera = FindObjectOfType<Camera>(false);
-            var screenPoint = battleCamera.WorldToScreenPoint(pawn.transform.position + worldOffset);
+            if (!battleLogic) battleLogic = FindObjectOfType<LB_Battle>();
+
+            var home = battleLogic ? battleLogic.HomePositionOf(pawn) : pawn.transform.position;
+            var screenPoint = battleCamera.WorldToScreenPoint(home + worldOffset);
             var uiCamera = rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : rootCanvas.worldCamera;
             if (RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)reticle.parent, screenPoint, uiCamera, out var localPoint))
             {

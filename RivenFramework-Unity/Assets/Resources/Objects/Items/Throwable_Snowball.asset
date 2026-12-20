@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Throwable_Snowball
   m_EditorClassIdentifier: 
   id: Throwable_Snowball
-  displayName: 
+  displayName: Snowball
   description: 
   icon: {fileID: 21300000, guid: aeacdea8a5f9cea3097d6e528d62ca31, type: 3}
   stackSize: 8
   canDiscard: 1
+  defaultTarget: 2
   throwableProjectilePrefab: {fileID: 0}
+  damage: 0

@@ -45,14 +45,13 @@ using UnityEngine;
         public void Awake()
         {
             physicsbody = GetComponent<Rigidbody>();
+            animator = GetComponentInChildren<Animator>();
             viewPoint = transform.Find("ViewPoint");
 
             defaultStats = TDDefaultStats;
             currentStats = (TDPawnStats)TDDefaultStats.Clone();
             inventory = startingInventory.Clone();
             action = new TDPawnActions();
-            OnPawnHurt += () => animator.Play("Hurt");
-            OnPawnDeath += () => animator.Play("Down");
         }
         #endregion
 

@@ -104,7 +104,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 69a67f2ebe952e641a03c2c6dc630dc5, type: 2}
+  - {fileID: 2100000, guid: 073eb015fdd5abffc909818372768516, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -168,6 +168,7 @@ GameObject:
   - component: {fileID: 5977134874804832867}
   - component: {fileID: 1956832168465236650}
   - component: {fileID: 276479557439573204}
+  - component: {fileID: -9109061113785362317}
   m_Layer: 0
   m_Name: TD_DefaultPawn
   m_TagString: Untagged
@@ -269,6 +270,22 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-9109061113785362317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5280812314677545379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10008dea250a9e563aed4744ac61bcb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spriteFacesRight: 1
+  fallbackOneShotDuration: 0.4
+  animator: {fileID: 6633918151647272564}
+  spriteRenderer: {fileID: 6344535015495621136}
 --- !u!1 &9015803877294436844
 GameObject:
   m_ObjectHideFlags: 0

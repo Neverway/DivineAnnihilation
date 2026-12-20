@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Throwable_Saltbomb
   m_EditorClassIdentifier: 
   id: Throwable_Saltbomb
-  displayName: 
+  displayName: Saltbomb
   description: 
   icon: {fileID: 21300000, guid: e17d529281539197d8233860d71677d8, type: 3}
   stackSize: 8
   canDiscard: 1
+  defaultTarget: 2
   throwableProjectilePrefab: {fileID: 0}
+  damage: 0
