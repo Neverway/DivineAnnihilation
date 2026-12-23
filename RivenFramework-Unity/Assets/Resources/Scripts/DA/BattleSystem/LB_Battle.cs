@@ -4,7 +4,7 @@ using DG.Tweening;
 using RivenFramework;
 using UnityEngine;
 
-public class LB_Battle : MonoBehaviour
+public class LB_Battle : MonoBehaviour, IBattlePresenter
 {
     #region========================================( Variables )======================================================//
     /*-----[ Inspector Variables ]------------------------------------------------------------------------------------*/
@@ -25,7 +25,16 @@ public class LB_Battle : MonoBehaviour
     [SerializeField] private SpriteRenderer attackerSpriteProxy;
     [Tooltip("This is the sprite renderer that copies the animation frame of the current target character in the perspective view")]
     [SerializeField] private SpriteRenderer targetSpriteProxy;
-
+    
+    [Header("Perspective Timing")]
+    [SerializeField] private float perspectiveFadeDuration = 0.25f;
+    [SerializeField] private float perspectiveSlideDuration = 0.3f;
+    [Tooltip("How far off screen the proxies slide")]
+    [SerializeField] private float perspectiveSlideDistance = 14f;
+    [Tooltip("Which way the attacker faces in the perspective view")]
+    [SerializeField] private Vector2 attackerFacing = Vector2.up;
+    [Tooltip("Which way the target faces in the perspective view")]
+    [SerializeField] private Vector2 targetFacing = Vector2.down;
 
     /*-----[ External Variables ]-------------------------------------------------------------------------------------*/
     public IReadOnlyList<TDPawn> SpawnedParty => spawnedParty;
@@ -39,6 +48,14 @@ public class LB_Battle : MonoBehaviour
     private float partyFront = 1f;
     private GI_BattleManager battleManager;
     private GI_PartyManager partyManager;
+    private bool hasPerspectiveView;
+    private bool perspectiveShown;
+    private Pawn attackerPawn;
+    private Pawn targetPawn;
+    private SpriteRenderer attackerSource;
+    private SpriteRenderer targetSource;
+    private Vector3 attackerProxyRest;
+    private Vector3 targetProxyRest;
     #endregion
 
 
@@ -51,15 +68,34 @@ public class LB_Battle : MonoBehaviour
         partyManager = GameInstance.Get<GI_PartyManager>();
 
         SpawnParties();
+        SetUpPerspectiveView();
 
+        battleManager.presenter = this;
         battleManager.OnBattleStarted += HandleBattleStarted;
-        battleManager.OnPhaseChanged += _ => Refresh();
-        battleManager.OnActiveMemberChanged += _ => Refresh();
+        battleManager.OnPhaseChanged += HandlePhaseChanged;
+        battleManager.OnActiveMemberChanged += HandleActiveMemberChanged;
         battleManager.OnExecutionStepStarted += HandleStepStarted;
         battleManager.OnExecutionStepFinished += HandleStepFinished;
 
         yield return null;
         battleManager.StartBattle();
+    }
+
+    private void OnDestroy()
+    {
+        if (battleManager == null) return;
+        if (ReferenceEquals(battleManager.presenter, this)) battleManager.presenter = null;
+        battleManager.OnBattleStarted -= HandleBattleStarted;
+        battleManager.OnPhaseChanged -= HandlePhaseChanged;
+        battleManager.OnActiveMemberChanged -= HandleActiveMemberChanged;
+        battleManager.OnExecutionStepStarted -= HandleStepStarted;
+        battleManager.OnExecutionStepFinished -= HandleStepFinished;
+    }
+    
+    private void LateUpdate()
+    {
+        CopyFrame(attackerSource, attackerSpriteProxy);
+        CopyFrame(targetSource, targetSpriteProxy);
     }
 
     /*-----[ Internal Functions ]-------------------------------------------------------------------------------------*/
@@ -116,6 +152,16 @@ public class LB_Battle : MonoBehaviour
             AnimatorOf(pawn)?.SetPose(BattlePose.Stance);
             AnimatorOf(pawn)?.SetFacing(FrontOf(pawn));
         }
+    }
+    
+    private void HandlePhaseChanged(BattlePhase _phase)
+    {
+        Refresh();
+    }
+
+    private void HandleActiveMemberChanged(int _index)
+    {
+        Refresh();
     }
 
     private void HandleStepStarted(BattleActionSelection _selection)
@@ -218,6 +264,143 @@ public class LB_Battle : MonoBehaviour
         var total = 0f;
         foreach (var point in _points) total += point.position.x;
         return total / _points.Length;
+    }
+    
+    
+    private void SetUpPerspectiveView()
+    {
+        hasPerspectiveView = perspectiveViewBackgroundBlocker && attackerSpriteProxy && targetSpriteProxy;
+        if (!hasPerspectiveView)
+        {
+            Debug.LogWarning("LB_Battle: The perspective view references aren't all assigned");
+            return;
+        }
+
+        attackerProxyRest = attackerSpriteProxy.transform.position;
+        targetProxyRest = targetSpriteProxy.transform.position;
+        SetAlpha(perspectiveViewBackgroundBlocker, 0f);
+        SetAlpha(attackerSpriteProxy, 0f);
+        SetAlpha(targetSpriteProxy, 0f);
+    }
+
+    public IEnumerator ShowPerspective(Pawn _attacker, Pawn _target)
+    {
+        if (!hasPerspectiveView || AnimatorOf(_attacker) == null || AnimatorOf(_target) == null) yield break;
+
+        if (!perspectiveShown)
+        {
+            perspectiveShown = true;
+            BindAttacker(_attacker);
+            BindTarget(_target);
+            attackerSpriteProxy.transform.position = attackerProxyRest;
+            targetSpriteProxy.transform.position = targetProxyRest;
+            yield return null;
+
+            var fadeIn = DOTween.Sequence().SetLink(gameObject)
+                .Append(FadeSprite(perspectiveViewBackgroundBlocker, 1f, perspectiveFadeDuration))
+                .Append(FadeSprite(attackerSpriteProxy, 1f, perspectiveFadeDuration * 0.6f))
+                .Join(FadeSprite(targetSpriteProxy, 1f, perspectiveFadeDuration * 0.6f));
+            yield return fadeIn.WaitForCompletion();
+            yield break;
+        }
+
+        var sameTarget = _target == targetPawn;
+        var offLeft = Vector3.left * perspectiveSlideDistance;
+        var offRight = Vector3.right * perspectiveSlideDistance;
+
+        var slideOut = DOTween.Sequence().SetLink(gameObject)
+            .Insert(0f, attackerSpriteProxy.transform.DOMove(attackerProxyRest + offLeft, perspectiveSlideDuration).SetEase(Ease.InCubic));
+        if (!sameTarget)
+            slideOut.Insert(0f, targetSpriteProxy.transform.DOMove(targetProxyRest + offLeft, perspectiveSlideDuration).SetEase(Ease.InCubic));
+        yield return slideOut.WaitForCompletion();
+
+        BindAttacker(_attacker);
+        attackerSpriteProxy.transform.position = attackerProxyRest + offRight;
+        if (!sameTarget)
+        {
+            BindTarget(_target);
+            targetSpriteProxy.transform.position = targetProxyRest + offRight;
+        }
+        yield return null;
+
+        var slideIn = DOTween.Sequence().SetLink(gameObject)
+            .Insert(0f, attackerSpriteProxy.transform.DOMove(attackerProxyRest, perspectiveSlideDuration).SetEase(Ease.OutCubic));
+        if (!sameTarget)
+            slideIn.Insert(0f, targetSpriteProxy.transform.DOMove(targetProxyRest, perspectiveSlideDuration).SetEase(Ease.OutCubic));
+        yield return slideIn.WaitForCompletion();
+    }
+
+    public IEnumerator HidePerspective()
+    {
+        if (!hasPerspectiveView || !perspectiveShown) yield break;
+        perspectiveShown = false;
+
+        attackerSource = null;
+        targetSource = null;
+        ClearHitNumberAnchors();
+        attackerPawn = null;
+        targetPawn = null;
+        RestoreFacings();
+
+        var fadeOut = DOTween.Sequence().SetLink(gameObject)
+            .Insert(0f, FadeSprite(attackerSpriteProxy, 0f, perspectiveFadeDuration))
+            .Insert(0f, FadeSprite(targetSpriteProxy, 0f, perspectiveFadeDuration))
+            .Insert(0f, FadeSprite(perspectiveViewBackgroundBlocker, 0f, perspectiveFadeDuration));
+        yield return fadeOut.WaitForCompletion();
+    }
+
+    private void BindAttacker(Pawn _pawn)
+    {
+        var anim = AnimatorOf(_pawn);
+        attackerPawn = _pawn;
+        attackerSource = anim.Sprite;
+        anim.SetFacingDirection(attackerFacing);
+        anim.SetPose(BattlePose.Attack);
+        CopyFrame(attackerSource, attackerSpriteProxy);
+        if (hitNumbers) hitNumbers.SetAnchor(_pawn, attackerSpriteProxy.transform);
+    }
+
+    private void BindTarget(Pawn _pawn)
+    {
+        var anim = AnimatorOf(_pawn);
+        if (hitNumbers && targetPawn != null) hitNumbers.ClearAnchor(targetPawn);
+        targetPawn = _pawn;
+        targetSource = anim.Sprite;
+        anim.SetFacingDirection(targetFacing);
+        CopyFrame(targetSource, targetSpriteProxy);
+        if (hitNumbers) hitNumbers.SetAnchor(_pawn, targetSpriteProxy.transform);
+    }
+
+    private void RestoreFacings()
+    {
+        foreach (var enemy in spawnedEnemies) AnimatorOf(enemy)?.SetFacing(FrontOf(enemy));
+        RefreshGuardPositions();
+    }
+
+    private void ClearHitNumberAnchors()
+    {
+        if (!hitNumbers) return;
+        if (attackerPawn != null) hitNumbers.ClearAnchor(attackerPawn);
+        if (targetPawn != null) hitNumbers.ClearAnchor(targetPawn);
+    }
+
+    private static void CopyFrame(SpriteRenderer _from, SpriteRenderer _to)
+    {
+        if (_from == null || _to == null) return;
+        _to.sprite = _from.sprite;
+        _to.flipX = _from.flipX;
+    }
+
+    private static void SetAlpha(SpriteRenderer _renderer, float _alpha)
+    {
+        var color = _renderer.color;
+        color.a = _alpha;
+        _renderer.color = color;
+    }
+
+    private static Tween FadeSprite(SpriteRenderer _renderer, float _alpha, float _duration)
+    {
+        return DOTween.ToAlpha(() => _renderer.color, color => _renderer.color = color, _alpha, _duration);
     }
 
     /*-----[ External Functions ]-------------------------------------------------------------------------------------*/

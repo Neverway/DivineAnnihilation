@@ -95,6 +95,15 @@ using UnityEngine;
             animator.SetFloat(IdleYId, 0f);
         }
         
+        public SpriteRenderer Sprite => spriteRenderer;
+        
+        public void SetFacingDirection(Vector2 _direction)
+        {
+            if (!animator) return;
+            animator.SetFloat(IdleXId, _direction.x);
+            animator.SetFloat(IdleYId, _direction.y);
+        }
+        
         public void SetTargeted(bool _targeted)
         {
             targetedTween?.Kill();

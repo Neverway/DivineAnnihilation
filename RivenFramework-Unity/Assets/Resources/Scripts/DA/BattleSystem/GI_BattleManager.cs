@@ -34,6 +34,7 @@ using UnityEngine;
         #region----------------( External )---------------------------------------------------------------------------//
         public BattlePhase phase { get; private set; } = BattlePhase.None;
         public int activeMemberIndex { get; private set; } = -1;
+        public IBattlePresenter presenter { get; set; }
         public IReadOnlyList<BattleActionSelection> Selections => selections;
         public event Action OnBattleStarted;
         public event Action<BattlePhase> OnPhaseChanged;
@@ -158,13 +159,23 @@ using UnityEngine;
         private IEnumerator RunExecution()
         {
             var steps = new List<BattleActionSelection>(selections);
-            foreach (var selection in steps)
+            for (var i = 0; i < steps.Count; i++)
             {
+                var selection = steps[i];
                 var actor = GetPawn(selection.member);
+                var usedPerspective = false;
 
-                var canPerform = actor != null && !actor.isDead && TargetIsValid(selection);                if (canPerform)
+                var canPerform = CanPerform(selection, actor);
+                if (canPerform)
                 {
                     OnExecutionStepStarted?.Invoke(selection);
+
+                    if (presenter != null && NeedsPerspective(selection, actor))
+                    {
+                        usedPerspective = true;
+                        yield return StartCoroutine(presenter.ShowPerspective(actor, selection.target));
+                    }
+
                     var result = new MicroGameResult();
                     yield return StartCoroutine(PlayMicroGame(selection, result));
                     ResolveAction(selection, actor, result);
@@ -174,6 +185,13 @@ using UnityEngine;
                 partyManager.NotifyStatsChanged();
                 OnExecutionStepFinished?.Invoke(selection, canPerform);
                 if (canPerform) yield return new WaitForSeconds(stepDelay);
+
+                if (usedPerspective)
+                {
+                    var next = NextPerformedStep(steps, i + 1);
+                    if (next == null || !NeedsPerspective(next, GetPawn(next.member)))
+                        yield return StartCoroutine(presenter.HidePerspective());
+                }
             }
 
             if (AllEnemiesDefeated())
@@ -279,6 +297,24 @@ using UnityEngine;
             if (!_selection.target.isDead) return true;
             return _selection.type == BattleActionType.Item && _selection.item != null && _selection.item.CanUseOnDowned;
         }
+        
+        private bool CanPerform(BattleActionSelection _selection, Pawn _actor)
+        {
+            return _actor != null && !_actor.isDead && TargetIsValid(_selection);
+        }
+
+        private BattleActionSelection NextPerformedStep(List<BattleActionSelection> _steps, int _from)
+        {
+            for (var index = _from; index < _steps.Count; index++)
+                if (CanPerform(_steps[index], GetPawn(_steps[index].member))) return _steps[index];
+            return null;
+        }
+
+        private static bool NeedsPerspective(BattleActionSelection _selection, Pawn _actor)
+        {
+            if (_selection.target == null || _selection.target == _actor) return false;
+            return _selection.type == BattleActionType.Attack || _selection.type == BattleActionType.Action;
+        }
         #endregion
         #endregion
     }
@@ -311,4 +347,11 @@ using UnityEngine;
     public class MicroGameResult
     {
         public float success = 1f;
+    }
+    
+    public interface IBattlePresenter
+    {
+        IEnumerator ShowPerspective(Pawn _attacker, Pawn _target);
+
+        IEnumerator HidePerspective();
     }

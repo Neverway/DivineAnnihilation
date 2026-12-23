@@ -39,6 +39,7 @@ using UnityEngine;
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
+        private readonly Dictionary<Pawn, Transform> anchors = new();
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
@@ -76,13 +77,18 @@ using UnityEngine;
                 dead = _pawn.isDead
             });
         }
+        
+        public void SetAnchor(Pawn _pawn, Transform _anchor) => anchors[_pawn] = _anchor;
+
+        public void ClearAnchor(Pawn _pawn) => anchors.Remove(_pawn);
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
         
         private void Spawn(Pawn _pawn, string _text, Color _color, float _extraHeight)
         {
-            var label = Instantiate(numberPrefab, _pawn.transform.position + spawnOffset + Vector3.up * _extraHeight, Camera.main ? Camera.main.transform.rotation : Quaternion.identity);
+            var origin = anchors.TryGetValue(_pawn, out var anchor) && anchor ? anchor.position : _pawn.transform.position;
+            var label = Instantiate(numberPrefab, origin + spawnOffset + Vector3.up * _extraHeight, Camera.main ? Camera.main.transform.rotation : Quaternion.identity);
             label.text = _text;
             label.color = _color;
 
