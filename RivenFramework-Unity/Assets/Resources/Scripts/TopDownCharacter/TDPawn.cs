@@ -31,6 +31,7 @@ using UnityEngine;
         [SerializeField] public GameObject interactionPrefab;
         [HideInInspector] public TDPawnInventory inventory;
         [HideInInspector] public Animator animator;
+
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//

@@ -27,7 +27,7 @@ PrefabInstance:
     - target: {fileID: 5280812314677545379, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
         type: 3}
       propertyPath: m_Name
-      value: TD_Enemy_Purplecat Variant
+      value: TD_Enemy_Purplecat
       objectReference: {fileID: 0}
     - target: {fileID: 5977134874804832867, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
         type: 3}
@@ -85,6 +85,12 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: 6c3865468e7cf0d75822b29e8811fd92,
         type: 3}
+    - target: {fileID: 6633918151647272564, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 22100000, guid: 659a080c9934e3712880edde69f0b811,
+        type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

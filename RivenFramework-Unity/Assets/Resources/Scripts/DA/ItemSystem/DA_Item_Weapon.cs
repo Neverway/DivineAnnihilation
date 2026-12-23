@@ -15,6 +15,8 @@ using UnityEngine;
     {
         #region====================================( Variables )======================================================//
         #region----------------( Inspector )--------------------------------------------------------------------------//
+        [Tooltip("The micro-game played when attacking with this weapon")]
+        public MicroGame microGamePrefab;
         public float attackPower;
         #endregion
 

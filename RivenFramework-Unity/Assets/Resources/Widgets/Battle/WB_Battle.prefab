@@ -402,7 +402,7 @@ MonoBehaviour:
   activelyNavigating: 1
   navigationMode: 0
   pressingRightDoesNotTryNavigate: 1
-  enableWrapping: 0
+  enableWrapping: 1
   hideIndicatorOnInactive: 0
   resetSelectedOnInactive: 0
   inputThreshold: 0.5
@@ -682,7 +682,7 @@ MonoBehaviour:
   reticle: {fileID: 9174258483235835894}
   battleCamera: {fileID: 0}
   worldOffset: {x: 0, y: 0.25, z: 0}
-  enableWrapping: 0
+  enableWrapping: 1
   inputThreshold: 0.5
   battleLogic: {fileID: 0}
 --- !u!1 &5986525790619160133
@@ -1359,16 +1359,26 @@ PrefabInstance:
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1893468411555130083}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 3581943719997622148}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
@@ -1378,17 +1388,42 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayOneShot
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: ChooseItem
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.AudioSource, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: WB_Battle, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 8300000, guid: e6123e35019f3e5318619c0745bbcedb, type: 3}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.AudioClip, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 4630683340159341656, guid: 5a3530aabffa1da53af5ae65bc117a43,
@@ -1511,6 +1546,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5a3530aabffa1da53af5ae65bc117a43, type: 3}
+--- !u!82 &1893468411555130083 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 637528779685058581, guid: 5a3530aabffa1da53af5ae65bc117a43,
+    type: 3}
+  m_PrefabInstance: {fileID: 1341516821926114038}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &4359501780087976471 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
@@ -1817,36 +1858,61 @@ PrefabInstance:
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
-      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 3581943719997622148}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
-      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayOneShot
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: ChooseAttack
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.AudioSource, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: WB_Battle, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 8300000, guid: e6123e35019f3e5318619c0745bbcedb, type: 3}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.AudioClip, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7454718945623692901, guid: 5a3530aabffa1da53af5ae65bc117a43,
@@ -2130,16 +2196,21 @@ PrefabInstance:
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
-      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 3581943719997622148}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
@@ -2149,17 +2220,42 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayOneShot
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: ChooseAction
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.AudioSource, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: WB_Battle, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 8300000, guid: e6123e35019f3e5318619c0745bbcedb, type: 3}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.AudioClip, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 4630683340159341656, guid: 5a3530aabffa1da53af5ae65bc117a43,
@@ -2321,17 +2417,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
+      propertyPath: disableInteraction
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
-      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 3581943719997622148}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
@@ -2341,17 +2447,42 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayOneShot
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: ChooseDefend
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.AudioSource, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: WB_Battle, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
         type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 8300000, guid: e6123e35019f3e5318619c0745bbcedb, type: 3}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
       propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.AudioClip, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3323104245503115489, guid: 5a3530aabffa1da53af5ae65bc117a43,
+        type: 3}
+      propertyPath: OnInteracted.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 4630683340159341656, guid: 5a3530aabffa1da53af5ae65bc117a43,

@@ -25,6 +25,8 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
     [SerializeField] private SpriteRenderer attackerSpriteProxy;
     [Tooltip("This is the sprite renderer that copies the animation frame of the current target character in the perspective view")]
     [SerializeField] private SpriteRenderer targetSpriteProxy;
+    [Tooltip("Where the microgame prefabs spawn")]
+    [SerializeField] private Transform microGameAnchor;
     
     [Header("Perspective Timing")]
     [SerializeField] private float perspectiveFadeDuration = 0.25f;
@@ -75,6 +77,7 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
         battleManager.OnPhaseChanged += HandlePhaseChanged;
         battleManager.OnActiveMemberChanged += HandleActiveMemberChanged;
         battleManager.OnExecutionStepStarted += HandleStepStarted;
+        battleManager.OnMicroGameFinished += HandleMicroGameFinished;
         battleManager.OnExecutionStepFinished += HandleStepFinished;
 
         yield return null;
@@ -89,6 +92,7 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
         battleManager.OnPhaseChanged -= HandlePhaseChanged;
         battleManager.OnActiveMemberChanged -= HandleActiveMemberChanged;
         battleManager.OnExecutionStepStarted -= HandleStepStarted;
+        battleManager.OnMicroGameFinished -= HandleMicroGameFinished;
         battleManager.OnExecutionStepFinished -= HandleStepFinished;
     }
     
@@ -169,6 +173,11 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
         if (_selection.type != BattleActionType.Item) return;
         var index = partyManager.currentParty.IndexOf(_selection.member);
         if (index >= 0 && index < spawnedParty.Count) AnimatorOf(spawnedParty[index])?.PlayOneShot("BattleUseItem");
+    }
+    
+    private void HandleMicroGameFinished(BattleActionSelection _selection, MicroGameResult _result)
+    {
+        if (hitNumbers) hitNumbers.ShowGrade(_selection.target, _result.grade);
     }
 
     private void HandleStepFinished(BattleActionSelection _selection, bool _performed)
@@ -408,5 +417,21 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
     {
         return homePositions.TryGetValue(_pawn, out var home) ? home : _pawn.transform.position;
     }
+    
+    public Transform MicroGameAnchor
+    {
+        get { return microGameAnchor; }
+    }
+    
+    public Transform AttackerView
+    {
+        get { return attackerSpriteProxy ? attackerSpriteProxy.transform : null; }
+    }
+
+    public Transform TargetView
+    {
+        get { return targetSpriteProxy ? targetSpriteProxy.transform : null; }
+    }
+
     #endregion
 }

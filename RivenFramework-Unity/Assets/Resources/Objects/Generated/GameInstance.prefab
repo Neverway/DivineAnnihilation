@@ -1059,3 +1059,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81778f2374b15aa03bf4f757db6fd121, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  stepDelay: 0.6
+  unarmedAttackPower: 1
+  spGainOnAttack: 10
+  spGainOnDefend: 10
+  loopBackToActionPhase: 1
+  defaultAttackMicroGame: {fileID: 9062994510645302462, guid: e2efc341c48c7044ea157e01c88894ff,
+    type: 3}
+  microGameTimeout: 20

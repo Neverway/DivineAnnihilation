@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "revision": "1797846927678654927",
+  "revision": "1798015372527975700",
   "png": "FoxIdle.png",
   "master": "",
   "ppu": 100,
@@ -450,47 +450,6 @@
       ]
     },
     {
-      "id": "ThinkBack-6539de12",
-      "name": "ThinkBack",
-      "loop": true,
-      "sprites": [
-        {
-          "name": "ThinkBack-6539de12_000",
-          "guid": "cdc59a9b59535b70b5383ac403891e83",
-          "x": 0,
-          "y": 512
-        },
-        {
-          "name": "ThinkBack-6539de12_001",
-          "guid": "d53d01d0eed34702f575c0c6dbfe4163",
-          "x": 64,
-          "y": 512
-        },
-        {
-          "name": "ThinkBack-6539de12_002",
-          "guid": "dc5c1fcc1bd4d320cc1d3e5b42fdbd8a",
-          "x": 128,
-          "y": 512
-        }
-      ],
-      "pivotX": 0.5,
-      "pivotY": 0.0,
-      "steps": [
-        {
-          "sprite": "ThinkBack-6539de12_000",
-          "ms": 100
-        },
-        {
-          "sprite": "ThinkBack-6539de12_001",
-          "ms": 100
-        },
-        {
-          "sprite": "ThinkBack-6539de12_002",
-          "ms": 100
-        }
-      ]
-    },
-    {
       "id": "ThinkRight-07f979e3",
       "name": "ThinkRight",
       "loop": true,
@@ -499,25 +458,25 @@
           "name": "ThinkRight-07f979e3_000",
           "guid": "ec2ccd6411711051533782b65f1e4007",
           "x": 0,
-          "y": 576
+          "y": 512
         },
         {
           "name": "ThinkRight-07f979e3_001",
           "guid": "aa05178b9ec396aebf97057a97ad124f",
           "x": 64,
-          "y": 576
+          "y": 512
         },
         {
           "name": "ThinkRight-07f979e3_002",
           "guid": "fd781e2a7c40824c3fc70a3e7d1a08df",
           "x": 128,
-          "y": 576
+          "y": 512
         },
         {
           "name": "ThinkRight-07f979e3_003",
           "guid": "b13ad6d0fb821bff2f542d9d8874e825",
           "x": 192,
-          "y": 576
+          "y": 512
         }
       ],
       "pivotX": 0.5,
@@ -542,6 +501,131 @@
       ]
     },
     {
+      "id": "ThinkBack-6539de12",
+      "name": "ThinkBack",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "ThinkBack-6539de12_000",
+          "guid": "cdc59a9b59535b70b5383ac403891e83",
+          "x": 0,
+          "y": 576
+        },
+        {
+          "name": "ThinkBack-6539de12_001",
+          "guid": "d53d01d0eed34702f575c0c6dbfe4163",
+          "x": 64,
+          "y": 576
+        },
+        {
+          "name": "ThinkBack-6539de12_002",
+          "guid": "dc5c1fcc1bd4d320cc1d3e5b42fdbd8a",
+          "x": 128,
+          "y": 576
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "ThinkBack-6539de12_000",
+          "ms": 100
+        },
+        {
+          "sprite": "ThinkBack-6539de12_001",
+          "ms": 100
+        },
+        {
+          "sprite": "ThinkBack-6539de12_002",
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "HurtFront-1afd8014",
+      "name": "HurtFront",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "HurtFront-1afd8014_000",
+          "guid": "dfec75caf99fb7e540a61446c12fd3e8",
+          "x": 0,
+          "y": 640
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "HurtFront-1afd8014_000",
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "HurtBack-87c78547",
+      "name": "HurtBack",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "HurtBack-87c78547_000",
+          "guid": "72055d23bb31d9af39c81d20d4c4b1c6",
+          "x": 0,
+          "y": 704
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "HurtBack-87c78547_000",
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "HurtRight-f5856698",
+      "name": "HurtRight",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "HurtRight-f5856698_000",
+          "guid": "c0b709a1e8658426a49ccf9841f2c675",
+          "x": 0,
+          "y": 768
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "HurtRight-f5856698_000",
+          "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "HurtLeft-59be2e8d",
+      "name": "HurtLeft",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "HurtLeft-59be2e8d_000",
+          "guid": "a92429ad8c23e5fde8c5c96a8a1ba99d",
+          "x": 0,
+          "y": 832
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "HurtLeft-59be2e8d_000",
+          "ms": 100
+        }
+      ]
+    },
+    {
       "id": "DownRight-db2faa4b",
       "name": "DownRight",
       "loop": true,
@@ -550,7 +634,7 @@
           "name": "DownRight-db2faa4b_000",
           "guid": "eadad359148bbcde3865157b2d177f73",
           "x": 0,
-          "y": 640
+          "y": 896
         }
       ],
       "pivotX": 0.5,
@@ -571,7 +655,7 @@
           "name": "DownLeft-1a05cf26_000",
           "guid": "4090ee0c187472b4b5c90fc694587130",
           "x": 0,
-          "y": 704
+          "y": 960
         }
       ],
       "pivotX": 0.5,
@@ -580,6 +664,140 @@
         {
           "sprite": "DownLeft-1a05cf26_000",
           "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "DefendRight-7f37f83f",
+      "name": "DefendRight",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "DefendRight-7f37f83f_000",
+          "guid": "53e727b4691439575b48b37dfd785169",
+          "x": 0,
+          "y": 1024
+        },
+        {
+          "name": "DefendRight-7f37f83f_001",
+          "guid": "97dd0df58a1bbc46229fa47881e8feb9",
+          "x": 64,
+          "y": 1024
+        },
+        {
+          "name": "DefendRight-7f37f83f_002",
+          "guid": "e4b488652a6ad8162842fe931eda3cd8",
+          "x": 128,
+          "y": 1024
+        },
+        {
+          "name": "DefendRight-7f37f83f_003",
+          "guid": "80015ca2eb378ad4d00b0442a7b51509",
+          "x": 192,
+          "y": 1024
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "DefendRight-7f37f83f_002",
+          "ms": 80
+        },
+        {
+          "sprite": "DefendRight-7f37f83f_001",
+          "ms": 80
+        },
+        {
+          "sprite": "DefendRight-7f37f83f_000",
+          "ms": 80
+        },
+        {
+          "sprite": "DefendRight-7f37f83f_003",
+          "ms": 80
+        },
+        {
+          "sprite": "DefendRight-7f37f83f_003",
+          "ms": 80
+        },
+        {
+          "sprite": "DefendRight-7f37f83f_000",
+          "ms": 80
+        },
+        {
+          "sprite": "DefendRight-7f37f83f_001",
+          "ms": 80
+        },
+        {
+          "sprite": "DefendRight-7f37f83f_002",
+          "ms": 80
+        }
+      ]
+    },
+    {
+      "id": "DefendLeft-ab978320",
+      "name": "DefendLeft",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "DefendLeft-ab978320_000",
+          "guid": "4860003fa52137b0585b04687b5eaf72",
+          "x": 0,
+          "y": 1088
+        },
+        {
+          "name": "DefendLeft-ab978320_001",
+          "guid": "912fd0c78687934cddd6ea75e2cdb272",
+          "x": 64,
+          "y": 1088
+        },
+        {
+          "name": "DefendLeft-ab978320_002",
+          "guid": "a80c37e51ed23bbaac93354f9672600a",
+          "x": 128,
+          "y": 1088
+        },
+        {
+          "name": "DefendLeft-ab978320_003",
+          "guid": "606e919c89d9d2e502759182ad9b1f4a",
+          "x": 192,
+          "y": 1088
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "DefendLeft-ab978320_002",
+          "ms": 80
+        },
+        {
+          "sprite": "DefendLeft-ab978320_001",
+          "ms": 80
+        },
+        {
+          "sprite": "DefendLeft-ab978320_000",
+          "ms": 80
+        },
+        {
+          "sprite": "DefendLeft-ab978320_003",
+          "ms": 80
+        },
+        {
+          "sprite": "DefendLeft-ab978320_003",
+          "ms": 80
+        },
+        {
+          "sprite": "DefendLeft-ab978320_000",
+          "ms": 80
+        },
+        {
+          "sprite": "DefendLeft-ab978320_001",
+          "ms": 80
+        },
+        {
+          "sprite": "DefendLeft-ab978320_002",
+          "ms": 80
         }
       ]
     }

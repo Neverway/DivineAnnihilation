@@ -25,6 +25,12 @@ using UnityEngine;
         [SerializeField] private float spGainOnAttack = 10f;
         [SerializeField] private float spGainOnDefend = 10f;
         [SerializeField] private bool loopBackToActionPhase = true;
+        
+        [Header("Micro Games")]
+        [Tooltip("Used when an weapon doesnt have a microgame assigned or if the attacker has no weapon")]
+        [SerializeField] private MicroGame defaultAttackMicroGame;
+        [Tooltip("If a microgame doesnt report back after this duration, just abort and assume it was a miss (used for when I REALLY messed up micro game code)")]
+        [SerializeField] private float microGameTimeout = 20f;
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
@@ -44,6 +50,7 @@ using UnityEngine;
         public IReadOnlyList<Pawn> PartyPawns { get; private set; } = new List<Pawn>();
         public IReadOnlyList<Pawn> EnemyPawns { get; private set; } = new List<Pawn>();
         public event Action<BattleActionSelection> OnExecutionStepStarted;
+        public event Action<BattleActionSelection, MicroGameResult> OnMicroGameFinished;
         public event Action<BattleActionSelection, bool> OnExecutionStepFinished;
         public event Action OnAllEnemiesDefeated;
         public event Action OnPartyDefeated;
@@ -177,8 +184,11 @@ using UnityEngine;
                     }
 
                     var result = new MicroGameResult();
-                    yield return StartCoroutine(PlayMicroGame(selection, result));
-                    ResolveAction(selection, actor, result);
+                    yield return StartCoroutine(PlayMicroGame(selection, actor, result, () =>
+                    {
+                        ResolveAction(selection, actor, result);
+                        partyManager.NotifyStatsChanged();
+                    }));
                 }
                 else Debug.Log($"Skipped {selection.type} for {selection.member.DisplayName}: actor or target is down");
 
@@ -209,11 +219,57 @@ using UnityEngine;
             }
         }
         
-        private IEnumerator PlayMicroGame(BattleActionSelection _selection, MicroGameResult _result)
+        private IEnumerator PlayMicroGame(BattleActionSelection _selection, Pawn _actor, MicroGameResult _result, Action _onResult)
         {
-            // TODO: pick the micro-game from the action. Attack can check `weapon is DA_Item_Weapon_Bladed` and so on
-            _result.success = 1f;
-            yield return null;
+            var prefab = GetMicroGamePrefab(_selection);
+            var anchor = presenter?.MicroGameAnchor;
+            if (prefab == null || anchor == null)
+            {
+                _result.success = 1f;
+                _onResult?.Invoke();
+                yield break;
+            }
+
+            var game = Instantiate(prefab, anchor.position, anchor.rotation, anchor);
+            game.Begin(new MicroGameContext
+            {
+                selection = _selection,
+                actor = _actor,
+                target = _selection.target,
+                weapon = _selection.member.inventory.weapon,
+                attackerView = presenter.AttackerView,
+                targetView = presenter.TargetView
+            });
+
+            var elapsed = 0f;
+            while (!game.isFinished && elapsed < microGameTimeout)
+            {
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
+            if (!game.isFinished) game.Abort();
+
+            _result.success = game.success;
+            _result.grade = game.grade;
+            OnMicroGameFinished?.Invoke(_selection, _result);
+            _onResult?.Invoke();
+
+            yield return StartCoroutine(game.PlayOutro());
+            Destroy(game.gameObject);
+        }
+
+        private MicroGame GetMicroGamePrefab(BattleActionSelection _selection)
+        {
+            switch (_selection.type)
+            {
+                case BattleActionType.Attack:
+                {
+                    var weapon = _selection.member.inventory.weapon;
+                    return weapon != null && weapon.microGamePrefab != null ? weapon.microGamePrefab : defaultAttackMicroGame;
+                }
+                default:
+                    return null; // TODO: abilities (and maybe defend) get their own micro-games later?
+            }
         }
 
         private void ResolveAction(BattleActionSelection _selection, Pawn _actor, MicroGameResult _result)
@@ -347,11 +403,17 @@ using UnityEngine;
     public class MicroGameResult
     {
         public float success = 1f;
+        public MicroGameGrade grade = MicroGameGrade.Hit;
     }
     
     public interface IBattlePresenter
     {
+        Transform MicroGameAnchor { get; }
+        
         IEnumerator ShowPerspective(Pawn _attacker, Pawn _target);
 
         IEnumerator HidePerspective();
+        
+        Transform AttackerView { get; }
+        Transform TargetView { get; }
     }

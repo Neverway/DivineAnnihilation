@@ -25,6 +25,13 @@ using UnityEngine;
         [SerializeField] private Color damageColor = Color.white;
         [SerializeField] private Color healColor = new Color(0.1f, 1f, 0.1f);
         [SerializeField] private Color downColor = new Color(1f, 0.1f, 0.1f);
+        
+        [Header("Attack Results")]
+        [SerializeField] private Color hitColor = new Color(1f, 0.1f, 0.1f);
+        [SerializeField] private Color perfectColor = new Color(1f, 0.8f, 0.1f);
+        [SerializeField] private Color missColor = Color.white;
+        [SerializeField] private float perfectLabelHeight = 0.5f;
+        [SerializeField] private float damageTintLifetime = 3f;
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
@@ -36,6 +43,7 @@ using UnityEngine;
             public bool dead;
         }
         private readonly List<Watched> watched = new();
+        private readonly Dictionary<Pawn, (Color color, float expires)> damageTints = new();
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
@@ -58,7 +66,7 @@ using UnityEngine;
                 var delta = entry.pawn.currentStats.health - entry.health;
                 entry.health = entry.pawn.currentStats.health;
 
-                if (delta < -0.001f) Spawn(entry.pawn, Mathf.CeilToInt(-delta).ToString(), damageColor, 0f);
+                if (delta < -0.001f) Spawn(entry.pawn, Mathf.CeilToInt(-delta).ToString(), TakeDamageColor(entry.pawn), 0f);
                 else if (delta > 0.001f) Spawn(entry.pawn, Mathf.CeilToInt(delta).ToString(), healColor, 0f);
 
                 if (entry.pawn.isDead && !entry.dead) Spawn(entry.pawn, "DOWN", downColor, -0.05f);
@@ -81,6 +89,25 @@ using UnityEngine;
         public void SetAnchor(Pawn _pawn, Transform _anchor) => anchors[_pawn] = _anchor;
 
         public void ClearAnchor(Pawn _pawn) => anchors.Remove(_pawn);
+        
+        public void ShowGrade(Pawn _pawn, MicroGameGrade _grade)
+        {
+            if (_pawn == null) return;
+
+            switch (_grade)
+            {
+                case MicroGameGrade.Miss:
+                    Spawn(_pawn, "MISS", missColor, 0f);
+                    break;
+                case MicroGameGrade.Perfect:
+                    damageTints[_pawn] = (perfectColor, Time.time + damageTintLifetime);
+                    Spawn(_pawn, "PERFECT", perfectColor, perfectLabelHeight);
+                    break;
+                default:
+                    damageTints[_pawn] = (hitColor, Time.time + damageTintLifetime);
+                    break;
+            }
+        }
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
@@ -102,6 +129,16 @@ using UnityEngine;
                 .AppendInterval(holdTime)
                 .Append(DOTween.To(() => label.alpha, a => label.alpha = a, 0f, 0.25f))
                 .OnComplete(() => Destroy(label.gameObject));
+        }
+        
+        private Color TakeDamageColor(Pawn _pawn)
+        {
+            if (damageTints.TryGetValue(_pawn, out var tint))
+            {
+                damageTints.Remove(_pawn);
+                if (Time.time <= tint.expires) return tint.color;
+            }
+            return damageColor;
         }
         #endregion
         #endregion

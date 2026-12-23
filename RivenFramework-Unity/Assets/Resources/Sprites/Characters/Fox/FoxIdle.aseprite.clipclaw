@@ -155,3 +155,7 @@ cell	0	1152	64	64	#e5e5e5	DownFront
 cell	64	1152	64	64	#e5e5e5	DownBack
 cell	128	1152	64	64	#e5e5e5	DownRight
 cell	192	1152	64	64	#e5e5e5	DownLeft
+cell	0	1216	64	64	#ffffff	DefendFront
+cell	64	1216	64	64	#ffffff	DefendBack
+cell	128	1216	64	64	#ffffff	DefendRight
+cell	192	1216	64	64	#ffffff	DefendLeft

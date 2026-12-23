@@ -751,7 +751,12 @@
       "col": 0,
       "row": 17,
       "loop": true,
-      "steps": []
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 100
+        }
+      ]
     },
     {
       "id": "HurtBack-87c78547",
@@ -759,7 +764,12 @@
       "col": 1,
       "row": 17,
       "loop": true,
-      "steps": []
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 100
+        }
+      ]
     },
     {
       "id": "HurtRight-f5856698",
@@ -767,7 +777,12 @@
       "col": 2,
       "row": 17,
       "loop": true,
-      "steps": []
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 100
+        }
+      ]
     },
     {
       "id": "HurtLeft-59be2e8d",
@@ -775,7 +790,12 @@
       "col": 3,
       "row": 17,
       "loop": true,
-      "steps": []
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 100
+        }
+      ]
     },
     {
       "id": "DownFront-f60c6d19",
@@ -816,6 +836,104 @@
         {
           "frame": 0,
           "ms": 100
+        }
+      ]
+    },
+    {
+      "id": "DefendFront-d3d7a46a",
+      "name": "DefendFront",
+      "col": 0,
+      "row": 19,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "DefendBack-b135daf5",
+      "name": "DefendBack",
+      "col": 1,
+      "row": 19,
+      "loop": true,
+      "steps": []
+    },
+    {
+      "id": "DefendRight-7f37f83f",
+      "name": "DefendRight",
+      "col": 2,
+      "row": 19,
+      "loop": true,
+      "steps": [
+        {
+          "frame": 2,
+          "ms": 80
+        },
+        {
+          "frame": 1,
+          "ms": 80
+        },
+        {
+          "frame": 0,
+          "ms": 80
+        },
+        {
+          "frame": 3,
+          "ms": 80
+        },
+        {
+          "frame": 3,
+          "ms": 80
+        },
+        {
+          "frame": 0,
+          "ms": 80
+        },
+        {
+          "frame": 1,
+          "ms": 80
+        },
+        {
+          "frame": 2,
+          "ms": 80
+        }
+      ]
+    },
+    {
+      "id": "DefendLeft-ab978320",
+      "name": "DefendLeft",
+      "col": 3,
+      "row": 19,
+      "loop": true,
+      "steps": [
+        {
+          "frame": 2,
+          "ms": 80
+        },
+        {
+          "frame": 1,
+          "ms": 80
+        },
+        {
+          "frame": 0,
+          "ms": 80
+        },
+        {
+          "frame": 3,
+          "ms": 80
+        },
+        {
+          "frame": 3,
+          "ms": 80
+        },
+        {
+          "frame": 0,
+          "ms": 80
+        },
+        {
+          "frame": 1,
+          "ms": 80
+        },
+        {
+          "frame": 2,
+          "ms": 80
         }
       ]
     }
@@ -1131,6 +1249,22 @@
         "DownLeft-1a05cf26": [
           3,
           18
+        ],
+        "DefendFront-d3d7a46a": [
+          0,
+          19
+        ],
+        "DefendBack-b135daf5": [
+          1,
+          19
+        ],
+        "DefendRight-7f37f83f": [
+          2,
+          19
+        ],
+        "DefendLeft-ab978320": [
+          3,
+          19
         ]
       },
       "overrides": {},
@@ -1173,6 +1307,562 @@
         "WalkLeft-bedc2f87": [
           0.5,
           0.0
+        ],
+        "DefendRight-7f37f83f": [
+          0.5,
+          0.0
+        ],
+        "DefendLeft-ab978320": [
+          0.5,
+          0.0
+        ],
+        "HurtLeft-59be2e8d": [
+          0.5,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "207f2807",
+      "name": "PurpleCat",
+      "exported": "PurpleCat",
+      "ase": "PurpleCat.aseprite",
+      "cellW": 64,
+      "cellH": 64,
+      "padX": 0,
+      "padY": 0,
+      "offX": 0,
+      "offY": 0,
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "pivots": {
+        "IdleBack-175aa215": [
+          0.5,
+          0.0
+        ],
+        "IdleRight-cff116f5": [
+          0.5,
+          0.0
+        ],
+        "IdleLeft-6cb73eee": [
+          0.5,
+          0.0
+        ],
+        "IdleFront-3845d9b2": [
+          0.5,
+          0.0
+        ],
+        "walkFront-a2478958": [
+          0.5,
+          0.0
+        ],
+        "WalkBack-68f6677a": [
+          0.5,
+          0.0
+        ],
+        "WalkRight-03f93be6": [
+          0.5,
+          0.0
+        ],
+        "WalkLeft-bedc2f87": [
+          0.5,
+          0.0
+        ],
+        "DefendRight-7f37f83f": [
+          0.5,
+          0.0
+        ],
+        "DefendLeft-ab978320": [
+          0.5,
+          0.0
+        ],
+        "HurtFront-1afd8014": [
+          0.5,
+          0.0
+        ],
+        "HurtBack-87c78547": [
+          0.5,
+          0.0
+        ],
+        "HurtRight-f5856698": [
+          0.5,
+          0.0
+        ],
+        "HurtLeft-59be2e8d": [
+          0.5,
+          0.0
+        ],
+        "DownRight-db2faa4b": [
+          0.5,
+          0.0
+        ],
+        "DownLeft-1a05cf26": [
+          0.5,
+          0.0
+        ]
+      },
+      "pos": {
+        "IdleFront-3845d9b2": [
+          0,
+          0
+        ],
+        "IdleBack-175aa215": [
+          1,
+          0
+        ],
+        "IdleRight-cff116f5": [
+          2,
+          0
+        ],
+        "IdleLeft-6cb73eee": [
+          3,
+          0
+        ],
+        "walkFront-a2478958": [
+          0,
+          1
+        ],
+        "WalkBack-68f6677a": [
+          1,
+          1
+        ],
+        "WalkRight-03f93be6": [
+          2,
+          1
+        ],
+        "WalkLeft-bedc2f87": [
+          3,
+          1
+        ],
+        "AttackBladedFront-7c00799c": [
+          0,
+          3
+        ],
+        "AttackBladedBack-e5a1631d": [
+          1,
+          3
+        ],
+        "AttackBladedRight-ca52e356": [
+          2,
+          3
+        ],
+        "AttackBladedLeft-d4a10f23": [
+          3,
+          3
+        ],
+        "BladedSwingFront-68214b9e": [
+          0,
+          4
+        ],
+        "BladedSwingBack-b19b3aa5": [
+          1,
+          4
+        ],
+        "BladedSwingRight-bd780ab5": [
+          2,
+          4
+        ],
+        "BladedSwingLeft-f69925ff": [
+          3,
+          4
+        ],
+        "BludgeonChargeFront-7522d78f": [
+          0,
+          5
+        ],
+        "BladedIdleBack-ae939958": [
+          1,
+          5
+        ],
+        "BladedIdleRight-64ace201": [
+          2,
+          5
+        ],
+        "BladedIdleLeft-46340c5e": [
+          3,
+          5
+        ],
+        "BludgeoningCharge-8dbce38b": [
+          0,
+          6
+        ],
+        "BludgeoningChargeBack-06d13eb2": [
+          1,
+          6
+        ],
+        "BludgeoningChargeRight-163e0669": [
+          2,
+          6
+        ],
+        "BludgeoningChargeLeft-22447cf7": [
+          3,
+          6
+        ],
+        "BludgeoningSwing-fd0f126e": [
+          0,
+          7
+        ],
+        "BludgeoningSwingBack-28fd7e56": [
+          1,
+          7
+        ],
+        "BludgeoningSwingRight-943f02a8": [
+          2,
+          7
+        ],
+        "BludgeoningSwingLeft-dda89f0c": [
+          3,
+          7
+        ],
+        "BludgeoningIdleFront-d87c9d34": [
+          0,
+          8
+        ],
+        "BludgeoningIdleBack-82fb799c": [
+          1,
+          8
+        ],
+        "BludgeoningIdleLeft-5b77538d": [
+          2,
+          8
+        ],
+        "BludgeoningIdleRight-08316d24": [
+          3,
+          8
+        ],
+        "PolearmChargeFront-3e416652": [
+          0,
+          9
+        ],
+        "PolearmChargeBack-b4c8354f": [
+          1,
+          9
+        ],
+        "PolearmChargeRight-98846b65": [
+          2,
+          9
+        ],
+        "PolearmChargeLeft-9cdc26a5": [
+          3,
+          9
+        ],
+        "PolearmSwingFront-a43be64f": [
+          0,
+          10
+        ],
+        "PolearmSwingBack-d27b2309": [
+          1,
+          10
+        ],
+        "PolearmSwingRight-3a31d799": [
+          2,
+          10
+        ],
+        "PolearmSwingLeft-cbe8bfa0": [
+          3,
+          10
+        ],
+        "PolearmIdleFront-9be14286": [
+          0,
+          11
+        ],
+        "PolearmIdleBack-7d61161a": [
+          1,
+          11
+        ],
+        "PolearmIdleRight-de243593": [
+          2,
+          11
+        ],
+        "PolearmIdleLeft-6ee833f1": [
+          3,
+          11
+        ],
+        "RangedChargeFront-db6610da": [
+          0,
+          12
+        ],
+        "RangedChargeBack-2ec05796": [
+          1,
+          12
+        ],
+        "RangedChargeLeft-8ab79273": [
+          2,
+          12
+        ],
+        "RangedChargeLeft-cd04813e": [
+          3,
+          12
+        ],
+        "RangedSwingFront-f0b13fc8": [
+          0,
+          13
+        ],
+        "RangedSwingBack-55c4a1fc": [
+          1,
+          13
+        ],
+        "RangedSwingLeft-fa8652dd": [
+          2,
+          13
+        ],
+        "RangedSwingLef-f0a41d97": [
+          3,
+          13
+        ],
+        "RangedIdleFront-2851f861": [
+          0,
+          14
+        ],
+        "RangedIdleBack-c5d49fea": [
+          1,
+          14
+        ],
+        "RangedIdleRight-c89c2b1e": [
+          2,
+          14
+        ],
+        "RangedIdleLeft-3f9e07ce": [
+          3,
+          14
+        ],
+        "ThinkFront-85f71a55": [
+          0,
+          2
+        ],
+        "ThinkBack-6539de12": [
+          3,
+          2
+        ],
+        "ThinkRight-07f979e3": [
+          2,
+          2
+        ],
+        "ThinkLeft-5bec8133": [
+          1,
+          2
+        ],
+        "ItemCharge-10de63be": [
+          0,
+          15
+        ],
+        "ItemChargeBack-ec808cc7": [
+          1,
+          15
+        ],
+        "ItemChargeRight-e86918ad": [
+          2,
+          15
+        ],
+        "ItemChargeLeft-18243611": [
+          3,
+          15
+        ],
+        "ItemC-bec790cc": [
+          0,
+          16
+        ],
+        "ItemReleaseBack-35fa0f96": [
+          1,
+          16
+        ],
+        "ItemReleaseRight-b5df06e2": [
+          2,
+          16
+        ],
+        "ItemReleaseLeft-4f84163f": [
+          3,
+          16
+        ],
+        "HurtFront-1afd8014": [
+          0,
+          17
+        ],
+        "HurtBack-87c78547": [
+          1,
+          17
+        ],
+        "HurtRight-f5856698": [
+          2,
+          17
+        ],
+        "HurtLeft-59be2e8d": [
+          3,
+          17
+        ],
+        "DownFront-f60c6d19": [
+          0,
+          18
+        ],
+        "DownBack-038f5cbf": [
+          1,
+          18
+        ],
+        "DownRight-db2faa4b": [
+          2,
+          18
+        ],
+        "DownLeft-1a05cf26": [
+          3,
+          18
+        ],
+        "DefendFront-d3d7a46a": [
+          0,
+          19
+        ],
+        "DefendBack-b135daf5": [
+          1,
+          19
+        ],
+        "DefendRight-7f37f83f": [
+          2,
+          19
+        ],
+        "DefendLeft-ab978320": [
+          3,
+          19
+        ]
+      },
+      "overrides": {
+        "IdleFront-3845d9b2": [
+          {
+            "frame": 0,
+            "ms": 1000
+          },
+          {
+            "frame": 1,
+            "ms": 1000
+          }
+        ],
+        "IdleBack-175aa215": [
+          {
+            "frame": 0,
+            "ms": 1000
+          },
+          {
+            "frame": 1,
+            "ms": 1000
+          }
+        ],
+        "IdleRight-cff116f5": [
+          {
+            "frame": 0,
+            "ms": 1000
+          },
+          {
+            "frame": 1,
+            "ms": 1000
+          }
+        ],
+        "IdleLeft-6cb73eee": [
+          {
+            "frame": 0,
+            "ms": 1000
+          },
+          {
+            "frame": 1,
+            "ms": 1000
+          }
+        ],
+        "walkFront-a2478958": [
+          {
+            "frame": 0,
+            "ms": 1000
+          },
+          {
+            "frame": 1,
+            "ms": 1000
+          }
+        ],
+        "WalkBack-68f6677a": [
+          {
+            "frame": 0,
+            "ms": 1000
+          },
+          {
+            "frame": 1,
+            "ms": 1000
+          }
+        ],
+        "WalkRight-03f93be6": [
+          {
+            "frame": 0,
+            "ms": 1000
+          },
+          {
+            "frame": 1,
+            "ms": 1000
+          }
+        ],
+        "WalkLeft-bedc2f87": [
+          {
+            "frame": 0,
+            "ms": 1000
+          },
+          {
+            "frame": 1,
+            "ms": 1000
+          }
+        ],
+        "HurtFront-1afd8014": [
+          {
+            "frame": 0,
+            "ms": 200
+          },
+          {
+            "frame": 1,
+            "ms": 200
+          }
+        ],
+        "HurtBack-87c78547": [
+          {
+            "frame": 0,
+            "ms": 200
+          },
+          {
+            "frame": 1,
+            "ms": 200
+          }
+        ],
+        "HurtRight-f5856698": [
+          {
+            "frame": 0,
+            "ms": 200
+          },
+          {
+            "frame": 1,
+            "ms": 200
+          }
+        ],
+        "HurtLeft-59be2e8d": [
+          {
+            "frame": 0,
+            "ms": 200
+          },
+          {
+            "frame": 1,
+            "ms": 200
+          }
+        ],
+        "DownRight-db2faa4b": [
+          {
+            "frame": 0,
+            "ms": 1000
+          },
+          {
+            "frame": 1,
+            "ms": 1000
+          }
+        ],
+        "DownLeft-1a05cf26": [
+          {
+            "frame": 0,
+            "ms": 1000
+          },
+          {
+            "frame": 1,
+            "ms": 1000
+          }
         ]
       }
     }

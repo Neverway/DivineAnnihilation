@@ -31,6 +31,10 @@ using UnityEngine;
         [SerializeField] private SpriteRenderer spriteRenderer;
         private Pawn pawn;
         private Coroutine oneShot;
+        [Header("Sounds")]
+        public AudioClip hurt, heal, down;
+
+        public AudioSource fxplayer;
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
@@ -149,7 +153,7 @@ using UnityEngine;
                 case BattlePose.Attack: return "BattleActionAttack";
                 case BattlePose.Defend: return "Defend";
                 case BattlePose.Item: return "BattleActionItem";
-                default: return "BattleStance";
+                default: return "Idle";
             }
         }
 
@@ -161,6 +165,7 @@ using UnityEngine;
         private void HandleHurt()
         {
             PlayOneShot("Hurt");
+            fxplayer.PlayOneShot(hurt);
         }
 
         private void HandleDeath()
@@ -171,10 +176,12 @@ using UnityEngine;
                 StopCoroutine(oneShot); oneShot = null;
             }
             PlayLoop(true);
+            fxplayer.PlayOneShot(down);
         }
 
         private void HandleHeal()
         {
+            fxplayer.PlayOneShot(heal);
             if (!downed || pawn.isDead) return;
             downed = false;
             PlayLoop(true);

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1423160483492494015}
   - component: {fileID: 5934424848129034291}
   - component: {fileID: 652917266454943703}
+  - component: {fileID: 573028368150646219}
   m_Layer: 0
   m_Name: HitNumber
   m_TagString: Untagged
@@ -57,7 +58,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: dc7e843b95ed2682ab865798a87ea613, type: 2}
+  - {fileID: -3348543016456799847, guid: 2647aecd1b08db053ba16ce8c517ed81, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -101,8 +102,9 @@ MonoBehaviour:
       m_Calls: []
   m_text: 12
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: dc7e843b95ed2682ab865798a87ea613, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: dc7e843b95ed2682ab865798a87ea613, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2647aecd1b08db053ba16ce8c517ed81, type: 2}
+  m_sharedMaterial: {fileID: -3348543016456799847, guid: 2647aecd1b08db053ba16ce8c517ed81,
+    type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -171,3 +173,15 @@ MonoBehaviour:
   _SortingLayer: 0
   _SortingLayerID: 0
   _SortingOrder: 0
+--- !u!114 &573028368150646219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1150438194844886440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2524086694c6732f1b58f18d82be46f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

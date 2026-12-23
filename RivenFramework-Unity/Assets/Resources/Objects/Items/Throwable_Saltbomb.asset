@@ -19,5 +19,6 @@ MonoBehaviour:
   stackSize: 8
   canDiscard: 1
   defaultTarget: 2
+  CanUseOnDowned: 0
   throwableProjectilePrefab: {fileID: 0}
-  damage: 0
+  damage: 15
