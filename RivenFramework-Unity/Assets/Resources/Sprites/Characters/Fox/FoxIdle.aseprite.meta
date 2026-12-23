@@ -211,34 +211,34 @@ ScriptedImporter:
     - name: Layer 1_Frame_0
       frameIndex: 0
       cellRect:
-        x: 10
+        x: 0
         y: 0
-        width: 245
-        height: 1213
+        width: 256
+        height: 1216
       spriteId: aa299e561a8a0be538c47ffd414dc71c
     - name: Layer 1_Frame_1
       frameIndex: 1
       cellRect:
-        x: 12
-        y: 1024
-        width: 232
-        height: 189
+        x: 0
+        y: 0
+        width: 256
+        height: 1216
       spriteId: 3527928e75a370330abf1f65e595a017
     - name: Layer 1_Frame_2
       frameIndex: 2
       cellRect:
-        x: 10
-        y: 1024
-        width: 234
-        height: 189
+        x: 0
+        y: 0
+        width: 256
+        height: 1216
       spriteId: 6c60212d15b4dc8d3958a31038ce9d22
     - name: Layer 1_Frame_3
       frameIndex: 3
       cellRect:
-        x: 12
-        y: 1024
-        width: 232
-        height: 189
+        x: 0
+        y: 0
+        width: 256
+        height: 1216
       spriteId: 82affb06da2aa92d0b5bf570c2cff0ae
     linkedCells: []
     parentIndex: -1
@@ -252,34 +252,34 @@ ScriptedImporter:
     - name: Layer 4_Frame_0
       frameIndex: 0
       cellRect:
-        x: 160
-        y: 1050
-        width: 20
-        height: 34
+        x: 0
+        y: 0
+        width: 256
+        height: 1216
       spriteId: acfdefe41f9623085ab72385f570b8d8
     - name: Layer 4_Frame_1
       frameIndex: 1
       cellRect:
-        x: 160
-        y: 1050
-        width: 20
-        height: 36
+        x: 0
+        y: 0
+        width: 256
+        height: 1216
       spriteId: 42d8cb1c437d16e629fa9681ad13ac47
     - name: Layer 4_Frame_2
       frameIndex: 2
       cellRect:
-        x: 160
-        y: 1050
-        width: 20
-        height: 36
+        x: 0
+        y: 0
+        width: 256
+        height: 1216
       spriteId: 61a85bd3a8b67626a9e544053bdf4130
     - name: Layer 4_Frame_3
       frameIndex: 3
       cellRect:
-        x: 160
-        y: 1050
-        width: 20
-        height: 36
+        x: 0
+        y: 0
+        width: 256
+        height: 1216
       spriteId: 983f14b7d0f77330eb2db15fe56d9629
     linkedCells: []
     parentIndex: -1
@@ -293,34 +293,34 @@ ScriptedImporter:
     - name: Layer 5_Frame_0
       frameIndex: 0
       cellRect:
-        x: 144
-        y: 1037
-        width: 11
-        height: 24
+        x: 0
+        y: 0
+        width: 256
+        height: 1216
       spriteId: ba993353d130d5620adbf7defeeeb183
     - name: Layer 5_Frame_1
       frameIndex: 1
       cellRect:
-        x: 144
-        y: 1037
-        width: 11
-        height: 24
+        x: 0
+        y: 0
+        width: 256
+        height: 1216
       spriteId: ac74a315ea2e28133bcc0c460d561a14
     - name: Layer 5_Frame_2
       frameIndex: 2
       cellRect:
-        x: 144
-        y: 1037
-        width: 11
-        height: 24
+        x: 0
+        y: 0
+        width: 256
+        height: 1216
       spriteId: df220629000320bc4b314c9ba18999d1
     - name: Layer 5_Frame_3
       frameIndex: 3
       cellRect:
-        x: 144
-        y: 1037
-        width: 11
-        height: 24
+        x: 0
+        y: 0
+        width: 256
+        height: 1216
       spriteId: 122a0c6e3e667be59a1c21573723519a
     linkedCells: []
     parentIndex: -1

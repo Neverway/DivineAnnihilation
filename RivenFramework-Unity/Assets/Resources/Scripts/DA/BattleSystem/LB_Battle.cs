@@ -17,6 +17,14 @@ public class LB_Battle : MonoBehaviour
     [SerializeField] private float guardDistance = 1.3f;
     [SerializeField] private float guardSpacing = 1.0f;
     [SerializeField] private float slideDuration = 0.25f;
+    
+    [Header("Perspective Stuffs")]
+    [Tooltip("This sprite renderer fades in to hide the party view of the battle scene")]
+    [SerializeField] private SpriteRenderer perspectiveViewBackgroundBlocker;
+    [Tooltip("This is the sprite renderer that copies the animation frame of the current attacker character in the perspective view")]
+    [SerializeField] private SpriteRenderer attackerSpriteProxy;
+    [Tooltip("This is the sprite renderer that copies the animation frame of the current target character in the perspective view")]
+    [SerializeField] private SpriteRenderer targetSpriteProxy;
 
 
     /*-----[ External Variables ]-------------------------------------------------------------------------------------*/

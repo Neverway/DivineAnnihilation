@@ -630,10 +630,23 @@
     {
       "id": "ThinkBack-6539de12",
       "name": "ThinkBack",
-      "col": 1,
+      "col": 3,
       "row": 2,
       "loop": true,
-      "steps": []
+      "steps": [
+        {
+          "frame": 0,
+          "ms": 100
+        },
+        {
+          "frame": 1,
+          "ms": 100
+        },
+        {
+          "frame": 2,
+          "ms": 100
+        }
+      ]
     },
     {
       "id": "ThinkRight-07f979e3",
@@ -663,7 +676,7 @@
     {
       "id": "ThinkLeft-5bec8133",
       "name": "ThinkLeft",
-      "col": 3,
+      "col": 1,
       "row": 2,
       "loop": true,
       "steps": []
@@ -1044,7 +1057,7 @@
           2
         ],
         "ThinkBack-6539de12": [
-          1,
+          3,
           2
         ],
         "ThinkRight-07f979e3": [
@@ -1052,7 +1065,7 @@
           2
         ],
         "ThinkLeft-5bec8133": [
-          3,
+          1,
           2
         ],
         "ItemCharge-10de63be": [

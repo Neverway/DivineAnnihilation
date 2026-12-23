@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "revision": "1797802476648062296",
+  "revision": "1797846927678654927",
   "png": "FoxIdle.png",
   "master": "",
   "ppu": 100,
@@ -450,6 +450,47 @@
       ]
     },
     {
+      "id": "ThinkBack-6539de12",
+      "name": "ThinkBack",
+      "loop": true,
+      "sprites": [
+        {
+          "name": "ThinkBack-6539de12_000",
+          "guid": "cdc59a9b59535b70b5383ac403891e83",
+          "x": 0,
+          "y": 512
+        },
+        {
+          "name": "ThinkBack-6539de12_001",
+          "guid": "d53d01d0eed34702f575c0c6dbfe4163",
+          "x": 64,
+          "y": 512
+        },
+        {
+          "name": "ThinkBack-6539de12_002",
+          "guid": "dc5c1fcc1bd4d320cc1d3e5b42fdbd8a",
+          "x": 128,
+          "y": 512
+        }
+      ],
+      "pivotX": 0.5,
+      "pivotY": 0.0,
+      "steps": [
+        {
+          "sprite": "ThinkBack-6539de12_000",
+          "ms": 100
+        },
+        {
+          "sprite": "ThinkBack-6539de12_001",
+          "ms": 100
+        },
+        {
+          "sprite": "ThinkBack-6539de12_002",
+          "ms": 100
+        }
+      ]
+    },
+    {
       "id": "ThinkRight-07f979e3",
       "name": "ThinkRight",
       "loop": true,
@@ -458,25 +499,25 @@
           "name": "ThinkRight-07f979e3_000",
           "guid": "ec2ccd6411711051533782b65f1e4007",
           "x": 0,
-          "y": 512
+          "y": 576
         },
         {
           "name": "ThinkRight-07f979e3_001",
           "guid": "aa05178b9ec396aebf97057a97ad124f",
           "x": 64,
-          "y": 512
+          "y": 576
         },
         {
           "name": "ThinkRight-07f979e3_002",
           "guid": "fd781e2a7c40824c3fc70a3e7d1a08df",
           "x": 128,
-          "y": 512
+          "y": 576
         },
         {
           "name": "ThinkRight-07f979e3_003",
           "guid": "b13ad6d0fb821bff2f542d9d8874e825",
           "x": 192,
-          "y": 512
+          "y": 576
         }
       ],
       "pivotX": 0.5,
@@ -509,7 +550,7 @@
           "name": "DownRight-db2faa4b_000",
           "guid": "eadad359148bbcde3865157b2d177f73",
           "x": 0,
-          "y": 576
+          "y": 640
         }
       ],
       "pivotX": 0.5,
@@ -530,7 +571,7 @@
           "name": "DownLeft-1a05cf26_000",
           "guid": "4090ee0c187472b4b5c90fc694587130",
           "x": 0,
-          "y": 640
+          "y": 704
         }
       ],
       "pivotX": 0.5,

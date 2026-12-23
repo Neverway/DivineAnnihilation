@@ -498,7 +498,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 5871f2d3b3adfeeb6b85d9d96db76012, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 32f1ef1a4a3cf56d6bee74cad12edc6b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -684,6 +684,7 @@ MonoBehaviour:
   worldOffset: {x: 0, y: 0.25, z: 0}
   enableWrapping: 0
   inputThreshold: 0.5
+  battleLogic: {fileID: 0}
 --- !u!1 &5986525790619160133
 GameObject:
   m_ObjectHideFlags: 0
