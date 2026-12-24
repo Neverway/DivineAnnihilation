@@ -130,6 +130,7 @@ public class WB_Textbox : MonoBehaviour
 
     private void HandleWorldAnchor()
     {
+        if (!rectTransform) return;
         if (!defaultsCaptured)
         {
             defaultAnchorMin = rectTransform.anchorMin;

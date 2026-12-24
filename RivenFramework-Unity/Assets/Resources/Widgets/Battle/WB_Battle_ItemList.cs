@@ -43,21 +43,39 @@ using UnityEngine;
         
         public void Open(IReadOnlyList<DA_Item> _items, Action<int> _onChosen, Action _onBack)
         {
+            OpenRows(_items.Count, index => _items[index].displayName, index => _items[index].description, _onChosen, _onBack);
+        }
+
+        public void OpenActs(IReadOnlyList<DA_BattleAct> _acts, Action<int> _onChosen, Action _onBack)
+        {
+            OpenRows(_acts.Count, index => _acts[index].displayName, index => _acts[index].description, _onChosen, _onBack);
+        }
+
+        public void Close()
+        {
+            navigator.SetIsNavigating(false);
+            gameObject.SetActive(false);
+        }
+        #endregion
+
+        #region----------------( Internal )---------------------------------------------------------------------------//
+        private void OpenRows(int _count, Func<int, string> _getName, Func<int, string> _getDescription, Action<int> _onChosen, Action _onBack)
+        {
             gameObject.SetActive(true);
 
             foreach (var row in rows) Destroy(row.gameObject);
             rows.Clear();
             navigator.selectableElements.Clear();
 
-            for (var index = 0; index < _items.Count; index++)
+            for (var index = 0; index < _count; index++)
             {
-                var item = _items[index];
                 var chosenIndex = index;
+                var description = _getDescription(index);
 
                 var row = Instantiate(rowPrefab, rowContainer);
-                row.SetText(item.displayName);
+                row.SetText(_getName(index));
                 row.OnInteracted.AddListener(() => _onChosen(chosenIndex));
-                row.OnSelected.AddListener(() => { if (descriptionText) descriptionText.text = item.description; });
+                row.OnSelected.AddListener(() => { if (descriptionText) descriptionText.text = description; });
 
                 rows.Add(row);
                 navigator.selectableElements.Add(row);
@@ -69,15 +87,6 @@ using UnityEngine;
             navigator.ResetSelectedIndex();
             navigator.SetIsNavigating(true);
         }
-
-        public void Close()
-        {
-            navigator.SetIsNavigating(false);
-            gameObject.SetActive(false);
-        }
-        #endregion
-
-        #region----------------( Internal )---------------------------------------------------------------------------//
         #endregion
         #endregion
     }

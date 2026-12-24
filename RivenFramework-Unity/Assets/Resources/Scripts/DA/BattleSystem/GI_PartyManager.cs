@@ -166,6 +166,7 @@ using UnityEngine;
         [NonSerialized] public TDPawn prefab;
 
         public TDPawnStats MaxStats => prefab.TDDefaultStats;
+        public IReadOnlyList<DA_BattleAct> Acts => prefab != null ? prefab.battleActs : System.Array.Empty<DA_BattleAct>();
         public string DisplayName => prefab.displayName;
         public Sprite Icon => prefab.portrait;
     }

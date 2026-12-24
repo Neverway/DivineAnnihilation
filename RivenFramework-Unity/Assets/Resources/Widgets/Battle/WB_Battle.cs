@@ -41,6 +41,7 @@ public class WB_Battle : MonoBehaviour
         [SerializeField] private WidgetNavigator actionsNavigator;
         [SerializeField] private WB_Battle_Targeting targeting;
         [SerializeField] private WB_Battle_ItemList itemList;
+        [SerializeField] private TMP_Text flavourText;
         private GI_PartyManager partyManager;
         private GI_BattleManager battleManager;
         #endregion
@@ -60,6 +61,7 @@ public class WB_Battle : MonoBehaviour
         {
             partyManager = GameInstance.Get<GI_PartyManager>();
             battleManager = GameInstance.Get<GI_BattleManager>();
+            battleManager.OnFlavourTextChanged += HandleFlavourTextChanged;
             battleManager.OnBattleStarted += HandleBattleStarted;
             partyManager.OnPartyStatsChanged += RefreshAll;
             battleManager.OnActiveMemberChanged += HandleActiveMemberChanged;
@@ -78,6 +80,7 @@ public class WB_Battle : MonoBehaviour
             if (partyManager != null) partyManager.OnPartyStatsChanged -= RefreshAll;
             if (battleManager != null)
             {
+                battleManager.OnFlavourTextChanged -= HandleFlavourTextChanged;
                 battleManager.OnBattleStarted -= HandleBattleStarted;
                 battleManager.OnActiveMemberChanged -= HandleActiveMemberChanged;
                 battleManager.OnActionCommitted -= HandleActionCommitted;
@@ -107,8 +110,25 @@ public class WB_Battle : MonoBehaviour
 
         public void ChooseAction()
         {
-             /* TODO: open the action list, then BeginTargeting(Action, ...) */
+            var acts = battleManager.GetActsFor(battleManager.GetActiveMember());
+            if (acts.Count == 0) return;
+
+            actionsNavigator.SetIsNavigating(false);
+            itemList.OpenActs(
+                acts,
+                _index =>
+                {
+                    itemList.Close();
+                    var act = acts[_index];
+                    BeginTargeting(BattleActionType.Action, act.defaultTarget, null, ChooseAction, act);
+                },
+                () =>
+                {
+                    itemList.Close();
+                    actionsNavigator.SetIsNavigating(true);
+                });
         }
+        
         public void GoBack()
         {
             battleManager.GoBack();
@@ -208,8 +228,14 @@ public class WB_Battle : MonoBehaviour
             partyShelves[_index].ResetActionColor();
         }
         
+        private void HandleFlavourTextChanged(string _text)
+        {
+            if (flavourText) flavourText.text = _text;
+        }
+
         private void HandlePhaseChanged(BattlePhase _phase)
         {
+            if (flavourText && _phase != BattlePhase.Action) flavourText.text = "";
             if (_phase != BattlePhase.Action) return;
             foreach (var shelf in partyShelves)
                 if (shelf.gameObject.activeSelf) shelf.ResetActionColor();
@@ -257,12 +283,12 @@ public class WB_Battle : MonoBehaviour
                 });
         }
         
-        private void BeginTargeting(BattleActionType _type, TargetDefault _default, DA_Item_Consumable _item = null, Action _onCancel = null)
+        private void BeginTargeting(BattleActionType _type, TargetDefault _default, DA_Item_Consumable _item = null, Action _onCancel = null, DA_BattleAct _act = null)
         {
             actionsNavigator.SetIsNavigating(false);
             targeting.BeginTargeting(
                 _default,
-                _target => battleManager.CommitAction(new BattleActionSelection { type = _type, target = _target, item = _item }),
+                _target => battleManager.CommitAction(new BattleActionSelection { type = _type, target = _target, item = _item, act = _act }),
                 _onCancel ?? (() => actionsNavigator.SetIsNavigating(true)));
         }
         #endregion

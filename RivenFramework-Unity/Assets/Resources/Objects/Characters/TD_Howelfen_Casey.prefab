@@ -55,6 +55,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
         type: 3}
+      propertyPath: battleActs.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
+      propertyPath: battleActs.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 7a99fb037c49ae11da2a497ba5831b3d,
+        type: 2}
+    - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
       propertyPath: startingInventory.weapon
       value: 
       objectReference: {fileID: 11400000, guid: 74a8134af0d92e13aacf818efb431745,

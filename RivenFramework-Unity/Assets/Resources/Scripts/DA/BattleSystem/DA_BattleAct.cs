@@ -1,0 +1,67 @@
+//==========================================( Neverway 2027 )=========================================================//
+// Author
+//  Liz M.
+//
+// Contributors
+//
+//
+// Description
+//
+//====================================================================================================================//
+
+using System.Collections;
+using RivenFramework;
+using UnityEngine;
+
+    [CreateAssetMenu(menuName = "DA/Battle/Act", fileName = "Act_")]
+    public class DA_BattleAct : ScriptableObject
+    {
+        #region====================================( Variables )======================================================//
+        #region----------------( Inspector )--------------------------------------------------------------------------//
+        public string id;
+        public string displayName;
+        [TextArea] public string description;
+
+        [Tooltip("Where the targeting cursor starts (set to self for no target)")]
+        public TargetDefault defaultTarget = TargetDefault.Enemies;
+        [Tooltip("The amount of spirit power required to perform this action")]
+        public float spCost;
+        [Tooltip("Moves the battle view over to the perspective view when performing the action")]
+        public bool usePerspectiveView;
+        [Tooltip("Optional micro game for this act")]
+        public MicroGame microGamePrefab;
+        #endregion
+
+        #region----------------( Reference )--------------------------------------------------------------------------//
+        #endregion
+
+        #region----------------( External )---------------------------------------------------------------------------//
+        #endregion
+
+        #region----------------( Internal )---------------------------------------------------------------------------//
+        #endregion
+        #endregion
+
+        #region====================================( Functions )======================================================//
+        #region----------------( Inherited )--------------------------------------------------------------------------//
+        public virtual IEnumerator Perform(BattleActContext _context)
+        {
+            yield break;
+        }
+        #endregion
+
+        #region----------------( External )---------------------------------------------------------------------------//
+        #endregion
+
+        #region----------------( Internal )---------------------------------------------------------------------------//
+        #endregion
+        #endregion
+    }
+
+    public class BattleActContext
+    {
+        public BattleActionSelection selection;
+        public Pawn actor;
+        public Pawn target;
+        public MicroGameResult result;
+    }

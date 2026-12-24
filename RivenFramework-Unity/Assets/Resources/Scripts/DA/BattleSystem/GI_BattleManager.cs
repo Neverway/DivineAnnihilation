@@ -34,6 +34,8 @@ using UnityEngine;
         
         [Header("Enemy Turn")]
         [SerializeField] private float placeholderEnemyTurnDuration = 8f;
+        [Tooltip("An enemy turn that is long than this gets aborted")]
+        [SerializeField] private float enemyTurnTimeout = 60f;
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
@@ -58,6 +60,15 @@ using UnityEngine;
         public event Action OnAllEnemiesDefeated;
         public event Action OnPartyDefeated;
         public IReadOnlyCollection<Pawn> GuardedPawns => guardedPawns;
+        public BattleScript battleScript { get; set; }
+        public string FlavourText { get; private set; } = "";
+        public event Action<string> OnFlavourTextChanged;
+        public event Action<BattleOutcome> OnBattleEnded;
+
+        public IReadOnlyList<DA_BattleAct> GetActsFor(PartyMember _member)
+        {
+            return battleScript != null ? battleScript.GetActs(_member) : _member.Acts;
+        }
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
@@ -73,9 +84,16 @@ using UnityEngine;
         #region----------------( External )---------------------------------------------------------------------------//
         public void StartBattle()
         {
+            StartCoroutine(StartBattleRoutine());
+        }
+
+        private IEnumerator StartBattleRoutine()
+        {
             partyManager = GameInstance.Get<GI_PartyManager>();
             partyManager.ResetSP();
             OnBattleStarted?.Invoke();
+
+            if (battleScript != null) yield return StartCoroutine(battleScript.OnBattleStart());
             BeginActionPhase();
         }
         
@@ -89,9 +107,13 @@ using UnityEngine;
             var first = NextLivingMember(0);
             if (first < 0)
             {
-                OnPartyDefeated?.Invoke();
+                StartCoroutine(FinishBattle(BattleOutcome.Lost));
                 return;
             }
+
+            if (battleScript != null) battleScript.BeginRound();
+            FlavourText = battleScript != null ? battleScript.GetFlavourText() : "";
+            OnFlavourTextChanged?.Invoke(FlavourText);
 
             SetPhase(BattlePhase.Action);
             SetActiveMember(first);
@@ -175,6 +197,7 @@ using UnityEngine;
                 var selection = steps[i];
                 var actor = GetPawn(selection.member);
                 var usedPerspective = false;
+                var result = new MicroGameResult();
 
                 var canPerform = CanPerform(selection, actor);
                 if (canPerform)
@@ -187,12 +210,19 @@ using UnityEngine;
                         yield return StartCoroutine(presenter.ShowPerspective(actor, selection.target));
                     }
 
-                    var result = new MicroGameResult();
                     yield return StartCoroutine(PlayMicroGame(selection, actor, result, () =>
                     {
                         ResolveAction(selection, actor, result);
                         partyManager.NotifyStatsChanged();
                     }));
+
+                    if (selection.type == BattleActionType.Action && selection.act != null)
+                    {
+                        yield return StartCoroutine(selection.act.Perform(new BattleActContext
+                        {
+                            selection = selection, actor = actor, target = selection.target, result = result
+                        }));
+                    }
                 }
                 else Debug.Log($"Skipped {selection.type} for {selection.member.DisplayName}: actor or target is down");
 
@@ -206,16 +236,29 @@ using UnityEngine;
                     if (next == null || !NeedsPerspective(next, GetPawn(next.member)))
                         yield return StartCoroutine(presenter.HidePerspective());
                 }
-            }
 
-            if (AllEnemiesDefeated())
-            {
-                OnAllEnemiesDefeated?.Invoke();
-                yield break;
+                if (canPerform && battleScript != null)
+                    yield return StartCoroutine(battleScript.OnActionPerformed(selection, result));
+
+                var outcome = EvaluateOutcome();
+                if (outcome != BattleOutcome.None)
+                {
+                    yield return StartCoroutine(FinishBattle(outcome));
+                    yield break;
+                }
             }
 
             SetPhase(BattlePhase.Battlefield);
             yield return StartCoroutine(RunEnemyTurn());
+
+            var afterTurn = EvaluateOutcome();
+            if (afterTurn != BattleOutcome.None)
+            {
+                yield return StartCoroutine(FinishBattle(afterTurn));
+                yield break;
+            }
+
+            if (battleScript != null) battleScript.EndRound();
 
             if (loopBackToActionPhase)
             {
@@ -272,8 +315,10 @@ using UnityEngine;
                     var weapon = _selection.member.inventory.weapon;
                     return weapon != null && weapon.microGamePrefab != null ? weapon.microGamePrefab : defaultAttackMicroGame;
                 }
+                case BattleActionType.Action:
+                    return _selection.act != null ? _selection.act.microGamePrefab : null;
                 default:
-                    return null; // TODO: abilities (and maybe defend) get their own micro-games later?
+                    return null;
             }
         }
 
@@ -374,7 +419,12 @@ using UnityEngine;
         private static bool NeedsPerspective(BattleActionSelection _selection, Pawn _actor)
         {
             if (_selection.target == null || _selection.target == _actor) return false;
-            return _selection.type == BattleActionType.Attack || _selection.type == BattleActionType.Action;
+            switch (_selection.type)
+            {
+                case BattleActionType.Attack: return true;
+                case BattleActionType.Action: return _selection.act != null && _selection.act.usePerspectiveView;
+                default: return false;
+            }
         }
         
         private IEnumerator RunEnemyTurn()
@@ -384,7 +434,34 @@ using UnityEngine;
 
             if (presenter != null) yield return StartCoroutine(presenter.EnterZone(target));
 
-            yield return new WaitForSeconds(placeholderEnemyTurnDuration);
+            var turnPrefab = battleScript != null ? battleScript.ChooseEnemyTurn() : null;
+            var zone = presenter?.Zone;
+            if (turnPrefab != null && zone != null)
+            {
+                var turn = Instantiate(turnPrefab, zone.transform);
+                turn.Begin(new EnemyTurnContext
+                {
+                    target = target,
+                    zone = zone,
+                    enemies = EnemyPawns,
+                    state = battleScript.state
+                });
+
+                var elapsed = 0f;
+                while (!turn.isFinished && !target.isDead && elapsed < enemyTurnTimeout)
+                {
+                    elapsed += Time.deltaTime;
+                    yield return null;
+                }
+                if (!turn.isFinished) turn.Abort();
+
+                yield return StartCoroutine(turn.PlayOutro());
+                Destroy(turn.gameObject);
+            }
+            else
+            {
+                yield return new WaitForSeconds(placeholderEnemyTurnDuration);
+            }
 
             if (presenter != null) yield return StartCoroutine(presenter.ExitZone(target));
             partyManager.NotifyStatsChanged();
@@ -410,6 +487,29 @@ using UnityEngine;
             foreach (var pawn in PartyPawns)
                 if (pawn != null && !pawn.isDead && pawn != root && GetGuardRoot(pawn) == root) front = pawn;
             return front;
+        }
+        
+        private BattleOutcome EvaluateOutcome()
+        {
+            if (AllEnemiesDefeated()) return BattleOutcome.Won;
+            if (AllPartyDown()) return BattleOutcome.Lost;
+            return battleScript != null ? battleScript.CheckOutcome() : BattleOutcome.None;
+        }
+
+        private bool AllPartyDown()
+        {
+            for (var index = 0; index < partyManager.Count; index++)
+                if (!IsDown(index)) return false;
+            return true;
+        }
+
+        private IEnumerator FinishBattle(BattleOutcome _outcome)
+        {
+            if (battleScript != null) yield return StartCoroutine(battleScript.OnBattleEnd(_outcome));
+
+            if (_outcome == BattleOutcome.Won) OnAllEnemiesDefeated?.Invoke();
+            if (_outcome == BattleOutcome.Lost) OnPartyDefeated?.Invoke();
+            OnBattleEnded?.Invoke(_outcome);
         }
         #endregion
         #endregion
@@ -438,6 +538,7 @@ using UnityEngine;
         public BattleActionType type;
         public Pawn target;
         public DA_Item_Consumable item;
+        public DA_BattleAct act;
     }
     
     public class MicroGameResult
@@ -460,4 +561,5 @@ using UnityEngine;
         
         Transform AttackerView { get; }
         Transform TargetView { get; }
+        BattleZone Zone { get; }
     }

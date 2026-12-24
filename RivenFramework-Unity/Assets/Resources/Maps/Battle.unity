@@ -1064,6 +1064,8 @@ MonoBehaviour:
   targetFacing: {x: 0, y: -1}
   zone: {fileID: 265927140}
   zoneEnterDuration: 0.35
+  battleScriptPrefab: {fileID: 9112438952076412650, guid: b218012c65e235da987d8686c3c42ada,
+    type: 3}
 --- !u!114 &660662679
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1181,7 +1183,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 4314411522786588536, guid: 549b84953554a157688e4ed0cb77d9a7,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: a74f4a9d1a47a843f9bdb8d497ba337f, type: 3}
+  m_audioClip: {fileID: 8300000, guid: c89cb31228aadb95d87bda826df956a2, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.503
   m_Pitch: 1

@@ -669,6 +669,7 @@ MonoBehaviour:
   actionsNavigator: {fileID: 5660857276580060374}
   targeting: {fileID: 2889915681102038430}
   itemList: {fileID: 8749341375335355763}
+  flavourText: {fileID: 6433007206570307521}
 --- !u!114 &2889915681102038430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -903,7 +904,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4828017648230565172
 RectTransform:
   m_ObjectHideFlags: 0

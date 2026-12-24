@@ -43,6 +43,11 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
     [SerializeField] private BattleZone zone;
     [Tooltip("How long the target takes to slide into the zone")]
     [SerializeField] private float zoneEnterDuration = 0.35f;
+    
+    [Header("Battle Script")]
+    [Tooltip("The prefab for this fight")]
+    [SerializeField] private BattleScript battleScriptPrefab;
+    private BattleScript battleScript;
 
     /*-----[ External Variables ]-------------------------------------------------------------------------------------*/
     public IReadOnlyList<TDPawn> SpawnedParty => spawnedParty;
@@ -77,6 +82,12 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
 
         SpawnParties();
         SetUpPerspectiveView();
+        
+        if (battleScriptPrefab)
+        {
+            battleScript = Instantiate(battleScriptPrefab);
+            battleManager.battleScript = battleScript;
+        }
 
         battleManager.presenter = this;
         battleManager.OnBattleStarted += HandleBattleStarted;
@@ -94,6 +105,8 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
     {
         if (battleManager == null) return;
         if (ReferenceEquals(battleManager.presenter, this)) battleManager.presenter = null;
+        if (battleManager.battleScript == battleScript) battleManager.battleScript = null;
+        if (battleScript) Destroy(battleScript.gameObject);
         battleManager.OnBattleStarted -= HandleBattleStarted;
         battleManager.OnPhaseChanged -= HandlePhaseChanged;
         battleManager.OnActiveMemberChanged -= HandleActiveMemberChanged;
@@ -430,6 +443,11 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
         get { return microGameAnchor; }
     }
     
+    public BattleZone Zone
+    {
+        get { return zone; }
+    }
+
     public Transform AttackerView
     {
         get { return attackerSpriteProxy ? attackerSpriteProxy.transform : null; }

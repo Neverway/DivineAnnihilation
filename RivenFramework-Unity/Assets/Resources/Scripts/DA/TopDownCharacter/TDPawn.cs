@@ -9,6 +9,7 @@
 //
 //====================================================================================================================//
 
+using System.Collections.Generic;
 using RivenFramework;
 using UnityEngine;
 
@@ -20,6 +21,8 @@ using UnityEngine;
         public Sprite portrait;
         [Header("Items")]
         public TDPawnInventory startingInventory;
+        [Tooltip("Acts this character will always have in battle")]
+        public List<DA_BattleAct> battleActs = new();
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
