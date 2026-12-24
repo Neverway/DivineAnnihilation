@@ -34,6 +34,7 @@ public class WB_Battle : MonoBehaviour
         [SerializeField] private WB_Battle_PartyShelf[] partyShelves;
         [SerializeField] private GameObject partySPBarRoot;
         [SerializeField] private Image partySPBar;
+        [SerializeField] private GameObject partSPFire;
         [SerializeField] private TMP_Text partySP;
         [SerializeField] private Image partySPBarFade;
         [Header("Menu")]
@@ -146,6 +147,7 @@ public class WB_Battle : MonoBehaviour
 
             partySP.text = ToVerticalText($"SP {Mathf.CeilToInt(current)}/{Mathf.CeilToInt(max)}");
             SetPartySPFill(current / max, _instant);
+            partSPFire.gameObject.SetActive(partySPBar.fillAmount > 0.9f);
         }
         
         private void SetPartySPFill(float _target, bool _instant)

@@ -137,10 +137,25 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6344535015495621136, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
         type: 3}
+      propertyPath: m_Size.x
+      value: 0.64
+      objectReference: {fileID: 0}
+    - target: {fileID: 6344535015495621136, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 0.64
+      objectReference: {fileID: 0}
+    - target: {fileID: 6344535015495621136, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 1306879125, guid: e0d0d0a000ce7b3b79de12bea93aa046,
+      objectReference: {fileID: -511599017, guid: e0d0d0a000ce7b3b79de12bea93aa046,
         type: 3}
+    - target: {fileID: 6344535015495621136, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

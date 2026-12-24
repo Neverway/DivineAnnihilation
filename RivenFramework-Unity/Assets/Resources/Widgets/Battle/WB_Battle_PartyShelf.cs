@@ -34,6 +34,7 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         public TMP_Text sp; // "SP {character.currentStats.sp}/{character.currentStats.spmax}"
         public Image hpbar;
         public Image spbar;
+        public Image spfire;
 
         public Image border;
         public Image backgroundGradient;
@@ -85,6 +86,7 @@ public class WB_Battle_PartyShelf : MonoBehaviour
             var usesSP = member.MaxStats.spiritPower > 0;
             sp.gameObject.SetActive(usesSP);
             spbar.gameObject.SetActive(usesSP);
+            spfire.gameObject.SetActive((member.currentStats.spiritPower / member.MaxStats.spiritPower) > 0.9f);
             if (!usesSP) return;
 
             sp.text = $"SP {member.currentStats.spiritPower}/{member.MaxStats.spiritPower}";

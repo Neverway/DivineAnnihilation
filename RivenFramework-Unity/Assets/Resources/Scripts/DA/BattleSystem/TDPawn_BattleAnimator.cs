@@ -49,6 +49,10 @@ using UnityEngine;
         private Tween targetedTween;
         private static readonly int IdleXId = Animator.StringToHash("IdleX");
         private static readonly int IdleYId = Animator.StringToHash("IdleY");
+        private static readonly int MoveXId = Animator.StringToHash("MoveX");
+        private static readonly int MoveYId = Animator.StringToHash("MoveY");
+        private bool moving;
+        private bool movingHorizontally = true;
         #endregion
         #endregion
 
@@ -121,6 +125,34 @@ using UnityEngine;
                 .SetLoops(-1, LoopType.Yoyo)
                 .SetLink(gameObject);
         }
+        
+        public void SetMovement(Vector2 _velocity)
+        {
+            if (!animator) return;
+
+            var nowMoving = _velocity.sqrMagnitude > 0.01f;
+            if (nowMoving)
+            {
+                var absX = Mathf.Abs(_velocity.x);
+                var absY = Mathf.Abs(_velocity.y);
+                movingHorizontally = movingHorizontally ? absX * 1.25f >= absY : absX > absY * 1.25f;
+                var direction = movingHorizontally ? new Vector2(Mathf.Sign(_velocity.x), 0f) : new Vector2(0f, Mathf.Sign(_velocity.y));
+
+                animator.SetFloat(MoveXId, direction.x);
+                animator.SetFloat(MoveYId, direction.y);
+                animator.SetFloat(IdleXId, direction.x);
+                animator.SetFloat(IdleYId, direction.y);
+            }
+            else
+            {
+                animator.SetFloat(MoveXId, 0f);
+                animator.SetFloat(MoveYId, 0f);
+            }
+
+            if (nowMoving == moving) return;
+            moving = nowMoving;
+            if (!downed && oneShot == null) PlayLoop(false);
+        }
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
@@ -145,7 +177,7 @@ using UnityEngine;
             if (HasState(state)) animator.Play(state, 0, 0f);
         }
 
-        private static string StateFor(BattlePose _pose)
+        private string StateFor(BattlePose _pose)
         {
             switch (_pose)
             {
@@ -153,7 +185,7 @@ using UnityEngine;
                 case BattlePose.Attack: return "BattleActionAttack";
                 case BattlePose.Defend: return "Defend";
                 case BattlePose.Item: return "BattleActionItem";
-                default: return "Idle";
+                default: return moving ? "Walk" : "Idle";
             }
         }
 

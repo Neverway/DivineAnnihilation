@@ -37,6 +37,12 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
     [SerializeField] private Vector2 attackerFacing = Vector2.up;
     [Tooltip("Which way the target faces in the perspective view")]
     [SerializeField] private Vector2 targetFacing = Vector2.down;
+    
+    [Header("Zone")]
+    [Tooltip("The box the targeted character is dragged into during the enemy's turn")]
+    [SerializeField] private BattleZone zone;
+    [Tooltip("How long the target takes to slide into the zone")]
+    [SerializeField] private float zoneEnterDuration = 0.35f;
 
     /*-----[ External Variables ]-------------------------------------------------------------------------------------*/
     public IReadOnlyList<TDPawn> SpawnedParty => spawnedParty;
@@ -145,6 +151,7 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
         homePositions[_pawn] = _home;
         slideTargets[_pawn] = _home;
         if (_pawn.TryGetComponent(out Rigidbody body)) body.isKinematic = true;
+        if (_pawn.TryGetComponent(out TDPawn_PlayerControl control)) control.enabled = false;
         AnimatorOf(_pawn)?.SetFacing(_facing);
         if (hitNumbers) hitNumbers.Watch(_pawn);
     }
@@ -210,6 +217,7 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
         for (var i = 0; i < spawnedParty.Count; i++)
         {
             var pawn = spawnedParty[i];
+            if (zone != null && zone.IsOccupied(pawn)) continue;
             var root = battleManager.GetGuardRoot(pawn);
             var destination = homePositions[pawn];
             var facing = partyFront;
@@ -274,7 +282,6 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
         foreach (var point in _points) total += point.position.x;
         return total / _points.Length;
     }
-    
     
     private void SetUpPerspectiveView()
     {
@@ -431,6 +438,33 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
     public Transform TargetView
     {
         get { return targetSpriteProxy ? targetSpriteProxy.transform : null; }
+    }
+    
+    public IEnumerator EnterZone(Pawn _pawn)
+    {
+        if (zone == null || _pawn == null) yield break;
+
+        yield return zone.Open();
+
+        // Slide in at the party's own Z, so the zone's spawn point can be at any depth
+        var spawn = zone.SpawnPosition;
+        var destination = new Vector3(spawn.x, spawn.y, _pawn.transform.position.z);
+        slideTargets[_pawn] = destination;
+        _pawn.transform.DOKill();
+        yield return _pawn.transform.DOMove(destination, zoneEnterDuration).SetEase(Ease.OutCubic).SetLink(_pawn.gameObject).WaitForCompletion();
+
+        AnimatorOf(_pawn)?.SetPose(BattlePose.Stance);
+        zone.Occupy(_pawn); // from here the player is in control
+    }
+
+    public IEnumerator ExitZone(Pawn _pawn)
+    {
+        if (zone == null || _pawn == null) yield break;
+
+        zone.Release(_pawn);
+        RefreshGuardPositions(); // sends it back to its home spot (or in front of whoever it's guarding) and turns it to face the right way
+        yield return new WaitForSeconds(slideDuration);
+        yield return zone.Close();
     }
 
     #endregion

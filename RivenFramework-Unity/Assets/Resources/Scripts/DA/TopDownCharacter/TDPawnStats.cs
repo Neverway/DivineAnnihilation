@@ -23,4 +23,9 @@ using UnityEngine;
 
         public float spiritPower;
         public bool shareSpiritPowerWithParty;
+        
+        [Header("Movement")]
+        public float moveSpeed = 6f;
+        public float acceleration = 60f;
+        public float deceleration = 90f;
     }

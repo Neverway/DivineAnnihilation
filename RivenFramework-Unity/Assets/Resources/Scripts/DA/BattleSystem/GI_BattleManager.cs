@@ -31,6 +31,9 @@ using UnityEngine;
         [SerializeField] private MicroGame defaultAttackMicroGame;
         [Tooltip("If a microgame doesnt report back after this duration, just abort and assume it was a miss (used for when I REALLY messed up micro game code)")]
         [SerializeField] private float microGameTimeout = 20f;
+        
+        [Header("Enemy Turn")]
+        [SerializeField] private float placeholderEnemyTurnDuration = 8f;
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
@@ -80,6 +83,7 @@ using UnityEngine;
         {
             partyManager = GameInstance.Get<GI_PartyManager>();
             selections.Clear();
+            guardedPawns.Clear();
             if (partyManager.Count == 0) return;
 
             var first = NextLivingMember(0);
@@ -211,7 +215,8 @@ using UnityEngine;
             }
 
             SetPhase(BattlePhase.Battlefield);
-            // TODO: enemy turn goes here
+            yield return StartCoroutine(RunEnemyTurn());
+
             if (loopBackToActionPhase)
             {
                 yield return new WaitForSeconds(1f);
@@ -371,6 +376,41 @@ using UnityEngine;
             if (_selection.target == null || _selection.target == _actor) return false;
             return _selection.type == BattleActionType.Attack || _selection.type == BattleActionType.Action;
         }
+        
+        private IEnumerator RunEnemyTurn()
+        {
+            var target = ChooseEnemyTarget();
+            if (target == null) yield break;
+
+            if (presenter != null) yield return StartCoroutine(presenter.EnterZone(target));
+
+            yield return new WaitForSeconds(placeholderEnemyTurnDuration);
+
+            if (presenter != null) yield return StartCoroutine(presenter.ExitZone(target));
+            partyManager.NotifyStatsChanged();
+        }
+
+        private Pawn ChooseEnemyTarget()
+        {
+            var living = new List<Pawn>();
+            foreach (var pawn in PartyPawns)
+                if (pawn != null && !pawn.isDead) living.Add(pawn);
+            if (living.Count == 0) return null;
+
+            var chosen = living[UnityEngine.Random.Range(0, living.Count)];
+            return FrontOfLine(chosen);
+        }
+
+        private Pawn FrontOfLine(Pawn _chosen)
+        {
+            var root = GetGuardRoot(_chosen);
+            if (!guardedPawns.Contains(root)) return _chosen;
+
+            var front = _chosen;
+            foreach (var pawn in PartyPawns)
+                if (pawn != null && !pawn.isDead && pawn != root && GetGuardRoot(pawn) == root) front = pawn;
+            return front;
+        }
         #endregion
         #endregion
     }
@@ -413,6 +453,10 @@ using UnityEngine;
         IEnumerator ShowPerspective(Pawn _attacker, Pawn _target);
 
         IEnumerator HidePerspective();
+        
+        IEnumerator EnterZone(Pawn _pawn);
+
+        IEnumerator ExitZone(Pawn _pawn);
         
         Transform AttackerView { get; }
         Transform TargetView { get; }
