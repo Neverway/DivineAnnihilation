@@ -14,7 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: plead
   displayName: Plead
-  description: 
+  description: '{character} begged Purple Cat to stop fighting!'
+  onlyFor:
+  - {fileID: 3347336451837875586, guid: 24ef9a120afcfd89d87e25788db60fb9, type: 3}
+  requiresTarget: 0
   defaultTarget: 2
   spCost: 0
   usePerspectiveView: 0

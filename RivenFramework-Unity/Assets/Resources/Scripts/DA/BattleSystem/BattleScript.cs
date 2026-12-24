@@ -37,6 +37,10 @@ using UnityEngine;
 
         #region----------------( Internal )---------------------------------------------------------------------------//
         private bool progressedThisRound;
+        private readonly List<DA_BattleAct> fightActs = new();
+        private readonly HashSet<DA_BattleAct> hiddenActs = new();
+        private readonly Dictionary<DA_BattleAct, (string name, string description)> reworded = new();
+        private bool fightActsReady;
         #endregion
         #endregion
 
@@ -107,15 +111,60 @@ using UnityEngine;
             progressedLastRound = progressedThisRound;
             progressedThisRound = false;
         }
+        
+        private void EnsureFightActs()
+        {
+            if (fightActsReady) return;
+            fightActsReady = true;
+            fightActs.AddRange(battleActs);
+        }
 
         public List<DA_BattleAct> GetActs(PartyMember _member)
         {
+            EnsureFightActs();
             var acts = new List<DA_BattleAct>();
-            foreach (var act in _member.Acts)
-                if (act != null && IsActAllowed(act, _member)) acts.Add(act);
-            foreach (var act in battleActs)
-                if (act != null && IsActAllowed(act, _member)) acts.Add(act);
+            foreach (var act in _member.Acts) TryAddAct(acts, act, _member);
+            foreach (var act in fightActs) TryAddAct(acts, act, _member);
             return acts;
+        }
+
+        private void TryAddAct(List<DA_BattleAct> _list, DA_BattleAct _act, PartyMember _member)
+        {
+            if (_act == null || _list.Contains(_act) || hiddenActs.Contains(_act)) return;
+            if (!_act.CanBeUsedBy(_member)) return;
+            if (!IsActAllowed(_act, _member)) return;
+            _list.Add(_act);
+        }
+
+        public void AddAct(DA_BattleAct _act)
+        {
+            EnsureFightActs();
+            hiddenActs.Remove(_act);
+            if (!fightActs.Contains(_act)) fightActs.Add(_act);
+        }
+
+        public void RemoveAct(DA_BattleAct _act)
+        {
+            EnsureFightActs();
+            fightActs.Remove(_act);
+            hiddenActs.Add(_act);
+        }
+
+        public void RewordAct(DA_BattleAct _act, string _name, string _description = null)
+        {
+            reworded[_act] = (_name, _description);
+        }
+
+        public void ResetActWording(DA_BattleAct _act) => reworded.Remove(_act);
+
+        public virtual string GetActName(DA_BattleAct _act, PartyMember _member)
+        {
+            return reworded.TryGetValue(_act, out var wording) && !string.IsNullOrEmpty(wording.name) ? wording.name : _act.displayName;
+        }
+
+        public virtual string GetActDescription(DA_BattleAct _act, PartyMember _member)
+        {
+            return reworded.TryGetValue(_act, out var wording) && wording.description != null ? wording.description : _act.description;
         }
         #endregion
 

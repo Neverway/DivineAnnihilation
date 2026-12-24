@@ -14,7 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: harmonize
   displayName: Harmonize
-  description: 
+  description: '*{character} begins to sing a hidden tune! {target} can now percieve
+    World Harmony!'
+  onlyFor: []
+  requiresTarget: 1
   defaultTarget: 0
   spCost: 15
   usePerspectiveView: 0

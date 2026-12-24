@@ -10,6 +10,7 @@
 //====================================================================================================================//
 
 using System.Collections;
+using System.Collections.Generic;
 using RivenFramework;
 using UnityEngine;
 
@@ -22,6 +23,9 @@ using UnityEngine;
         public string displayName;
         [TextArea] public string description;
 
+        public List<TDPawn> onlyFor = new();
+        [Tooltip("The act is cast without picking a target")]
+        public bool requiresTarget = true;
         [Tooltip("Where the targeting cursor starts (set to self for no target)")]
         public TargetDefault defaultTarget = TargetDefault.Enemies;
         [Tooltip("The amount of spirit power required to perform this action")]
@@ -47,6 +51,11 @@ using UnityEngine;
         public virtual IEnumerator Perform(BattleActContext _context)
         {
             yield break;
+        }
+        
+        public bool CanBeUsedBy(PartyMember _member)
+        {
+            return onlyFor.Count == 0 || onlyFor.Contains(_member.prefab);
         }
         #endregion
 

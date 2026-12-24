@@ -25,6 +25,7 @@ using UnityEngine;
         [SerializeField] private float spGainOnAttack = 10f;
         [SerializeField] private float spGainOnDefend = 10f;
         [SerializeField] private bool loopBackToActionPhase = true;
+        [SerializeField] private float narrationHoldTime = 1.2f;
         
         [Header("Micro Games")]
         [Tooltip("Used when an weapon doesnt have a microgame assigned or if the attacker has no weapon")]
@@ -64,11 +65,6 @@ using UnityEngine;
         public string FlavourText { get; private set; } = "";
         public event Action<string> OnFlavourTextChanged;
         public event Action<BattleOutcome> OnBattleEnded;
-
-        public IReadOnlyList<DA_BattleAct> GetActsFor(PartyMember _member)
-        {
-            return battleScript != null ? battleScript.GetActs(_member) : _member.Acts;
-        }
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
@@ -179,6 +175,31 @@ using UnityEngine;
             }
             return _pawn;
         }
+        
+        public IReadOnlyList<DA_BattleAct> GetActsFor(PartyMember _member)
+        {
+            return battleScript != null ? battleScript.GetActs(_member) : _member.Acts;
+        }
+        
+        public event Action<string> OnNarration;
+
+        public string GetActName(DA_BattleAct _act, PartyMember _member)
+        {
+            return battleScript != null ? battleScript.GetActName(_act, _member) : _act.displayName;
+        }
+
+        public string GetActDescription(DA_BattleAct _act, PartyMember _member)
+        {
+            return battleScript != null ? battleScript.GetActDescription(_act, _member) : _act.description;
+        }
+
+        public string FormatActText(string _text, PartyMember _member, Pawn _target)
+        {
+            if (string.IsNullOrEmpty(_text)) return "";
+            var character = _member != null ? _member.DisplayName : "";
+            var target = _target != null ? GetPawnName(_target) : "the target";
+            return _text.Replace("{character}", character).Replace("{target}", target);
+        }
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
@@ -203,6 +224,7 @@ using UnityEngine;
                 if (canPerform)
                 {
                     OnExecutionStepStarted?.Invoke(selection);
+                    var narrationEnd = Narrate(selection);
 
                     if (presenter != null && NeedsPerspective(selection, actor))
                     {
@@ -222,6 +244,12 @@ using UnityEngine;
                         {
                             selection = selection, actor = actor, target = selection.target, result = result
                         }));
+                    }
+
+                    if (narrationEnd > 0f)
+                    {
+                        while (Time.time < narrationEnd) yield return null;
+                        OnNarration?.Invoke("");
                     }
                 }
                 else Debug.Log($"Skipped {selection.type} for {selection.member.DisplayName}: actor or target is down");
@@ -399,7 +427,7 @@ using UnityEngine;
         
         private static bool TargetIsValid(BattleActionSelection _selection)
         {
-            if (_selection.target == null) return false;
+            if (_selection.target == null) return _selection.type == BattleActionType.Action && _selection.act != null && !_selection.act.requiresTarget;
             if (!_selection.target.isDead) return true;
             return _selection.type == BattleActionType.Item && _selection.item != null && _selection.item.CanUseOnDowned;
         }
@@ -510,6 +538,25 @@ using UnityEngine;
             if (_outcome == BattleOutcome.Won) OnAllEnemiesDefeated?.Invoke();
             if (_outcome == BattleOutcome.Lost) OnPartyDefeated?.Invoke();
             OnBattleEnded?.Invoke(_outcome);
+        }
+        
+        private static string GetPawnName(Pawn _pawn)
+        {
+            if (_pawn is TDPawn tdPawn && !string.IsNullOrEmpty(tdPawn.displayName)) return tdPawn.displayName;
+            return _pawn.name.Replace("(Clone)", "").Trim();
+        }
+
+        private float Narrate(BattleActionSelection _selection)
+        {
+            if (_selection.type != BattleActionType.Action || _selection.act == null) return 0f;
+
+            var text = FormatActText(GetActDescription(_selection.act, _selection.member), _selection.member, _selection.target);
+            if (string.IsNullOrEmpty(text)) return 0f;
+
+            OnNarration?.Invoke(text);
+            var textbox = GameInstance.Get<GI_TextboxManager>();
+            var delay = textbox != null ? textbox.normalTextTypeDelay : 0.03f;
+            return Time.time + text.Length * delay + narrationHoldTime;
         }
         #endregion
         #endregion

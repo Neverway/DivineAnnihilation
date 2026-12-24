@@ -65,7 +65,8 @@ using UnityEngine;
                 }
                 else
                 {
-                    yield return ShowLine("Purplecat", "*You had your chance to end this peacefully!");
+                    state.Set("pleadRefused", 1);
+                    yield return ShowLine("Purplecat", "*You had your chance to end this peacefully.");
                 }
             }
         }
@@ -79,6 +80,18 @@ using UnityEngine;
         public override BattleOutcome CheckOutcome()
         {
             return state.Get("mercy") >= pleasToEnd ? BattleOutcome.Resolved : BattleOutcome.None;
+        }
+        
+        protected override bool IsActAllowed(DA_BattleAct _act, PartyMember _member)
+        {
+            if (_act == pleadAct) return !state.Has("pleadRefused") || WantsToTalk;
+            return true;
+        }
+
+        public override string GetActName(DA_BattleAct _act, PartyMember _member)
+        {
+            if (_act == pleadAct && state.Has("pleadRefused")) return "Plead again";
+            return base.GetActName(_act, _member);
         }
         #endregion
 

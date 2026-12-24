@@ -42,6 +42,7 @@ public class WB_Battle : MonoBehaviour
         [SerializeField] private WB_Battle_Targeting targeting;
         [SerializeField] private WB_Battle_ItemList itemList;
         [SerializeField] private TMP_Text flavourText;
+        private UI_Typewriter flavourTypewriter;
         private GI_PartyManager partyManager;
         private GI_BattleManager battleManager;
         #endregion
@@ -51,6 +52,7 @@ public class WB_Battle : MonoBehaviour
 
         #region----------------( Internal )---------------------------------------------------------------------------//
         private Tween partySPTween;
+        private bool narrating;
         #endregion
         #endregion
 
@@ -62,6 +64,7 @@ public class WB_Battle : MonoBehaviour
             partyManager = GameInstance.Get<GI_PartyManager>();
             battleManager = GameInstance.Get<GI_BattleManager>();
             battleManager.OnFlavourTextChanged += HandleFlavourTextChanged;
+            battleManager.OnNarration += HandleNarration;
             battleManager.OnBattleStarted += HandleBattleStarted;
             partyManager.OnPartyStatsChanged += RefreshAll;
             battleManager.OnActiveMemberChanged += HandleActiveMemberChanged;
@@ -70,6 +73,12 @@ public class WB_Battle : MonoBehaviour
             battleManager.OnPhaseChanged += HandlePhaseChanged;
 
             Canvas.ForceUpdateCanvases();
+            if (flavourText)
+            {
+                flavourTypewriter = flavourText.GetComponent<UI_Typewriter>();
+                if (!flavourTypewriter) flavourTypewriter = flavourText.gameObject.AddComponent<UI_Typewriter>();
+                flavourTypewriter.Hide();
+            }
             InitializePartyShelves();
             RefreshPartySP(true);
         }
@@ -81,6 +90,7 @@ public class WB_Battle : MonoBehaviour
             if (battleManager != null)
             {
                 battleManager.OnFlavourTextChanged -= HandleFlavourTextChanged;
+                battleManager.OnNarration -= HandleNarration;
                 battleManager.OnBattleStarted -= HandleBattleStarted;
                 battleManager.OnActiveMemberChanged -= HandleActiveMemberChanged;
                 battleManager.OnActionCommitted -= HandleActionCommitted;
@@ -110,22 +120,28 @@ public class WB_Battle : MonoBehaviour
 
         public void ChooseAction()
         {
-            var acts = battleManager.GetActsFor(battleManager.GetActiveMember());
+            var member = battleManager.GetActiveMember();
+            var acts = battleManager.GetActsFor(member);
             if (acts.Count == 0) return;
 
-            actionsNavigator.SetIsNavigating(false);
+            SetActionsNavigating(false);
             itemList.OpenActs(
                 acts,
+                _act => battleManager.GetActName(_act, member),
+                _act => battleManager.FormatActText(battleManager.GetActDescription(_act, member), member, null),
                 _index =>
                 {
                     itemList.Close();
                     var act = acts[_index];
-                    BeginTargeting(BattleActionType.Action, act.defaultTarget, null, ChooseAction, act);
+                    if (act.requiresTarget)
+                        BeginTargeting(BattleActionType.Action, act.defaultTarget, null, ChooseAction, act);
+                    else
+                        battleManager.CommitAction(new BattleActionSelection { type = BattleActionType.Action, act = act });
                 },
                 () =>
                 {
                     itemList.Close();
-                    actionsNavigator.SetIsNavigating(true);
+                    SetActionsNavigating(true);
                 });
         }
         
@@ -215,9 +231,9 @@ public class WB_Battle : MonoBehaviour
             if (isActionPhase) actionsNavigator.ResetSelectedIndex();
 
             if (actionsNavigator.activelyNavigating != isActionPhase)
-                actionsNavigator.SetIsNavigating(isActionPhase);
+                SetActionsNavigating(isActionPhase);
         }
-
+        
         private void HandleActionCommitted(int _index, BattleActionSelection _selection)
         {
             partyShelves[_index].SetActionColor(GetActionColor(_selection.type));
@@ -230,15 +246,39 @@ public class WB_Battle : MonoBehaviour
         
         private void HandleFlavourTextChanged(string _text)
         {
-            if (flavourText) flavourText.text = _text;
+            if (flavourTypewriter) flavourTypewriter.SetText(_text);
         }
 
         private void HandlePhaseChanged(BattlePhase _phase)
         {
-            if (flavourText && _phase != BattlePhase.Action) flavourText.text = "";
+            RefreshFlavourText();
             if (_phase != BattlePhase.Action) return;
             foreach (var shelf in partyShelves)
                 if (shelf.gameObject.activeSelf) shelf.ResetActionColor();
+        }
+        
+        private void SetActionsNavigating(bool _isNavigating)
+        {
+            actionsNavigator.SetIsNavigating(_isNavigating);
+            RefreshFlavourText();
+        }
+
+        private void HandleNarration(string _text)
+        {
+            if (!flavourTypewriter) return;
+            narrating = !string.IsNullOrEmpty(_text);
+            flavourTypewriter.Hide();
+            if (!narrating) return;
+            flavourTypewriter.SetText(_text);
+            flavourTypewriter.Show();
+        }
+
+        private void RefreshFlavourText()
+        {
+            if (!flavourTypewriter || narrating) return;
+            var visible = battleManager.phase == BattlePhase.Action && actionsNavigator.activelyNavigating;
+            if (visible) flavourTypewriter.Show();
+            else flavourTypewriter.Hide();
         }
 
         private void RefreshShelfFocus()
@@ -267,29 +307,30 @@ public class WB_Battle : MonoBehaviour
         private void OpenItemList()
         {
             var consumables = battleManager.GetActiveMember().inventory.GetConsumables();
-            if (consumables.Count == 0) return; // TODO: some "nothing to use" feedback
+            if (consumables.Count == 0) return;
 
-            actionsNavigator.SetIsNavigating(false);
+            SetActionsNavigating(false);
             itemList.Open(
                 consumables,
                 _index =>
                 {
                     itemList.Close();
-                    BeginTargeting(BattleActionType.Item, consumables[_index].defaultTarget, consumables[_index], OpenItemList);                },
+                    BeginTargeting(BattleActionType.Item, consumables[_index].defaultTarget, consumables[_index], OpenItemList);
+                },
                 () =>
                 {
                     itemList.Close();
-                    actionsNavigator.SetIsNavigating(true);
+                    SetActionsNavigating(true);
                 });
         }
-        
+
         private void BeginTargeting(BattleActionType _type, TargetDefault _default, DA_Item_Consumable _item = null, Action _onCancel = null, DA_BattleAct _act = null)
         {
-            actionsNavigator.SetIsNavigating(false);
+            SetActionsNavigating(false);
             targeting.BeginTargeting(
                 _default,
                 _target => battleManager.CommitAction(new BattleActionSelection { type = _type, target = _target, item = _item, act = _act }),
-                _onCancel ?? (() => actionsNavigator.SetIsNavigating(true)));
+                _onCancel ?? (() => SetActionsNavigating(true)));
         }
         #endregion
         #endregion

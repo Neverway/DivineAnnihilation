@@ -14,7 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: spirit_wolf
   displayName: Spirt Shift to Wolf
-  description: 
+  description: '*{character} shifted {target}''s Spirit! {target} now has Wolf Scent
+    for 3 turn!'
+  onlyFor: []
+  requiresTarget: 1
   defaultTarget: 0
   spCost: 25
   usePerspectiveView: 0

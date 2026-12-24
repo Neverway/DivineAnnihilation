@@ -32,16 +32,15 @@ public class GI_TextboxManager : MonoBehaviour
     public bool _textEventActive;
 
     public bool textEventActive;
-    //{
-//get { return _textEventActive; }
-        //set { Debug.Log($"Set textEventActive to {value}"); _textEventActive=value; }
-    //}
     public bool currentlyPrinting;
     public string currentTextContent;
     public float currentTextTypeDelay;
     public int currentFrame;
     public bool performingRegularMarkup, performingSpecialMarkup;
     public int markupStartIndex;
+    private InputActions inputActions;
+    private InputActions.Menu2DActions input;
+    private bool completeRequested;
 
 
     /*-----[ Reference Variables ]------------------------------------------------------------------------------------*/
@@ -67,8 +66,17 @@ public class GI_TextboxManager : MonoBehaviour
     #region=======================================( Functions )======================================================= //
 
     /*-----[ Mono Functions ]-----------------------------------------------------------------------------------------*/
-    private void Start()
+    private void Awake()
     {
+        inputActions = new InputActions();
+        input = inputActions.Menu2D;
+        input.Enable();
+    }
+
+    private void OnDestroy()
+    {
+        input.Disable();
+        inputActions?.Dispose();
     }
 
 
@@ -90,26 +98,21 @@ public class GI_TextboxManager : MonoBehaviour
             textbox.name.text = currentEventFrame.name;
             textbox.chat.text = currentTextContent;
             
-            // Handel pressing the skip text button
+            // Hold X to type faster, press C to finish the line instantly
             if (currentEventFrame.preventTextSkipping is false)
             {
-                // TODO Inputs don't exist on the GI in CorGeo
-                /*
-                if (GameInstance.Inputs.Action.WasPressedThisFrame()) currentTextTypeDelay = skippingTextTypeDelay;
-                if (GameInstance.Inputs.Action.WasReleasedThisFrame()) currentTextTypeDelay = normalTextTypeDelay;
-                */
+                if (input.Action.WasPressedThisFrame()) currentTextTypeDelay = skippingTextTypeDelay;
+                if (input.Action.WasReleasedThisFrame()) currentTextTypeDelay = normalTextTypeDelay;
+                if (input.Select.WasPressedThisFrame() && currentlyPrinting) completeRequested = true;
             }
 
-            // Handel move next frame inputs
+            // Press Z to move to the next frame once the line has finished printing
             if (currentEventFrame.preventTextContinuing is false)
             {
-                // TODO Inputs don't exist on the GI in CorGeo
-                /*
-                if (GameInstance.Inputs.Interact.WasPressedThisFrame() && currentlyPrinting is false)
+                if (input.Interact.WasPressedThisFrame() && currentlyPrinting is false)
                 {
                     PrintNextFrame();
                 }
-                */
             }
         }
     }
@@ -178,6 +181,7 @@ public class GI_TextboxManager : MonoBehaviour
         }
         
         currentTextContent = "";
+        completeRequested = false;
         currentlyPrinting = true;
         for (int i = 0; i < _fullTextContent.Length; i++)
         {
@@ -190,9 +194,9 @@ public class GI_TextboxManager : MonoBehaviour
                 continue;
 
             //If there are no markups, add current character to text content and wait for text delay
-            PlayChatterSound(currentTextContent.Length, _fullTextContent[i]);
+            if (!completeRequested) PlayChatterSound(currentTextContent.Length, _fullTextContent[i]);
             currentTextContent += _fullTextContent[i];
-            yield return new WaitForSeconds(currentTextTypeDelay);
+            if (!completeRequested) yield return new WaitForSeconds(currentTextTypeDelay);
         }
         currentlyPrinting = false;
 

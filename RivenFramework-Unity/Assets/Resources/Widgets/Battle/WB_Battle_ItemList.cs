@@ -46,9 +46,9 @@ using UnityEngine;
             OpenRows(_items.Count, index => _items[index].displayName, index => _items[index].description, _onChosen, _onBack);
         }
 
-        public void OpenActs(IReadOnlyList<DA_BattleAct> _acts, Action<int> _onChosen, Action _onBack)
+        public void OpenActs(IReadOnlyList<DA_BattleAct> _acts, Func<DA_BattleAct, string> _getName, Func<DA_BattleAct, string> _getDescription, Action<int> _onChosen, Action _onBack)
         {
-            OpenRows(_acts.Count, index => _acts[index].displayName, index => _acts[index].description, _onChosen, _onBack);
+            OpenRows(_acts.Count, index => _getName(_acts[index]), index => _getDescription(_acts[index]), _onChosen, _onBack);
         }
 
         public void Close()

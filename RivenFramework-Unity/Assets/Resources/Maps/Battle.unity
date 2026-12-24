@@ -1046,9 +1046,6 @@ MonoBehaviour:
   - {fileID: 1503276194}
   enemyPrefabs:
   - {fileID: 1893101829818676835, guid: d42b8f1ca2de82cbfa575f45dd5e0788, type: 3}
-  - {fileID: 1893101829818676835, guid: d42b8f1ca2de82cbfa575f45dd5e0788, type: 3}
-  - {fileID: 1893101829818676835, guid: d42b8f1ca2de82cbfa575f45dd5e0788, type: 3}
-  - {fileID: 1893101829818676835, guid: d42b8f1ca2de82cbfa575f45dd5e0788, type: 3}
   hitNumbers: {fileID: 660662679}
   guardDistance: 0.25
   guardSpacing: 0.25
