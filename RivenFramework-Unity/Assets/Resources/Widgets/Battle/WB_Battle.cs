@@ -31,6 +31,7 @@ public class WB_Battle : MonoBehaviour
 
         #region----------------( Reference )--------------------------------------------------------------------------//
         [Header("References")]
+        [SerializeField] private Image introImage;
         [SerializeField] private WB_Battle_PartyShelf[] partyShelves;
         [SerializeField] private GameObject partySPBarRoot;
         [SerializeField] private Image partySPBar;

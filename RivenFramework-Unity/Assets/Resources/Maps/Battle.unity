@@ -1176,7 +1176,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 900953160}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 4314411522786588536, guid: 549b84953554a157688e4ed0cb77d9a7,
     type: 2}
@@ -2264,6 +2264,11 @@ PrefabInstance:
     - target: {fileID: 6079861328024009687, guid: b1f44fba639153d2abbfcb45294cb7af,
         type: 3}
       propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6433007206570307521, guid: b1f44fba639153d2abbfcb45294cb7af,
+        type: 3}
+      propertyPath: m_fontStyle
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7227789430064781530, guid: b1f44fba639153d2abbfcb45294cb7af,

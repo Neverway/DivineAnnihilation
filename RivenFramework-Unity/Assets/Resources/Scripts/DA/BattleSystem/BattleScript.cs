@@ -188,14 +188,49 @@ using UnityEngine;
 
         protected IEnumerator ShowLine(string _speaker, string _text)
         {
-            yield return ShowLines(_speaker, _text);
+            yield return PlayFrames(_speaker, null, new[] { _text });
         }
 
         protected IEnumerator ShowLines(string _speaker, params string[] _lines)
         {
+            yield return PlayFrames(_speaker, null, _lines);
+        }
+
+        protected IEnumerator ShowLine(TDPawn _speaker, string _text)
+        {
+            yield return PlayFrames(_speaker ? _speaker.displayName : "", _speaker ? _speaker.portrait : null, new[] { _text });
+        }
+
+        protected IEnumerator ShowLines(TDPawn _speaker, params string[] _lines)
+        {
+            yield return PlayFrames(_speaker ? _speaker.displayName : "", _speaker ? _speaker.portrait : null, _lines);
+        }
+
+        protected IEnumerator ShowLine(PartyMember _speaker, string _text)
+        {
+            yield return PlayFrames(_speaker.DisplayName, _speaker.Icon, new[] { _text });
+        }
+
+        protected IEnumerator ShowLines(PartyMember _speaker, params string[] _lines)
+        {
+            yield return PlayFrames(_speaker.DisplayName, _speaker.Icon, _lines);
+        }
+
+        protected TDPawn Enemy(int _index = 0)
+        {
+            var enemies = GameInstance.Get<GI_BattleManager>().EnemyPawns;
+            return _index >= 0 && _index < enemies.Count ? enemies[_index] as TDPawn : null;
+        }
+
+        private IEnumerator PlayFrames(string _name, Sprite _portrait, string[] _lines)
+        {
+            var displayMode = _portrait != null ? TextboxDisplayMode.dialogue
+                : !string.IsNullOrEmpty(_name) ? TextboxDisplayMode.dialogueNoPortrait
+                : TextboxDisplayMode.monologue;
+
             var textEvent = new TextEvent();
             foreach (var line in _lines)
-                textEvent.frames.Add(new TextFrames(line) { name = _speaker });
+                textEvent.frames.Add(new TextFrames(line) { name = _name, portrait = _portrait, displayMode = displayMode });
             yield return ShowText(textEvent);
         }
         #endregion

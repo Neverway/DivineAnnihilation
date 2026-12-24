@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Custom_PixelFire
+  m_Name: PXFireRed
   m_Shader: {fileID: 4800000, guid: 7d4dc71fba230cdb19d461d543f27682, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -30,12 +30,12 @@ Material:
     m_Ints: []
     m_Floats:
     - _FPS: 24
-    - _Flicker: 0.415
-    - _Height: 14.1
-    - _NoiseSize: 3.02
-    - _Speed: 22
+    - _Flicker: 0.67
+    - _Height: 14.37
+    - _NoiseSize: 3.12
+    - _Speed: 40
     m_Colors:
-    - _Inner: {r: 0.9714526, g: 0.7311321, b: 1, a: 1}
-    - _Middle: {r: 0.85764694, g: 0.05098039, b: 1, a: 1}
-    - _Outer: {r: 0.24228494, g: 0.041117836, b: 0.26415092, a: 1}
+    - _Inner: {r: 1, g: 0.9, b: 0.35, a: 1}
+    - _Middle: {r: 1, g: 0.45, b: 0.05, a: 1}
+    - _Outer: {r: 0.55, g: 0.08, b: 0.02, a: 1}
   m_BuildTextureStacks: []

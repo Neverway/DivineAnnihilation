@@ -213,6 +213,8 @@ using UnityEngine;
         private IEnumerator RunExecution()
         {
             var steps = new List<BattleActionSelection>(selections);
+            var performed = new List<(BattleActionSelection selection, MicroGameResult result)>();
+
             for (var i = 0; i < steps.Count; i++)
             {
                 var selection = steps[i];
@@ -251,6 +253,8 @@ using UnityEngine;
                         while (Time.time < narrationEnd) yield return null;
                         OnNarration?.Invoke("");
                     }
+
+                    performed.Add((selection, result));
                 }
                 else Debug.Log($"Skipped {selection.type} for {selection.member.DisplayName}: actor or target is down");
 
@@ -265,15 +269,20 @@ using UnityEngine;
                         yield return StartCoroutine(presenter.HidePerspective());
                 }
 
-                if (canPerform && battleScript != null)
-                    yield return StartCoroutine(battleScript.OnActionPerformed(selection, result));
+                if (EvaluateOutcome(false) != BattleOutcome.None) break;
+            }
 
-                var outcome = EvaluateOutcome();
-                if (outcome != BattleOutcome.None)
-                {
-                    yield return StartCoroutine(FinishBattle(outcome));
-                    yield break;
-                }
+            if (battleScript != null)
+            {
+                foreach (var step in performed)
+                    yield return StartCoroutine(battleScript.OnActionPerformed(step.selection, step.result));
+            }
+
+            var outcome = EvaluateOutcome();
+            if (outcome != BattleOutcome.None)
+            {
+                yield return StartCoroutine(FinishBattle(outcome));
+                yield break;
             }
 
             SetPhase(BattlePhase.Battlefield);
@@ -517,11 +526,11 @@ using UnityEngine;
             return front;
         }
         
-        private BattleOutcome EvaluateOutcome()
+        private BattleOutcome EvaluateOutcome(bool _includeScript = true)
         {
             if (AllEnemiesDefeated()) return BattleOutcome.Won;
             if (AllPartyDown()) return BattleOutcome.Lost;
-            return battleScript != null ? battleScript.CheckOutcome() : BattleOutcome.None;
+            return _includeScript && battleScript != null ? battleScript.CheckOutcome() : BattleOutcome.None;
         }
 
         private bool AllPartyDown()

@@ -1064,6 +1064,9 @@ MonoBehaviour:
   spGainOnAttack: 10
   spGainOnDefend: 10
   loopBackToActionPhase: 1
+  narrationHoldTime: 2
   defaultAttackMicroGame: {fileID: 9062994510645302462, guid: e2efc341c48c7044ea157e01c88894ff,
     type: 3}
   microGameTimeout: 20
+  placeholderEnemyTurnDuration: 8
+  enemyTurnTimeout: 60

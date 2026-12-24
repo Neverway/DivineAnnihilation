@@ -48,6 +48,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 09a169dfd6bda9020848daf36fdb8726, type: 2}
   pleadAct: {fileID: 11400000, guid: 09a169dfd6bda9020848daf36fdb8726, type: 2}
   turns:
-  - {fileID: 1546810670095043204, guid: 4c3a9954f6f85afe8a913abe3c8dbaf6, type: 3}
+  - {fileID: -1988554224131323560, guid: c21ccd6c81ee9e47f82e0b9b1430e886, type: 3}
   hitsToOpenUp: 2
   pleasToEnd: 2

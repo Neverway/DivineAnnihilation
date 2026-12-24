@@ -54,19 +54,18 @@ using UnityEngine;
             // Talk Route
             if (_selection.type == BattleActionType.Action && _selection.act == pleadAct)
             {
-                var name = _selection.member.DisplayName;
+                var member = _selection.member;
                 if (WantsToTalk)
                 {
                     state.Add("mercy");
                     MarkProgress();
-                    yield return ShowLine("", $"{name} begs them not to fight");
-                    yield return ShowLine(name, "*Please, I don't want to fight you!");
-                    yield return ShowLine("Purplecat", "*...");
+                    yield return ShowLine(member, "*Please, I don't want to fight you!");
+                    yield return ShowLine(Enemy(), "*...");
                 }
                 else
                 {
                     state.Set("pleadRefused", 1);
-                    yield return ShowLine("Purplecat", "*You had your chance to end this peacefully.");
+                    yield return ShowLine(Enemy(), "*You had your chance to end this peacefully.");
                 }
             }
         }

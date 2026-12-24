@@ -164,6 +164,59 @@ using UnityEngine;
             _corrected = closest + _inward * edgePadding;
             return true;
         }
+        
+        public bool GetRandomOutsidePosition(float _distance, out Vector2 _position)
+        {
+            _position = Vector2.zero;
+
+            if (corners == null || corners.Length < 3)
+                return false;
+
+            float perimeter = 0f;
+
+            for (int i = 0; i < corners.Length; i++)
+            {
+                Vector2 a = corners[i].position;
+                Vector2 b = corners[(i + 1) % corners.Length].position;
+
+                perimeter += Vector2.Distance(a, b);
+            }
+
+            if (perimeter <= 0f)
+                return false;
+
+            float distance = Random.Range(0f, perimeter);
+
+            for (int i = 0; i < corners.Length; i++)
+            {
+                Vector2 a = corners[i].position;
+                Vector2 b = corners[(i + 1) % corners.Length].position;
+
+                Vector2 edge = b - a;
+                float edgeLength = edge.magnitude;
+
+                if (distance > edgeLength)
+                {
+                    distance -= edgeLength;
+                    continue;
+                }
+
+                Vector2 edgeDirection = edge / edgeLength;
+                Vector2 edgePosition = a + edgeDirection * distance;
+
+                Vector2 outward = Vector2.Perpendicular(edgeDirection);
+
+                Vector2 center = Center();
+
+                if (Vector2.Dot(outward, center - edgePosition) > 0f)
+                    outward = -outward;
+
+                _position = edgePosition + outward * _distance;
+                return true;
+            }
+
+            return false;
+        }
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
