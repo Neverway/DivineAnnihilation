@@ -406,9 +406,9 @@ MonoBehaviour:
   enableWrapping: 1
   hideIndicatorOnInactive: 0
   resetSelectedOnInactive: 0
-  inputThreshold: 0.3
-  repeatDelay: 0.2
-  repeatInterval: 0.1
+  inputThreshold: 0.5
+  repeatDelay: 0.4
+  repeatInterval: 0.12
   currentIndex: 0
   selectableElements:
   - {fileID: 7968376575999899155}

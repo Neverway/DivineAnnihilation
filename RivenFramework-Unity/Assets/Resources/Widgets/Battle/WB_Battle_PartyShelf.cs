@@ -80,7 +80,7 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         {
             SetDowned(member.currentStats.health <= 0f);
             
-            hp.text = $"HP {member.currentStats.health}/{member.MaxStats.health}";
+            hp.text = $"HP {Mathf.Round(member.currentStats.health)}/{member.MaxStats.health}";
             hpbar.fillAmount = member.currentStats.health / member.MaxStats.health;
 
             var usesSP = member.MaxStats.spiritPower > 0;
@@ -89,7 +89,7 @@ public class WB_Battle_PartyShelf : MonoBehaviour
             spfire.gameObject.SetActive((member.currentStats.spiritPower / member.MaxStats.spiritPower) > 0.9f);
             if (!usesSP) return;
 
-            sp.text = $"SP {member.currentStats.spiritPower}/{member.MaxStats.spiritPower}";
+            sp.text = $"SP {Mathf.Round(member.currentStats.spiritPower)}/{member.MaxStats.spiritPower}";
             spbar.fillAmount = member.currentStats.spiritPower / member.MaxStats.spiritPower;
         }
 
