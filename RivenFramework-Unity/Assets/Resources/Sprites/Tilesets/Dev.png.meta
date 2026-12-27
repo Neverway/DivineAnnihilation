@@ -39,7 +39,7 @@ TextureImporter:
     mipBias: 0
     wrapU: 1
     wrapV: 1
-    wrapW: 1
+    wrapW: 0
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 128
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -69,10 +69,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 1024
     resizeAlgorithm: 0
     textureFormat: 4
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -107,24 +107,11 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 128
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -136,7 +123,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: dev_wall_overhang_top_left
+      name: Dev_0
       rect:
         serializedVersion: 2
         x: 0
@@ -144,20 +131,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 82cf7ed06791bc6aa9ba9ac4d1c0f3c4
-      internalID: -311726127
+      spriteID: fa13ca518360ec751a2cda642f800c4f
+      internalID: -11729068
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_overhang_bottom
+      name: Dev_1
       rect:
         serializedVersion: 2
         x: 64
@@ -165,20 +152,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e0fbb0e701915f08fa78101863c2ae53
-      internalID: -876159877
+      spriteID: c8e759080675d47a2a33fdf833d3cab7
+      internalID: 1848757541
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_overhang_top_right
+      name: Dev_2
       rect:
         serializedVersion: 2
         x: 128
@@ -186,20 +173,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a461a361400bf2e31967c93b8077377d
-      internalID: 263889051
+      spriteID: 4dd46e05ff6eddd958499ebee2966b1f
+      internalID: 1234977948
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_overhang_corner_left
+      name: Dev_3
       rect:
         serializedVersion: 2
         x: 192
@@ -207,20 +194,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ae3ad31195e91d25ca04ba2064cbc2e4
-      internalID: 776849649
+      spriteID: 1221c539ba4f4c1eaab1c264815f1940
+      internalID: -753550580
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_overhang_corner_right
+      name: Dev_4
       rect:
         serializedVersion: 2
         x: 256
@@ -228,20 +215,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a9462f2bbc70f0c66808df43314c81f1
-      internalID: 391505652
+      spriteID: 1b22f277351e881b38f4d5795015fec1
+      internalID: -91435948
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_overhang_left
+      name: Dev_5
       rect:
         serializedVersion: 2
         x: 0
@@ -249,20 +236,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ed5afee379ccaca28b68de2fa2cfc0b2
-      internalID: 753953483
+      spriteID: 382cbd212fb3fa4e3b351f991be50fff
+      internalID: -170763317
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_doorway
+      name: Dev_6
       rect:
         serializedVersion: 2
         x: 64
@@ -270,20 +257,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0cd6e88623abc5417822e1a82027fb6c
-      internalID: -1936300821
+      spriteID: 61453f331398e1eaa89336db10dfb10c
+      internalID: -1169706540
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_overhang_right
+      name: Dev_7
       rect:
         serializedVersion: 2
         x: 128
@@ -291,20 +278,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 877e44dd8cb583c229c4b475b1b095a6
-      internalID: 1946504193
+      spriteID: 0f251e96cf90ce332abc5e79a2fd9088
+      internalID: -2146657588
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_edge_left
+      name: Dev_8
       rect:
         serializedVersion: 2
         x: 192
@@ -312,20 +299,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f0e5cd097c1b4de739d46f375e19551d
-      internalID: 96693406
+      spriteID: 90a6c1bef7d3ce8bb9d49e103023fd7c
+      internalID: -997825466
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_edge_right
+      name: Dev_9
       rect:
         serializedVersion: 2
         x: 256
@@ -333,20 +320,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6e18b03a9c64a887e9007d9b8347074c
-      internalID: 931360601
+      spriteID: 3d44b9fca9f95461c9d8b8d54c3eaf36
+      internalID: 914862229
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_overhang_bottom_left
+      name: Dev_10
       rect:
         serializedVersion: 2
         x: 0
@@ -354,20 +341,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1e9db8b375c6d111a9b49c01f4c2f575
-      internalID: 863710599
+      spriteID: 4be82567ba671dc4083f13d41add169f
+      internalID: -2004936890
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_top
+      name: Dev_11
       rect:
         serializedVersion: 2
         x: 64
@@ -375,20 +362,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 493be72385e1bf8c68b06329b5075ac3
-      internalID: 1793133561
+      spriteID: 71bc4ab16e2870cd593cc6e1c299719e
+      internalID: -772701216
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_overhang_bottom_right
+      name: Dev_12
       rect:
         serializedVersion: 2
         x: 128
@@ -396,20 +383,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 846808bfebe499be0b605d9c93095eed
-      internalID: -1573547793
+      spriteID: a6b06d4d4a3b6243e9eae2c4e8085a91
+      internalID: -2029397794
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_edge_top_left
+      name: Dev_13
       rect:
         serializedVersion: 2
         x: 0
@@ -417,20 +404,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b6ff8a12e59a56004adc6e1697df0739
-      internalID: 466966524
+      spriteID: b855c4d751276fc7b8b779547c223007
+      internalID: -269587518
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_center
+      name: Dev_14
       rect:
         serializedVersion: 2
         x: 64
@@ -438,20 +425,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bdb1545f4737748d5ba0f9f8a05b01b9
-      internalID: 293788696
+      spriteID: 141ccff61707550a39804ee525c08973
+      internalID: 1573667905
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_edge_top_right
+      name: Dev_15
       rect:
         serializedVersion: 2
         x: 128
@@ -459,20 +446,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 07ef6564d19f965a7a584d2d212c27cc
-      internalID: 115941892
+      spriteID: 92537eebc7c0a35b89c22ebcaa35fec3
+      internalID: -781463229
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_stairs_horizontal_center
+      name: Dev_16
       rect:
         serializedVersion: 2
         x: 192
@@ -480,20 +467,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 290062d3a37bd67dd89e2e1a1bdcadbf
-      internalID: -1007777080
+      spriteID: 367662bb795ca1ed0a0b2440181c6724
+      internalID: -483430607
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_stairs_horizontal_top
+      name: Dev_17
       rect:
         serializedVersion: 2
         x: 256
@@ -501,20 +488,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8c065f6fb4dcb9c4499e18af0340b17d
-      internalID: 1628061255
+      spriteID: 3dba3eac569fdd2cea69b03d70f35872
+      internalID: -708595789
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_edge_bottom_left
+      name: Dev_18
       rect:
         serializedVersion: 2
         x: 0
@@ -522,20 +509,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b3dc5ba83b8b6d814bf3eeded7c9bd2e
-      internalID: 1864773301
+      spriteID: 715bfe0febc64dddc8b21e2509b529c5
+      internalID: -1681934231
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_bottom
+      name: Dev_19
       rect:
         serializedVersion: 2
         x: 64
@@ -543,20 +530,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8094326cf526d9b6785e417fc27b219c
-      internalID: -202287504
+      spriteID: 81a1851d11d279fa4acc374f1a743fa3
+      internalID: 2113733468
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_wall_edge_bottom_right
+      name: Dev_20
       rect:
         serializedVersion: 2
         x: 128
@@ -564,20 +551,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f0cc5a51e7bdaa5919e20c5c29a47399
-      internalID: 995000058
+      spriteID: d321a6b24ed438d3c96b9f75dcd3797f
+      internalID: -694275380
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_stairs_vertical
+      name: Dev_21
       rect:
         serializedVersion: 2
         x: 192
@@ -585,20 +572,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f0829c2a3066b716b9a7905a2b7d9468
-      internalID: -592262611
+      spriteID: 8f2271c83f2bcdba28eb9013bb49e3f7
+      internalID: 969823410
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_stairs_horizontal_bottom
+      name: Dev_22
       rect:
         serializedVersion: 2
         x: 256
@@ -606,20 +593,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 42e1b2d6cf62ad7deb54fe93631f3d1f
-      internalID: 1593303816
+      spriteID: 6497b0a4ed11e0403b64b88751e9b93f
+      internalID: 1346859218
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_ground
+      name: Dev_23
       rect:
         serializedVersion: 2
         x: 0
@@ -627,20 +614,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 61b0c34cba837d2cab5545187ee506fe
-      internalID: 1781127144
+      spriteID: 9680b42ef157fb695a50124b24e456b9
+      internalID: 1364833657
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_ground_doorway
+      name: Dev_24
       rect:
         serializedVersion: 2
         x: 64
@@ -648,20 +635,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6ac902bc907f940bfbd93939cce79ee7
-      internalID: 386071800
+      spriteID: 70517d12fab8dac42b1af10fde6f9b14
+      internalID: 1540671923
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_path_top_left
+      name: Dev_25
       rect:
         serializedVersion: 2
         x: 128
@@ -669,20 +656,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b1813e1b1904dee4696589147ff52b47
-      internalID: -654101481
+      spriteID: 0fcaf58d7a4bf88f5ba8295f4b4021b7
+      internalID: -1875837518
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_path_top_center
+      name: Dev_26
       rect:
         serializedVersion: 2
         x: 192
@@ -690,20 +677,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab2b83dd44885f9fa895e5a71dcf5fc9
-      internalID: -1415059339
+      spriteID: a0f1f0e50e2b0abd38a400ab39eccd15
+      internalID: 251120182
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_path_top_right
+      name: Dev_27
       rect:
         serializedVersion: 2
         x: 256
@@ -711,20 +698,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 790204483ff22a1d48ea8b956d2c89a6
-      internalID: -1027272806
+      spriteID: dec7d077e57f4e9a3b6ea01171a1516a
+      internalID: 413682671
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_path_corner_top_left
+      name: Dev_28
       rect:
         serializedVersion: 2
         x: 0
@@ -732,20 +719,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a83195fe524644f27852213b1cfc03f1
-      internalID: -193780467
+      spriteID: c20f3eab92eb33432abf8427ed2938c7
+      internalID: -259979575
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_path_corner_top_right
+      name: Dev_29
       rect:
         serializedVersion: 2
         x: 64
@@ -753,20 +740,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eea42d83d946bb4309543a612cec47f8
-      internalID: 1356088785
+      spriteID: 2ff6449d5004f2079843b8544cb4ef52
+      internalID: 1253715014
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_path_middle_left
+      name: Dev_30
       rect:
         serializedVersion: 2
         x: 128
@@ -774,20 +761,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f06b5522477b2ac2902ca6cb14e78fe
-      internalID: -73229413
+      spriteID: 67b8f3fdcf7da15daac9b29c06e4c5e1
+      internalID: -794393712
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_path_middle_center
+      name: Dev_31
       rect:
         serializedVersion: 2
         x: 192
@@ -795,20 +782,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b5052112b1f520849bf82726146f57f
-      internalID: 380934887
+      spriteID: 6e21b1d3e878dbe3fb084ebad24f7375
+      internalID: -137778626
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_path_middle_right
+      name: Dev_32
       rect:
         serializedVersion: 2
         x: 256
@@ -816,20 +803,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3dfee6ecdcf39616fae9ff102953c8d0
-      internalID: -1732584597
+      spriteID: f005e52bd303d006bb3a56fe664bb170
+      internalID: 1141017567
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_path_corner_bottom_left
+      name: Dev_33
       rect:
         serializedVersion: 2
         x: 0
@@ -837,20 +824,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7835524b9958a9c938c7b616995f72d0
-      internalID: -1746277732
+      spriteID: 2a2458747be100e47b01ebc824d3cd65
+      internalID: -370954556
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_path_corner_bottom_right
+      name: Dev_34
       rect:
         serializedVersion: 2
         x: 64
@@ -858,20 +845,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1d62003956fcefbddbf3b41e07592f3d
-      internalID: 515878545
+      spriteID: 965f12b3c11aa9570b839d90462285eb
+      internalID: -682226011
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_path_bottom_left
+      name: Dev_35
       rect:
         serializedVersion: 2
         x: 128
@@ -879,20 +866,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 177165149dd7efc6ca312f4d7954ce39
-      internalID: -638837681
+      spriteID: b7206ea8a70c4da28a56c0aef8138359
+      internalID: 836364826
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_path_bottom_center
+      name: Dev_36
       rect:
         serializedVersion: 2
         x: 192
@@ -900,20 +887,20 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 40520f2663c8f7df6898259b6c3a3684
-      internalID: 1595773738
+      spriteID: 98c077f2d0ecc23a5aed48a2376246e7
+      internalID: -893588118
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dev_path_bottom_right
+      name: Dev_37
       rect:
         serializedVersion: 2
         x: 256
@@ -921,14 +908,14 @@ TextureImporter:
         width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc7785baaa0474aad92f477866c0c52d
-      internalID: -637711254
+      spriteID: 27e70e9e5e9997c29b9160024b4fe0f7
+      internalID: 1131905318
       vertices: []
       indices: 
       edges: []
@@ -944,44 +931,44 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      dev_ground: 1781127144
-      dev_ground_doorway: 386071800
-      dev_path_bottom_center: 1595773738
-      dev_path_bottom_left: -638837681
-      dev_path_bottom_right: -637711254
-      dev_path_corner_bottom_left: -1746277732
-      dev_path_corner_bottom_right: 515878545
-      dev_path_corner_top_left: -193780467
-      dev_path_corner_top_right: 1356088785
-      dev_path_middle_center: 380934887
-      dev_path_middle_left: -73229413
-      dev_path_middle_right: -1732584597
-      dev_path_top_center: -1415059339
-      dev_path_top_left: -654101481
-      dev_path_top_right: -1027272806
-      dev_stairs_horizontal_bottom: 1593303816
-      dev_stairs_horizontal_center: -1007777080
-      dev_stairs_horizontal_top: 1628061255
-      dev_stairs_vertical: -592262611
-      dev_wall_bottom: -202287504
-      dev_wall_center: 293788696
-      dev_wall_doorway: -1936300821
-      dev_wall_edge_bottom_left: 1864773301
-      dev_wall_edge_bottom_right: 995000058
-      dev_wall_edge_left: 96693406
-      dev_wall_edge_right: 931360601
-      dev_wall_edge_top_left: 466966524
-      dev_wall_edge_top_right: 115941892
-      dev_wall_overhang_bottom: -876159877
-      dev_wall_overhang_bottom_left: 863710599
-      dev_wall_overhang_bottom_right: -1573547793
-      dev_wall_overhang_corner_left: 776849649
-      dev_wall_overhang_corner_right: 391505652
-      dev_wall_overhang_left: 753953483
-      dev_wall_overhang_right: 1946504193
-      dev_wall_overhang_top_left: -311726127
-      dev_wall_overhang_top_right: 263889051
-      dev_wall_top: 1793133561
+      Dev_0: -11729068
+      Dev_1: 1848757541
+      Dev_10: -2004936890
+      Dev_11: -772701216
+      Dev_12: -2029397794
+      Dev_13: -269587518
+      Dev_14: 1573667905
+      Dev_15: -781463229
+      Dev_16: -483430607
+      Dev_17: -708595789
+      Dev_18: -1681934231
+      Dev_19: 2113733468
+      Dev_2: 1234977948
+      Dev_20: -694275380
+      Dev_21: 969823410
+      Dev_22: 1346859218
+      Dev_23: 1364833657
+      Dev_24: 1540671923
+      Dev_25: -1875837518
+      Dev_26: 251120182
+      Dev_27: 413682671
+      Dev_28: -259979575
+      Dev_29: 1253715014
+      Dev_3: -753550580
+      Dev_30: -794393712
+      Dev_31: -137778626
+      Dev_32: 1141017567
+      Dev_33: -370954556
+      Dev_34: -682226011
+      Dev_35: 836364826
+      Dev_36: -893588118
+      Dev_37: 1131905318
+      Dev_4: -91435948
+      Dev_5: -170763317
+      Dev_6: -1169706540
+      Dev_7: -2146657588
+      Dev_8: -997825466
+      Dev_9: 914862229
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

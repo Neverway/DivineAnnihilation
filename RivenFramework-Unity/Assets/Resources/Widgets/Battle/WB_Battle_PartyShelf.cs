@@ -9,6 +9,7 @@
 //
 //====================================================================================================================//
 
+using System;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -35,11 +36,14 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         public Image hpbar;
         public Image spbar;
         public Image spfire;
+        public Image action;
 
         public Image border;
         public Image backgroundGradient;
 
         public PartyMember member { get; private set; }
+
+        public Sprite actionIconAttack, actionIconAction, actionIconItem, actionIconDefend;
         #endregion
 
         #region----------------( External )--------------------------------------------------------------------------- //
@@ -102,6 +106,31 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         public void ResetActionColor()
         {
             ApplyColors(downed ? downedColor : defaultBorderColor, downed ? downedColor : defaultBackgroundColor);
+        }
+
+        public void SetActionIcon(BattleActionType _action)
+        {
+            action.enabled = true;
+            switch (_action)
+            {
+                case BattleActionType.Attack:
+                    action.sprite = actionIconAttack;
+                    break;
+                case BattleActionType.Action:
+                    action.sprite = actionIconAction;
+                    break;
+                case BattleActionType.Item:
+                    action.sprite = actionIconItem;
+                    break;
+                case BattleActionType.Defend:
+                    action.sprite = actionIconDefend;
+                    break;
+            }
+        }
+
+        public void ResetActionIcon()
+        {
+            action.enabled = false;
         }
         
         public void SetFocus(ShelfFocus _focus)

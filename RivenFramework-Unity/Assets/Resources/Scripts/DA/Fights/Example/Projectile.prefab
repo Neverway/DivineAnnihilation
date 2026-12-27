@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 371202019856149421}
   - component: {fileID: 6605566137006007226}
   - component: {fileID: -5781368783756298685}
+  - component: {fileID: 6204624250179020807}
   m_Layer: 0
   m_Name: Projectile
   m_TagString: Untagged
@@ -101,6 +102,22 @@ MonoBehaviour:
   speed: 1
   homingStrength: 32
   lifetime: 2
+--- !u!114 &6204624250179020807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5937883469563707560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f419d3cd9ada28306b4bea0676cb8223, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  feetOffset: {x: 0, y: 0}
+  radius: 0.24
+  minSpeed: 0.3
+  teleportDistance: 3
 --- !u!1001 &8150483141160456930
 PrefabInstance:
   m_ObjectHideFlags: 0

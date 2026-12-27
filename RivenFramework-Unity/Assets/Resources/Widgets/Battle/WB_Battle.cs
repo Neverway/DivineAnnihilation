@@ -238,11 +238,13 @@ public class WB_Battle : MonoBehaviour
         private void HandleActionCommitted(int _index, BattleActionSelection _selection)
         {
             partyShelves[_index].SetActionColor(GetActionColor(_selection.type));
+            partyShelves[_index].SetActionIcon(_selection.type);
         }
         
         private void HandleActionCleared(int _index)
         {
             partyShelves[_index].ResetActionColor();
+            partyShelves[_index].ResetActionIcon();
         }
         
         private void HandleFlavourTextChanged(string _text)
@@ -255,7 +257,11 @@ public class WB_Battle : MonoBehaviour
             RefreshFlavourText();
             if (_phase != BattlePhase.Action) return;
             foreach (var shelf in partyShelves)
-                if (shelf.gameObject.activeSelf) shelf.ResetActionColor();
+                if (shelf.gameObject.activeSelf)
+                {
+                    shelf.ResetActionColor();
+                    shelf.ResetActionIcon();
+                }
         }
         
         private void SetActionsNavigating(bool _isNavigating)
