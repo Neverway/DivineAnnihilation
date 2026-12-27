@@ -30,6 +30,12 @@ using UnityEngine;
             new Color(0.90f, 0.64f, 0.18f),
             new Color(0.50f, 0.27f, 0.12f),
         };
+        
+        [Header("Opacity")]
+        [Range(0f, 1f)] public float fallingOpacity = 1f;
+        [Range(0f, 1f)] public float restingOpacity = 1f;
+        [Range(0f, 1f)] public float kickedOpacity = 1f;
+        public float opacityBlendSpeed = 3f;
  
         [Header("Sorting")]
         public string sortingLayer = "Default";
@@ -80,79 +86,82 @@ using UnityEngine;
 
         #region====================================( Functions )======================================================//
         #region----------------( Inherited )--------------------------------------------------------------------------//
-            void Start()
-    {
-        if (frames == null || frames.Length == 0 || colors.Length == 0)
+        void Start()
         {
-            Debug.LogError("LeafField needs sprite frames and at least one colour.", this);
-            enabled = false;
-            return;
-        }
- 
-        for (int i = 0; i < Mathf.Min(startOnGround, maxLeaves); i++)
-        {
-            Leaf leaf = Spawn(RandomGroundPoint(), 0f);
-            Land(leaf);
-            leaf.restLeft = Random.Range(0f, restSeconds.y);
-            Draw(leaf);
-        }
-    }
- 
-    void LateUpdate()
-    {
-        float dt = Time.deltaTime;
-        if (dt <= 0f) return;
- 
-        spawnTimer += dt * spawnPerSecond;
-        while (spawnTimer >= 1f)
-        {
-            spawnTimer -= 1f;
-            if (active.Count >= maxLeaves) continue;
- 
-            float h = Random.Range(fallHeight.x, fallHeight.y);
-            Leaf leaf = Spawn(RandomGroundPoint(), h);
-            leaf.ground.x -= wind * h / leaf.maxFall;
-            Draw(leaf);
-        }
- 
-        foreach (LeafKicker kicker in LeafKicker.All)
-            if (kicker.Speed >= kicker.minSpeed)
-                KickAlong(kicker);
- 
-        for (int i = active.Count - 1; i >= 0; i--)
-        {
-            Leaf leaf = active[i];
- 
-            if (leaf.resting)
+            if (frames == null || frames.Length == 0 || colors.Length == 0)
             {
-                leaf.restLeft -= dt;
-                if (leaf.restLeft <= -fadeSeconds)
+                Debug.LogError("LeafField needs sprite frames and at least one colour.", this);
+                enabled = false;
+                return;
+            }
+     
+            for (int i = 0; i < Mathf.Min(startOnGround, maxLeaves); i++)
+            {
+                Leaf leaf = Spawn(RandomGroundPoint(), 0f);
+                Land(leaf);
+                leaf.alpha = restingOpacity;
+                leaf.restLeft = Random.Range(0f, restSeconds.y);
+                Draw(leaf);
+            }
+        }
+ 
+        void LateUpdate()
+        {
+            float dt = Time.deltaTime;
+            if (dt <= 0f) return;
+     
+            spawnTimer += dt * spawnPerSecond;
+            while (spawnTimer >= 1f)
+            {
+                spawnTimer -= 1f;
+                if (active.Count >= maxLeaves) continue;
+     
+                float h = Random.Range(fallHeight.x, fallHeight.y);
+                Leaf leaf = Spawn(RandomGroundPoint(), h);
+                leaf.ground.x -= wind * h / leaf.maxFall;
+                Draw(leaf);
+            }
+     
+            foreach (LeafKicker kicker in LeafKicker.All)
+                if (kicker.Speed >= kicker.minSpeed)
+                    KickAlong(kicker);
+     
+            for (int i = active.Count - 1; i >= 0; i--)
+            {
+                Leaf leaf = active[i];
+     
+                if (leaf.resting)
                 {
-                    leaf.tf.gameObject.SetActive(false);
-                    leaf.shadow.gameObject.SetActive(false);
-                    pool.Push(leaf);
-                    active.RemoveAt(i);
-                    continue;
+                    leaf.restLeft -= dt;
+                    if (leaf.restLeft <= -fadeSeconds)
+                    {
+                        leaf.tf.gameObject.SetActive(false);
+                        leaf.shadow.gameObject.SetActive(false);
+                        pool.Push(leaf);
+                        active.RemoveAt(i);
+                        continue;
+                    }
+                    if (leaf.restLeft >= 0f && Mathf.Approximately(leaf.alpha, restingOpacity)) continue;
                 }
-                if (leaf.restLeft >= 0f) continue;
+                else
+                {
+                    // rises if kicked, then slows to a gentle flutter down
+                    leaf.vSpeed = Mathf.Max(leaf.vSpeed - gravity * dt, -leaf.maxFall);
+                    leaf.height += leaf.vSpeed * dt;
+                    leaf.drift *= Mathf.Exp(-airDrag * dt);
+                    leaf.ground += (leaf.drift + Vector2.right * wind) * dt;
+                    leaf.ground.y = ClampY(leaf.ground.y);
+                    leaf.anim += dt * animFps;
+                    leaf.phase += dt * swaySpeed;
+     
+                    if (leaf.height <= 0f) Land(leaf);
+                }
+     
+                float target = leaf.resting ? restingOpacity : leaf.kicked ? kickedOpacity : fallingOpacity;
+                leaf.alpha = Mathf.MoveTowards(leaf.alpha, target, opacityBlendSpeed * dt);
+                Draw(leaf);
             }
-            else
-            {
-                // rises if kicked, then slows to a gentle flutter down
-                leaf.vSpeed = Mathf.Max(leaf.vSpeed - gravity * dt, -leaf.maxFall);
-                leaf.height += leaf.vSpeed * dt;
-                leaf.drift *= Mathf.Exp(-airDrag * dt);
-                leaf.ground += (leaf.drift + Vector2.right * wind) * dt;
-                leaf.ground.y = ClampY(leaf.ground.y);
-                leaf.anim += dt * animFps;
-                leaf.phase += dt * swaySpeed;
- 
-                if (leaf.height <= 0f) Land(leaf);
-            }
- 
-            Draw(leaf);
         }
-    }
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
@@ -194,6 +203,7 @@ using UnityEngine;
         {
             leaf.resting = false;
             leaf.height = 0.01f;
+            leaf.kicked = true;
             leaf.vSpeed = Random.Range(kickUp.x, kickUp.y) * strength;
             leaf.drift = push * Random.Range(0.4f, 1.2f) + Random.insideUnitCircle * kickScatter;
             leaf.phase = 0f;
@@ -203,6 +213,7 @@ using UnityEngine;
         {
             leaf.resting = true;
             leaf.height = 0f;
+            leaf.kicked = false;
             leaf.drift = Vector2.zero;
             leaf.restLeft = Random.Range(restSeconds.x, restSeconds.y);
         }
@@ -221,6 +232,8 @@ using UnityEngine;
             leaf.color = colors[Random.Range(0, colors.Length)];
             leaf.sr.flipX = Random.value < 0.5f;
             leaf.resting = false;
+            leaf.kicked = false;
+            leaf.alpha = fallingOpacity;
             active.Add(leaf);
             return leaf;
         }
@@ -252,7 +265,8 @@ using UnityEngine;
             float sway = airborne ? Mathf.Sin(leaf.phase) * swayWidth * Mathf.Clamp01(leaf.height) : 0f;
      
             Color c = leaf.color;
-            if (leaf.resting && leaf.restLeft < 0f) c.a *= 1f + leaf.restLeft / fadeSeconds;
+            float fade = leaf.resting && leaf.restLeft < 0f ? 1f + leaf.restLeft / fadeSeconds : 1f;
+            c.a *= leaf.alpha * fade;
      
             leaf.sr.sprite = frames[frame];
             leaf.sr.color = c;
@@ -262,7 +276,7 @@ using UnityEngine;
             leaf.shadow.gameObject.SetActive(airborne && shadowAlpha > 0f);
             leaf.shadow.sprite = frames[frame];
             leaf.shadow.flipX = leaf.sr.flipX;
-            leaf.shadow.color = new Color(0f, 0f, 0f, shadowAlpha * Mathf.Clamp01(1f - leaf.height / fallHeight.y));
+            leaf.shadow.color = new Color(0f, 0f, 0f, shadowAlpha * leaf.alpha * fade * Mathf.Clamp01(1f - leaf.height / fallHeight.y));
             leaf.shadow.transform.position = Snap(new Vector3(leaf.ground.x + sway, leaf.ground.y, transform.position.z));
         }
      
@@ -299,7 +313,8 @@ using UnityEngine;
             public SpriteRenderer sr, shadow;
             public Vector2 ground, drift;
             public float height, vSpeed, maxFall, phase, anim, restLeft;
-            public bool resting;
+            public bool resting, kicked;
+            public float alpha;
             public Color color;
         }
     }

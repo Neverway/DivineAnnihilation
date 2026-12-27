@@ -3420,10 +3420,14 @@ MonoBehaviour:
   animFps: 2
   leafScale: 1
   colors:
-  - {r: 0.85, g: 0.42, b: 0.12, a: 0.6}
-  - {r: 0.81960785, g: 0.2519862, b: 0.14509803, a: 0.6}
-  - {r: 0.9, g: 0.64, b: 0.18, a: 0.6}
-  - {r: 0.5, g: 0.27, b: 0.12, a: 0.6}
+  - {r: 0.85, g: 0.42, b: 0.12, a: 1}
+  - {r: 0.81960785, g: 0.2519862, b: 0.14509803, a: 1}
+  - {r: 0.9, g: 0.64, b: 0.18, a: 1}
+  - {r: 0.5, g: 0.27, b: 0.12, a: 1}
+  fallingOpacity: 0.3
+  restingOpacity: 0.5
+  kickedOpacity: 0.3
+  opacityBlendSpeed: 3
   sortingLayer: Default
   groundOrder: -3
   airOrder: 0
