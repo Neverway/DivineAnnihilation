@@ -9,6 +9,7 @@
 //
 //====================================================================================================================//
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using RivenFramework;
@@ -29,6 +30,7 @@ using UnityEngine;
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
+        private readonly List<GameObject> spawned = new();
         #endregion
         #endregion
 
@@ -77,22 +79,47 @@ using UnityEngine;
         protected virtual void OnFinished()
         {
         }
+
+        protected void OnDestroy()
+        {
+            foreach (var instance in spawned)
+                if (instance != null) Destroy(instance);
+            spawned.Clear();
+        }
+
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
+        protected GameObject Spawn(GameObject _prefab, Vector3 _position, Quaternion _rotation)
+        {
+            var instance = Instantiate(_prefab, _position, _rotation);
+            spawned.Add(instance);
+            return instance;
+        }
         #endregion
         #endregion
     }
 
+    
     public class EnemyTurnContext
     {
         public Pawn target;
         public BattleZone zone;
         public IReadOnlyList<Pawn> enemies;
         public BattleState state;
+ 
+        public Vector2 TargetPoint
+        {
+            get
+            {
+                if (target == null) return Vector2.zero;
+                if (zone != null && zone.TryGetFootprint(target, out var bounds)) return bounds.center;
+                return target.transform.position;
+            }
+        }
     }
 
     

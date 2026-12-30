@@ -217,6 +217,20 @@ using UnityEngine;
 
             return false;
         }
+        
+        public bool TryGetFootprint(Pawn _pawn, out Bounds _bounds)
+        {
+            foreach (var occupant in occupants)
+            {
+                if (occupant.pawn != _pawn) continue;
+                _bounds = occupant.footprint != null
+                    ? occupant.footprint.bounds
+                    : new Bounds(_pawn.transform.position, Vector3.one * 0.5f);
+                return true;
+            }
+            _bounds = default;
+            return false;
+        }
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//

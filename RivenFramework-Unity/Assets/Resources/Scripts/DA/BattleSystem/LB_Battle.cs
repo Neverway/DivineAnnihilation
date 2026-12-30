@@ -69,6 +69,8 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
     private SpriteRenderer targetSource;
     private Vector3 attackerProxyRest;
     private Vector3 targetProxyRest;
+    
+    private readonly Dictionary<Pawn, DisabledColliders> disabledColliders = new();
     #endregion
 
 
@@ -431,6 +433,28 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
     {
         return DOTween.ToAlpha(() => _renderer.color, color => _renderer.color = color, _alpha, _duration);
     }
+    
+    private void SetHittable(Pawn _pawn, bool _hittable)
+    {
+        if (_pawn == null) return;
+
+        if (_hittable)
+        {
+            if (!disabledColliders.TryGetValue(_pawn, out var disabled)) return;
+            foreach (var collider in disabled.solid) if (collider) collider.enabled = true;
+            foreach (var collider in disabled.flat) if (collider) collider.enabled = true;
+            disabledColliders.Remove(_pawn);
+            return;
+        }
+
+        if (disabledColliders.ContainsKey(_pawn)) return;
+        var record = new DisabledColliders();
+        foreach (var collider in _pawn.GetComponentsInChildren<Collider>())
+            if (collider.enabled) { collider.enabled = false; record.solid.Add(collider); }
+        foreach (var collider in _pawn.GetComponentsInChildren<Collider2D>())
+            if (collider.enabled) { collider.enabled = false; record.flat.Add(collider); }
+        disabledColliders[_pawn] = record;
+    }
 
     /*-----[ External Functions ]-------------------------------------------------------------------------------------*/
     public Vector3 HomePositionOf(Pawn _pawn)
@@ -461,10 +485,11 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
     public IEnumerator EnterZone(Pawn _pawn)
     {
         if (zone == null || _pawn == null) yield break;
+        
+        foreach (var member in spawnedParty) SetHittable(member, false);
 
         yield return zone.Open();
 
-        // Slide in at the party's own Z, so the zone's spawn point can be at any depth
         var spawn = zone.SpawnPosition;
         var destination = new Vector3(spawn.x, spawn.y, _pawn.transform.position.z);
         slideTargets[_pawn] = destination;
@@ -472,17 +497,27 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
         yield return _pawn.transform.DOMove(destination, zoneEnterDuration).SetEase(Ease.OutCubic).SetLink(_pawn.gameObject).WaitForCompletion();
 
         AnimatorOf(_pawn)?.SetPose(BattlePose.Stance);
-        zone.Occupy(_pawn); // from here the player is in control
+        SetHittable(_pawn, true);
+        zone.Occupy(_pawn);
     }
 
     public IEnumerator ExitZone(Pawn _pawn)
     {
         if (zone == null || _pawn == null) yield break;
 
+        SetHittable(_pawn, false);
         zone.Release(_pawn);
-        RefreshGuardPositions(); // sends it back to its home spot (or in front of whoever it's guarding) and turns it to face the right way
+        RefreshGuardPositions();
         yield return new WaitForSeconds(slideDuration);
         yield return zone.Close();
+        
+        foreach (var member in spawnedParty) SetHittable(member, true);
+    }
+    
+    private class DisabledColliders
+    {
+        public readonly List<Collider> solid = new();
+        public readonly List<Collider2D> flat = new();
     }
 
     #endregion

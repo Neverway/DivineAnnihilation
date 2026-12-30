@@ -35,6 +35,9 @@ public class WB_Battle : MonoBehaviour
         [SerializeField] private WB_Battle_PartyShelf[] partyShelves;
         [SerializeField] private GameObject partySPBarRoot;
         [SerializeField] private Image partySPBar;
+        [SerializeField] private Image partySPBarPreview;
+        [SerializeField] private Color spPreviewColorA = new Color(1f, 1f, 1f, 0.9f);
+        [SerializeField] private Color spPreviewColorB = new Color(1f, 0.85f, 0.2f, 0.9f);
         [SerializeField] private GameObject partSPFire;
         [SerializeField] private TMP_Text partySP;
         [SerializeField] private Image partySPBarFade;
@@ -46,6 +49,8 @@ public class WB_Battle : MonoBehaviour
         private UI_Typewriter flavourTypewriter;
         private GI_PartyManager partyManager;
         private GI_BattleManager battleManager;
+        private Tween partySPPreviewTween;
+        private float hoverCost;
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
@@ -128,8 +133,13 @@ public class WB_Battle : MonoBehaviour
             SetActionsNavigating(false);
             itemList.OpenActs(
                 acts,
-                _act => battleManager.GetActName(_act, member),
-                _act => battleManager.FormatActText(battleManager.GetActDescription(_act, member), member, null),
+                _act => new ActListEntry
+                {
+                    name = battleManager.GetActName(_act, member),
+                    description = battleManager.FormatActText(battleManager.GetActDescription(_act, member), member, null),
+                    spCost = battleManager.GetActCost(_act, member),
+                    affordable = battleManager.CanAfford(_act, member)
+                },
                 _index =>
                 {
                     itemList.Close();
@@ -142,7 +152,14 @@ public class WB_Battle : MonoBehaviour
                 () =>
                 {
                     itemList.Close();
+                    hoverCost = 0f;
+                    RefreshAll();
                     SetActionsNavigating(true);
+                },
+                _index =>
+                {
+                    hoverCost = battleManager.GetActCost(acts[_index], member);
+                    RefreshAll();
                 });
         }
         
@@ -168,6 +185,7 @@ public class WB_Battle : MonoBehaviour
         
         private void RefreshAll()
         {
+            PushShelfReservations();
             foreach (var shelf in partyShelves)
                 if (shelf.gameObject.activeSelf) shelf.Refresh();
             RefreshPartySP();
@@ -182,9 +200,31 @@ public class WB_Battle : MonoBehaviour
             partySPBarRoot.gameObject.SetActive(hasPool);
             if (!hasPool) return;
 
-            partySP.text = ToVerticalText($"SP {Mathf.CeilToInt(current)}/{Mathf.CeilToInt(max)}");
-            SetPartySPFill(current / max, _instant);
-            partSPFire.gameObject.SetActive(partySPBar.fillAmount > 0.9f);
+            var reserved = Mathf.Min(current, GetSharedPreview());
+            var remaining = current - reserved;
+
+            partySP.text = ToVerticalText($"SP {Mathf.CeilToInt(remaining)}/{Mathf.CeilToInt(max)}");
+            SetPartySPFill(remaining / max, _instant);
+            partSPFire.gameObject.SetActive(remaining / max > 0.9f);
+
+            if (partySPBarPreview)
+            {
+                partySPBarPreview.enabled = reserved > 0f;
+                partySPBarPreview.fillAmount = current / max;
+                if (reserved > 0f)
+                {
+                    if (partySPPreviewTween == null || !partySPPreviewTween.IsActive())
+                    {
+                        partySPBarPreview.color = spPreviewColorA;
+                        partySPPreviewTween = partySPBarPreview.DOColor(spPreviewColorB, 0.35f).SetLoops(-1, LoopType.Yoyo).SetLink(partySPBarPreview.gameObject);
+                    }
+                }
+                else
+                {
+                    partySPPreviewTween?.Kill();
+                    partySPPreviewTween = null;
+                }
+            }
         }
         
         private void SetPartySPFill(float _target, bool _instant)
@@ -217,8 +257,11 @@ public class WB_Battle : MonoBehaviour
             return string.Join("\n", _text.Replace(" ", "").ToCharArray());
         }
         
+        
         private void HandleBattleStarted()
         {
+            hoverCost = 0f;
+            PushShelfReservations();
             foreach (var shelf in partyShelves)
                 if (shelf.gameObject.activeSelf) shelf.Refresh();
             RefreshPartySP(true);
@@ -227,6 +270,8 @@ public class WB_Battle : MonoBehaviour
         private void HandleActiveMemberChanged(int _index)
         {
             RefreshShelfFocus();
+            hoverCost = 0f;
+            RefreshAll();
 
             var isActionPhase = _index >= 0;
             if (isActionPhase) actionsNavigator.ResetSelectedIndex();
@@ -234,17 +279,20 @@ public class WB_Battle : MonoBehaviour
             if (actionsNavigator.activelyNavigating != isActionPhase)
                 SetActionsNavigating(isActionPhase);
         }
-        
+
         private void HandleActionCommitted(int _index, BattleActionSelection _selection)
         {
             partyShelves[_index].SetActionColor(GetActionColor(_selection.type));
             partyShelves[_index].SetActionIcon(_selection.type);
+            hoverCost = 0f;
+            RefreshAll();
         }
-        
+
         private void HandleActionCleared(int _index)
         {
             partyShelves[_index].ResetActionColor();
             partyShelves[_index].ResetActionIcon();
+            RefreshAll();
         }
         
         private void HandleFlavourTextChanged(string _text)
@@ -254,6 +302,7 @@ public class WB_Battle : MonoBehaviour
 
         private void HandlePhaseChanged(BattlePhase _phase)
         {
+            RefreshAll();
             RefreshFlavourText();
             if (_phase != BattlePhase.Action) return;
             foreach (var shelf in partyShelves)
@@ -338,6 +387,25 @@ public class WB_Battle : MonoBehaviour
                 _default,
                 _target => battleManager.CommitAction(new BattleActionSelection { type = _type, target = _target, item = _item, act = _act }),
                 _onCancel ?? (() => SetActionsNavigating(true)));
+        }
+        
+        private void PushShelfReservations()
+        {
+            var active = battleManager.GetActiveMember();
+            foreach (var shelf in partyShelves)
+            {
+                if (!shelf.gameObject.activeSelf || shelf.member == null) continue;
+                var ownPool = !shelf.member.currentStats.shareSpiritPowerWithParty;
+                var reserved = ownPool ? battleManager.GetReservedSP(shelf.member) + (shelf.member == active ? hoverCost : 0f) : 0f;
+                shelf.SetSPReserved(reserved);
+            }
+        }
+
+        private float GetSharedPreview()
+        {
+            var active = battleManager.GetActiveMember();
+            var hover = active != null && active.currentStats.shareSpiritPowerWithParty ? hoverCost : 0f;
+            return battleManager.GetSharedReservedSP() + hover;
         }
         #endregion
         #endregion

@@ -168,6 +168,11 @@ using UnityEngine;
         {
             return reworded.TryGetValue(_act, out var wording) && !string.IsNullOrEmpty(wording.name) ? wording.name : _act.displayName;
         }
+        
+        public virtual float GetActCost(DA_BattleAct _act, PartyMember _member)
+        {
+            return _act.spCost;
+        }
 
         public virtual string GetActDescription(DA_BattleAct _act, PartyMember _member)
         {

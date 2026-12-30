@@ -11,54 +11,35 @@ public class EnemyTurn_Random : EnemyTurn
     [Header("Spawn Position")]
     [SerializeField] private float spawnOutsideDistance = 2f;
 
-    private Transform target;
-
     protected override void OnBegin()
     {
-        target = context.target.transform;
         StartCoroutine(SpawnProjectiles());
+
     }
 
+    
     private IEnumerator SpawnProjectiles()
     {
-        float endTime = Time.time + duration;
-
+        var endTime = Time.time + duration;
+ 
         while (Time.time < endTime)
         {
             SpawnProjectile();
             yield return new WaitForSeconds(spawnInterval);
         }
-
+ 
         Finish();
     }
 
     private void SpawnProjectile()
     {
-        if (bulletProjectile == null || target == null || context.zone == null)
-            return;
-
-        if (!context.zone.GetRandomOutsidePosition(
-                spawnOutsideDistance, out Vector2 spawnPosition))
-            return;
-
-        Vector2 direction = (Vector2)target.position - spawnPosition;
-        direction.Normalize();
-
-        Vector3 position = new Vector3(
-            spawnPosition.x,
-            spawnPosition.y,
-            target.position.z
-        );
-
-        GameObject projectile = Instantiate(
-            bulletProjectile,
-            position,
-            Quaternion.identity
-        );
-
-        HomingProjectile homing = projectile.GetComponent<HomingProjectile>();
-
-        if (homing != null)
-            homing.Initialize(target, direction);
+        if (bulletProjectile == null || context.target == null || context.zone == null) return;
+        if (!context.zone.GetRandomOutsidePosition(spawnOutsideDistance, out var spawnPosition)) return;
+ 
+        var direction = (context.TargetPoint - spawnPosition).normalized;
+        var position = new Vector3(spawnPosition.x, spawnPosition.y, context.target.transform.position.z);
+ 
+        var projectile = Spawn(bulletProjectile, position, Quaternion.identity);
+        if (projectile.TryGetComponent(out HomingProjectile homing)) homing.Initialize(context, direction);
     }
 }

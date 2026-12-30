@@ -35,6 +35,9 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         public TMP_Text sp; // "SP {character.currentStats.sp}/{character.currentStats.spmax}"
         public Image hpbar;
         public Image spbar;
+        public Image spbarPreview;
+        [SerializeField] private Color spPreviewColorA = new Color(1f, 1f, 1f, 0.9f);
+        [SerializeField] private Color spPreviewColorB = new Color(1f, 0.85f, 0.2f, 0.9f);
         public Image spfire;
         public Image action;
 
@@ -59,6 +62,8 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         private Color defaultBackgroundColor;
         private bool downed;
         private ShelfFocus focus = ShelfFocus.Neutral;
+        private float spReserved;
+        private Tween spPreviewTween;
         #endregion
 
         #endregion
@@ -91,10 +96,36 @@ public class WB_Battle_PartyShelf : MonoBehaviour
             sp.gameObject.SetActive(usesSP);
             spbar.gameObject.SetActive(usesSP);
             spfire.gameObject.SetActive((member.currentStats.spiritPower / member.MaxStats.spiritPower) > 0.9f);
+            
             if (!usesSP) return;
 
-            sp.text = $"SP {Mathf.Round(member.currentStats.spiritPower)}/{member.MaxStats.spiritPower}";
-            spbar.fillAmount = member.currentStats.spiritPower / member.MaxStats.spiritPower;
+            var max = member.MaxStats.spiritPower;
+            var current = member.currentStats.spiritPower;
+            var reserved = Mathf.Min(current, spReserved);
+            var remaining = current - reserved;
+
+            sp.text = $"SP {Mathf.Round(remaining)}/{max}";
+            spbar.fillAmount = remaining / max;
+            spfire.gameObject.SetActive(remaining / max > 0.9f);
+
+            if (spbarPreview)
+            {
+                spbarPreview.enabled = reserved > 0f;
+                spbarPreview.fillAmount = current / max;
+                if (reserved > 0f)
+                {
+                    if (spPreviewTween == null || !spPreviewTween.IsActive())
+                    {
+                        spbarPreview.color = spPreviewColorA;
+                        spPreviewTween = spbarPreview.DOColor(spPreviewColorB, 0.35f).SetLoops(-1, LoopType.Yoyo).SetLink(spbarPreview.gameObject);
+                    }
+                }
+                else
+                {
+                    spPreviewTween?.Kill();
+                    spPreviewTween = null;
+                }
+            }
         }
 
         public void SetActionColor(Color _color)
@@ -137,6 +168,11 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         {
             focus = _focus;
             ApplyFocus();
+        }
+        
+        public void SetSPReserved(float _amount)
+        {
+            spReserved = _amount;
         }
         #endregion
 

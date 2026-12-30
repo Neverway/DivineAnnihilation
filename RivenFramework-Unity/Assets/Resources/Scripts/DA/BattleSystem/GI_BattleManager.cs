@@ -70,6 +70,7 @@ using UnityEngine;
         #region----------------( Internal )---------------------------------------------------------------------------//
         private readonly List<BattleActionSelection> selections = new();
         private readonly HashSet<Pawn> guardedPawns = new();
+        private readonly HashSet<BattleActionSelection> paidSP = new();
         #endregion
         #endregion
 
@@ -97,6 +98,7 @@ using UnityEngine;
         {
             partyManager = GameInstance.Get<GI_PartyManager>();
             selections.Clear();
+            paidSP.Clear();
             guardedPawns.Clear();
             if (partyManager.Count == 0) return;
 
@@ -122,6 +124,7 @@ using UnityEngine;
             if (phase != BattlePhase.Action || activeMemberIndex < 0) return;
 
             _selection.member = partyManager.Get(activeMemberIndex);
+            if (_selection.type == BattleActionType.Action && _selection.act != null && !CanAfford(_selection.act, _selection.member)) return;
             selections.Add(_selection);
             OnActionCommitted?.Invoke(activeMemberIndex, _selection);
 
@@ -187,6 +190,46 @@ using UnityEngine;
         {
             return battleScript != null ? battleScript.GetActName(_act, _member) : _act.displayName;
         }
+        
+        public float GetActCost(DA_BattleAct _act, PartyMember _member)
+        {
+            return battleScript != null ? battleScript.GetActCost(_act, _member) : _act.spCost;
+        }
+
+        public float GetReservedSP(PartyMember _member)
+        {
+            var shares = _member.currentStats.shareSpiritPowerWithParty;
+            var total = 0f;
+            foreach (var selection in selections)
+            {
+                if (selection.type != BattleActionType.Action || selection.act == null || paidSP.Contains(selection)) continue;
+                var samePool = shares && selection.member.currentStats.shareSpiritPowerWithParty;
+                if (selection.member == _member || samePool) total += GetActCost(selection.act, selection.member);
+            }
+            return total;
+        }
+
+        public float GetSharedReservedSP()
+        {
+            var total = 0f;
+            foreach (var selection in selections)
+            {
+                if (selection.type != BattleActionType.Action || selection.act == null || paidSP.Contains(selection)) continue;
+                if (selection.member.currentStats.shareSpiritPowerWithParty) total += GetActCost(selection.act, selection.member);
+            }
+            return total;
+        }
+
+        public float GetAvailableSP(PartyMember _member)
+        {
+            var pool = _member.currentStats.shareSpiritPowerWithParty ? partyManager.GetSharedSP() : _member.currentStats.spiritPower;
+            return Mathf.Max(0f, pool - GetReservedSP(_member));
+        }
+
+        public bool CanAfford(DA_BattleAct _act, PartyMember _member)
+        {
+            return GetActCost(_act, _member) <= GetAvailableSP(_member) + 0.001f;
+        }
 
         public string GetActDescription(DA_BattleAct _act, PartyMember _member)
         {
@@ -223,6 +266,7 @@ using UnityEngine;
                 var result = new MicroGameResult();
 
                 var canPerform = CanPerform(selection, actor);
+                if (canPerform && !TryPaySP(selection)) canPerform = false;
                 if (canPerform)
                 {
                     OnExecutionStepStarted?.Invoke(selection);
@@ -257,7 +301,8 @@ using UnityEngine;
                     performed.Add((selection, result));
                 }
                 else Debug.Log($"Skipped {selection.type} for {selection.member.DisplayName}: actor or target is down");
-
+                
+                paidSP.Add(selection);
                 partyManager.NotifyStatsChanged();
                 OnExecutionStepFinished?.Invoke(selection, canPerform);
                 if (canPerform) yield return new WaitForSeconds(stepDelay);
@@ -570,6 +615,20 @@ using UnityEngine;
             var textbox = GameInstance.Get<GI_TextboxManager>();
             var delay = textbox != null ? textbox.normalTextTypeDelay : 0.03f;
             return Time.time + text.Length * delay + narrationHoldTime;
+        }
+        
+        private bool TryPaySP(BattleActionSelection _selection)
+        {
+            if (_selection.type != BattleActionType.Action || _selection.act == null) return true;
+
+            var cost = GetActCost(_selection.act, _selection.member);
+            if (cost <= 0f) return true;
+
+            paidSP.Add(_selection);
+            if (partyManager.TrySpendSP(_selection.member, cost)) return true;
+
+            Debug.Log($"{_selection.member.DisplayName} couldn't afford {_selection.act.displayName}");
+            return false;
         }
         #endregion
         #endregion

@@ -11,39 +11,34 @@ public class HomingProjectile : MonoBehaviour
     [Header("Lifetime")]
     [SerializeField] private float lifetime = 10f;
 
-    private Transform target;
+    private EnemyTurnContext context;
     private Vector2 direction;
 
-    public void Initialize(Transform _target, Vector2 _direction)
+   
+    public void Initialize(EnemyTurnContext _context, Vector2 _direction)
     {
-        target = _target;
+        context = _context;
         direction = _direction.normalized;
-
+ 
         Destroy(gameObject, lifetime);
     }
-
+ 
     private void Update()
     {
-        if (target != null)
+        if (direction == Vector2.zero) return;
+ 
+        if (context != null && context.target != null)
         {
-            Vector2 desiredDirection = (Vector2)target.position -
-                                       (Vector2)transform.position;
-
+            var desiredDirection = context.TargetPoint - (Vector2)transform.position;
             if (desiredDirection.sqrMagnitude > 0.001f)
             {
-                desiredDirection.Normalize();
-
-                float maxRadians = homingStrength * Mathf.Deg2Rad * Time.deltaTime;
-
-                float angle = Vector2.SignedAngle(direction, desiredDirection);
-
-                angle = Mathf.Clamp(angle, -homingStrength * Time.deltaTime,
-                    homingStrength * Time.deltaTime);
-
+                var angle = Vector2.SignedAngle(direction, desiredDirection);
+                var maxTurn = homingStrength * Time.deltaTime;
+                angle = Mathf.Clamp(angle, -maxTurn, maxTurn);
                 direction = Quaternion.Euler(0f, 0f, angle) * direction;
             }
         }
-
+ 
         transform.position += (Vector3)(direction * speed * Time.deltaTime);
     }
 }
