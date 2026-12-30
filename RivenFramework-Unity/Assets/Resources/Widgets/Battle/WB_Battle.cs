@@ -38,6 +38,8 @@ public class WB_Battle : MonoBehaviour
         [SerializeField] private Image partySPBarPreview;
         [SerializeField] private Color spPreviewColorA = new Color(1f, 1f, 1f, 0.9f);
         [SerializeField] private Color spPreviewColorB = new Color(1f, 0.85f, 0.2f, 0.9f);
+        [SerializeField] private Color spGainColorA;
+        [SerializeField] private Color spGainColorB;
         [SerializeField] private GameObject partSPFire;
         [SerializeField] private TMP_Text partySP;
         [SerializeField] private Image partySPBarFade;
@@ -51,6 +53,7 @@ public class WB_Battle : MonoBehaviour
         private GI_BattleManager battleManager;
         private Tween partySPPreviewTween;
         private float hoverCost;
+        private bool partySPPreviewGaining;
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
@@ -185,7 +188,7 @@ public class WB_Battle : MonoBehaviour
         
         private void RefreshAll()
         {
-            PushShelfReservations();
+            PushShelfProjections();
             foreach (var shelf in partyShelves)
                 if (shelf.gameObject.activeSelf) shelf.Refresh();
             RefreshPartySP();
@@ -200,30 +203,38 @@ public class WB_Battle : MonoBehaviour
             partySPBarRoot.gameObject.SetActive(hasPool);
             if (!hasPool) return;
 
-            var reserved = Mathf.Min(current, GetSharedPreview());
-            var remaining = current - reserved;
+            var level = 0f;
+            foreach (var pair in battleManager.ProjectSP(battleManager.GetActiveMember(), hoverCost))
+                if (pair.Key.currentStats.shareSpiritPowerWithParty) level += pair.Value;
+            level = Mathf.Clamp(level, 0f, max);
 
-            partySP.text = ToVerticalText($"SP {Mathf.CeilToInt(remaining)}/{Mathf.CeilToInt(max)}");
-            SetPartySPFill(remaining / max, _instant);
-            partSPFire.gameObject.SetActive(remaining / max > 0.9f);
+            partySP.text = ToVerticalText($"SP {Mathf.CeilToInt(level)}/{Mathf.CeilToInt(max)}");
+            SetPartySPFill(Mathf.Min(current, level) / max, _instant);
+            partSPFire.gameObject.SetActive(level / max > 0.9f);
 
-            if (partySPBarPreview)
+            if (!partySPBarPreview) return;
+
+            var changing = !Mathf.Approximately(level, current);
+            var gaining = level > current;
+            partySPBarPreview.enabled = changing;
+            partySPBarPreview.fillAmount = Mathf.Max(current, level) / max;
+
+            if (!changing)
             {
-                partySPBarPreview.enabled = reserved > 0f;
-                partySPBarPreview.fillAmount = current / max;
-                if (reserved > 0f)
-                {
-                    if (partySPPreviewTween == null || !partySPPreviewTween.IsActive())
-                    {
-                        partySPBarPreview.color = spPreviewColorA;
-                        partySPPreviewTween = partySPBarPreview.DOColor(spPreviewColorB, 0.35f).SetLoops(-1, LoopType.Yoyo).SetLink(partySPBarPreview.gameObject);
-                    }
-                }
-                else
-                {
-                    partySPPreviewTween?.Kill();
-                    partySPPreviewTween = null;
-                }
+                partySPPreviewTween?.Kill();
+                partySPPreviewTween = null;
+                return;
+            }
+
+            if (partySPPreviewTween == null || !partySPPreviewTween.IsActive() || partySPPreviewGaining != gaining)
+            {
+                partySPPreviewTween?.Kill();
+                partySPPreviewGaining = gaining;
+                partySPBarPreview.color = gaining ? spGainColorA : spPreviewColorA;
+                partySPPreviewTween = partySPBarPreview
+                    .DOColor(gaining ? spGainColorB : spPreviewColorB, 0.35f)
+                    .SetLoops(-1, LoopType.Yoyo)
+                    .SetLink(partySPBarPreview.gameObject);
             }
         }
         
@@ -261,7 +272,7 @@ public class WB_Battle : MonoBehaviour
         private void HandleBattleStarted()
         {
             hoverCost = 0f;
-            PushShelfReservations();
+            PushShelfProjections();
             foreach (var shelf in partyShelves)
                 if (shelf.gameObject.activeSelf) shelf.Refresh();
             RefreshPartySP(true);
@@ -389,15 +400,13 @@ public class WB_Battle : MonoBehaviour
                 _onCancel ?? (() => SetActionsNavigating(true)));
         }
         
-        private void PushShelfReservations()
+        private void PushShelfProjections()
         {
-            var active = battleManager.GetActiveMember();
+            var projected = battleManager.ProjectSP(battleManager.GetActiveMember(), hoverCost);
             foreach (var shelf in partyShelves)
             {
                 if (!shelf.gameObject.activeSelf || shelf.member == null) continue;
-                var ownPool = !shelf.member.currentStats.shareSpiritPowerWithParty;
-                var reserved = ownPool ? battleManager.GetReservedSP(shelf.member) + (shelf.member == active ? hoverCost : 0f) : 0f;
-                shelf.SetSPReserved(reserved);
+                if (projected.TryGetValue(shelf.member, out var amount)) shelf.SetSPProjected(amount);
             }
         }
 

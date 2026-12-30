@@ -24,6 +24,8 @@ using UnityEngine;
         [SerializeField] private float unarmedAttackPower = 1f;
         [SerializeField] private float spGainOnAttack = 10f;
         [SerializeField] private float spGainOnDefend = 10f;
+        [SerializeField] private bool countAttackSPGain = false;
+        
         [SerializeField] private bool loopBackToActionPhase = true;
         [SerializeField] private float narrationHoldTime = 1.2f;
         
@@ -220,10 +222,36 @@ using UnityEngine;
             return total;
         }
 
+        public float GetSPGain(BattleActionSelection _selection)
+        {
+            var gain = _selection.type == BattleActionType.Defend ? spGainOnDefend
+                : _selection.type == BattleActionType.Attack && countAttackSPGain ? spGainOnAttack
+                : 0f;
+            if (gain <= 0f) return 0f;
+
+            var member = _selection.member;
+            return Mathf.Clamp(member.MaxStats.spiritPower - member.currentStats.spiritPower, 0f, gain);
+        }
+
+        public float GetSharedPromisedSP()
+        {
+            var total = 0f;
+            foreach (var selection in selections)
+                if (!paidSP.Contains(selection) && selection.member.currentStats.shareSpiritPowerWithParty)
+                    total += GetSPGain(selection);
+            return total;
+        }
+        
         public float GetAvailableSP(PartyMember _member)
         {
-            var pool = _member.currentStats.shareSpiritPowerWithParty ? partyManager.GetSharedSP() : _member.currentStats.spiritPower;
-            return Mathf.Max(0f, pool - GetReservedSP(_member));
+            var projected = ProjectSP();
+            if (!_member.currentStats.shareSpiritPowerWithParty)
+                return projected.TryGetValue(_member, out var own) ? own : 0f;
+
+            var pool = 0f;
+            foreach (var pair in projected)
+                if (pair.Key.currentStats.shareSpiritPowerWithParty) pool += pair.Value;
+            return pool;
         }
 
         public bool CanAfford(DA_BattleAct _act, PartyMember _member)
@@ -280,6 +308,7 @@ using UnityEngine;
 
                     yield return StartCoroutine(PlayMicroGame(selection, actor, result, () =>
                     {
+                        paidSP.Add(selection);
                         ResolveAction(selection, actor, result);
                         partyManager.NotifyStatsChanged();
                     }));
@@ -629,6 +658,61 @@ using UnityEngine;
 
             Debug.Log($"{_selection.member.DisplayName} couldn't afford {_selection.act.displayName}");
             return false;
+        }
+        
+        public Dictionary<PartyMember, float> ProjectSP(PartyMember _extraCaster = null, float _extraCost = 0f)
+        {
+            var party = GameInstance.Get<GI_PartyManager>();
+            var projected = new Dictionary<PartyMember, float>();
+            foreach (var member in party.currentParty) projected[member] = member.currentStats.spiritPower;
+
+            foreach (var selection in selections)
+            {
+                if (paidSP.Contains(selection)) continue;
+
+                if (selection.type == BattleActionType.Action && selection.act != null)
+                    ProjectSpend(party, projected, selection.member, GetActCost(selection.act, selection.member));
+
+                var gain = SPGainOf(selection);
+                if (gain > 0f && projected.ContainsKey(selection.member))
+                    projected[selection.member] = Mathf.Min(projected[selection.member] + gain, selection.member.MaxStats.spiritPower);
+            }
+
+            if (_extraCaster != null && _extraCost > 0f) ProjectSpend(party, projected, _extraCaster, _extraCost);
+            return projected;
+        }
+
+        private float SPGainOf(BattleActionSelection _selection)
+        {
+            if (_selection.type == BattleActionType.Defend) return spGainOnDefend;
+            if (_selection.type == BattleActionType.Attack && countAttackSPGain) return spGainOnAttack;
+            return 0f;
+        }
+
+        private static void ProjectSpend(GI_PartyManager _party, Dictionary<PartyMember, float> _projected, PartyMember _caster, float _cost)
+        {
+            if (_cost <= 0f || !_projected.ContainsKey(_caster)) return;
+
+            if (!_caster.currentStats.shareSpiritPowerWithParty)
+            {
+                _projected[_caster] = Mathf.Max(0f, _projected[_caster] - _cost);
+                return;
+            }
+
+            var remaining = _cost - DrainProjected(_projected, _caster, _cost);
+            foreach (var member in _party.currentParty)
+            {
+                if (remaining <= 0f) break;
+                if (member == _caster || !member.currentStats.shareSpiritPowerWithParty) continue;
+                remaining -= DrainProjected(_projected, member, remaining);
+            }
+        }
+
+        private static float DrainProjected(Dictionary<PartyMember, float> _projected, PartyMember _member, float _amount)
+        {
+            var taken = Mathf.Min(_projected[_member], _amount);
+            _projected[_member] -= taken;
+            return taken;
         }
         #endregion
         #endregion

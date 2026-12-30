@@ -19,6 +19,8 @@ using UnityEngine;
         #region====================================( Variables )======================================================//
         #region----------------( Inspector )--------------------------------------------------------------------------//
         [SerializeField] private Color unaffordableColor = new Color(1f, 1f, 1f, 0.2f);
+        [SerializeField] private Color unaffordableSelectedColor = new Color(1f, 0.35f, 0.35f, 1f);
+        [SerializeField] private string unaffordableIndicator = "X";
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
@@ -85,9 +87,13 @@ using UnityEngine;
  
                 var row = Instantiate(rowPrefab, rowContainer);
                 row.SetText(_getName(index));
-                row.disableInteraction = !enabled;
-                if (!enabled) row.disabledColor = unaffordableColor;
-                row.OnInteracted.AddListener(() => _onChosen(chosenIndex));
+                if (!enabled)
+                {
+                    row.selectedIndicator = unaffordableIndicator;
+                    row.selectedColor = unaffordableSelectedColor;
+                    row.unselectedColor = unaffordableColor;
+                }
+                row.OnInteracted.AddListener(() => { if (enabled) _onChosen(chosenIndex); });
                 row.OnSelected.AddListener(() =>
                 {
                     if (descriptionText) descriptionText.text = description;

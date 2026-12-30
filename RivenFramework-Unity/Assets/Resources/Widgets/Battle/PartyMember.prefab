@@ -613,8 +613,10 @@ MonoBehaviour:
   hpbar: {fileID: 9077891611117782749}
   spbar: {fileID: 4563003929694075108}
   spbarPreview: {fileID: 8483350400346066352}
-  spPreviewColorA: {r: 1, g: 1, b: 1, a: 0.9}
-  spPreviewColorB: {r: 1, g: 0.21568628, b: 1, a: 0.9019608}
+  spPreviewColorA: {r: 0.98039216, g: 0.41960785, b: 0.98039216, a: 0.9019608}
+  spPreviewColorB: {r: 0.44705883, g: 0.043137256, b: 0.5176471, a: 0.9019608}
+  spGainColorA: {r: 1, g: 1, b: 1, a: 0.9019608}
+  spGainColorB: {r: 0.9811321, g: 0.42114633, b: 0.9811321, a: 0.9019608}
   spfire: {fileID: 7099211098989616662}
   action: {fileID: 2496052742544005545}
   border: {fileID: 2153694742805893386}
@@ -1398,7 +1400,7 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7413807484377223260, guid: 900266b7698829b43b1e750d41fb5fd4,
         type: 3}
-      insertIndex: -1
+      insertIndex: 1
       addedObject: {fileID: 7499260719054694489}
     - targetCorrespondingSourceObject: {fileID: 7413807484377223260, guid: 900266b7698829b43b1e750d41fb5fd4,
         type: 3}

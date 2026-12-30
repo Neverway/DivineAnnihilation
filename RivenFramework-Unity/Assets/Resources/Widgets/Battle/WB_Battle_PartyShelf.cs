@@ -38,6 +38,10 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         public Image spbarPreview;
         [SerializeField] private Color spPreviewColorA = new Color(1f, 1f, 1f, 0.9f);
         [SerializeField] private Color spPreviewColorB = new Color(1f, 0.85f, 0.2f, 0.9f);
+        [SerializeField] private Color spGainColorA;
+        [SerializeField] private Color spGainColorB;
+        private float spProjected = -1f;
+        private bool spPreviewGaining;
         public Image spfire;
         public Image action;
 
@@ -62,7 +66,6 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         private Color defaultBackgroundColor;
         private bool downed;
         private ShelfFocus focus = ShelfFocus.Neutral;
-        private float spReserved;
         private Tween spPreviewTween;
         #endregion
 
@@ -88,43 +91,46 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         public void Refresh()
         {
             SetDowned(member.currentStats.health <= 0f);
-            
+
             hp.text = $"HP {Mathf.Round(member.currentStats.health)}/{member.MaxStats.health}";
             hpbar.fillAmount = member.currentStats.health / member.MaxStats.health;
 
             var usesSP = member.MaxStats.spiritPower > 0;
             sp.gameObject.SetActive(usesSP);
             spbar.gameObject.SetActive(usesSP);
-            spfire.gameObject.SetActive((member.currentStats.spiritPower / member.MaxStats.spiritPower) > 0.9f);
-            
             if (!usesSP) return;
 
             var max = member.MaxStats.spiritPower;
             var current = member.currentStats.spiritPower;
-            var reserved = Mathf.Min(current, spReserved);
-            var remaining = current - reserved;
+            var level = spProjected >= 0f ? Mathf.Clamp(spProjected, 0f, max) : current;
 
-            sp.text = $"SP {Mathf.Round(remaining)}/{max}";
-            spbar.fillAmount = remaining / max;
-            spfire.gameObject.SetActive(remaining / max > 0.9f);
+            sp.text = $"SP {Mathf.Round(level)}/{max}";
+            spbar.fillAmount = Mathf.Min(current, level) / max;
+            spfire.gameObject.SetActive(level / max > 0.9f);
 
-            if (spbarPreview)
+            if (!spbarPreview) return;
+
+            var changing = !Mathf.Approximately(level, current);
+            var gaining = level > current;
+            spbarPreview.enabled = changing;
+            spbarPreview.fillAmount = Mathf.Max(current, level) / max;
+
+            if (!changing)
             {
-                spbarPreview.enabled = reserved > 0f;
-                spbarPreview.fillAmount = current / max;
-                if (reserved > 0f)
-                {
-                    if (spPreviewTween == null || !spPreviewTween.IsActive())
-                    {
-                        spbarPreview.color = spPreviewColorA;
-                        spPreviewTween = spbarPreview.DOColor(spPreviewColorB, 0.35f).SetLoops(-1, LoopType.Yoyo).SetLink(spbarPreview.gameObject);
-                    }
-                }
-                else
-                {
-                    spPreviewTween?.Kill();
-                    spPreviewTween = null;
-                }
+                spPreviewTween?.Kill();
+                spPreviewTween = null;
+                return;
+            }
+
+            if (spPreviewTween == null || !spPreviewTween.IsActive() || spPreviewGaining != gaining)
+            {
+                spPreviewTween?.Kill();
+                spPreviewGaining = gaining;
+                spbarPreview.color = gaining ? spGainColorA : spPreviewColorA;
+                spPreviewTween = spbarPreview
+                    .DOColor(gaining ? spGainColorB : spPreviewColorB, 0.35f)
+                    .SetLoops(-1, LoopType.Yoyo)
+                    .SetLink(spbarPreview.gameObject);
             }
         }
 
@@ -170,9 +176,9 @@ public class WB_Battle_PartyShelf : MonoBehaviour
             ApplyFocus();
         }
         
-        public void SetSPReserved(float _amount)
+        public void SetSPProjected(float _amount)
         {
-            spReserved = _amount;
+            spProjected = _amount;
         }
         #endregion
 
