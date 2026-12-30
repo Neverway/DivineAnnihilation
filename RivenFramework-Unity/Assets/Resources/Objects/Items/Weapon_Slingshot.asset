@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Weapon_Slingshot
   m_EditorClassIdentifier: 
   id: Weapon_Slingshot
-  displayName: 
+  displayName: Slingshot
   description: 
   icon: {fileID: 21300000, guid: ad1d4f6bc331d2e5394af2bc7d3f4752, type: 3}
   stackSize: 1
   canDiscard: 1
+  microGamePrefab: {fileID: 9062994510645302462, guid: 4243e41fd660d64b1802df6031ba8ee1,
+    type: 3}
   attackPower: 10

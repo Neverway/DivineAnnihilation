@@ -92,6 +92,33 @@ using UnityEngine;
             if (_act == pleadAct && state.Has("pleadRefused")) return "Plead again";
             return base.GetActName(_act, _member);
         }
+        
+        protected override void DefineSequence(BattleSequence _sequence)
+        {
+            // Fight route
+            _sequence.Node("hits", "Land hits")
+                .InLane("Fight")
+                .Via("Attack (not a miss)")
+                .Counts("hits", hitsToOpenUp)
+                .Note("Landing enough hits makes Purple Cat willing to talk");
+            _sequence.Ending("won", "Purple Cat defeated", BattleOutcome.Won)
+                .InLane("Fight");
+
+            // Talk route
+            _sequence.Node("refused", "Plead too early")
+                .InLane("Talk")
+                .Via(pleadAct)
+                .Flag("pleadRefused")
+                .Note("Plead disappears until they're ready to listen, then comes back as Plead again");
+            _sequence.Node("plead", "Plead")
+                .InLane("Talk")
+                .Needs("hits")
+                .Via(pleadAct)
+                .Counts("mercy", pleasToEnd);
+            _sequence.Ending("resolved", "Peaceful ending", BattleOutcome.Resolved)
+                .InLane("Talk")
+                .Needs("plead");
+        }
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//

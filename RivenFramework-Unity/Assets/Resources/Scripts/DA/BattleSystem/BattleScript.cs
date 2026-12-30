@@ -41,6 +41,8 @@ using UnityEngine;
         private readonly HashSet<DA_BattleAct> hiddenActs = new();
         private readonly Dictionary<DA_BattleAct, (string name, string description)> reworded = new();
         private bool fightActsReady;
+        
+        private BattleSequence sequenceCache;
         #endregion
         #endregion
 
@@ -97,6 +99,11 @@ using UnityEngine;
         protected virtual bool IsActAllowed(DA_BattleAct _act, PartyMember _member)
         {
             return true;
+        }
+        
+        
+        protected virtual void DefineSequence(BattleSequence _sequence)
+        {
         }
         #endregion
 
@@ -165,6 +172,32 @@ using UnityEngine;
         public virtual string GetActDescription(DA_BattleAct _act, PartyMember _member)
         {
             return reworded.TryGetValue(_act, out var wording) && wording.description != null ? wording.description : _act.description;
+        }
+        
+        
+        public BattleSequence sequence
+        {
+            get
+            {
+                if (sequenceCache == null) RebuildSequence();
+                return sequenceCache;
+            }
+        }
+
+        public BattleSequence RebuildSequence()
+        {
+            var rebuilt = new BattleSequence(state);
+            if (sequenceCache != null) rebuilt.outcome = sequenceCache.outcome;
+            sequenceCache = rebuilt;
+
+            try { DefineSequence(rebuilt); }
+            catch (System.Exception exception) { rebuilt.ReportProblem("DefineSequence threw: " + exception.Message); }
+            return rebuilt;
+        }
+
+        public void SetOutcome(BattleOutcome _outcome)
+        {
+            sequence.outcome = _outcome;
         }
         #endregion
 
@@ -251,6 +284,8 @@ using UnityEngine;
             values[_key] = value;
             return value;
         }
+        
+        public IEnumerable<KeyValuePair<string, int>> All => values;
     }
 
     public enum BattleOutcome

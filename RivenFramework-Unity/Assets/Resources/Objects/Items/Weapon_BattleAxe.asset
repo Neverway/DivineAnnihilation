@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Weapon_BattleAxe
   m_EditorClassIdentifier: 
   id: Weapon_BattleAxe
-  displayName: 
+  displayName: Battle Axe
   description: 
   icon: {fileID: 21300000, guid: b87280bbb5bd79a20ace85a21a02cc75, type: 3}
   stackSize: 1
   canDiscard: 1
+  microGamePrefab: {fileID: 9062994510645302462, guid: 0f6e362859bbc3b76b92dbbf51359ee6,
+    type: 3}
   attackPower: 10

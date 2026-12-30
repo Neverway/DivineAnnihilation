@@ -542,7 +542,11 @@ using UnityEngine;
 
         private IEnumerator FinishBattle(BattleOutcome _outcome)
         {
-            if (battleScript != null) yield return StartCoroutine(battleScript.OnBattleEnd(_outcome));
+            if (battleScript != null)
+            {
+                battleScript.SetOutcome(_outcome);
+                yield return StartCoroutine(battleScript.OnBattleEnd(_outcome));
+            }
 
             if (_outcome == BattleOutcome.Won) OnAllEnemiesDefeated?.Invoke();
             if (_outcome == BattleOutcome.Lost) OnPartyDefeated?.Invoke();

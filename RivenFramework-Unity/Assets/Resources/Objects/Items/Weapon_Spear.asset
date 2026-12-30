@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Weapon_Spear
   m_EditorClassIdentifier: 
   id: Weapon_Spear
-  displayName: 
+  displayName: Spear
   description: 
   icon: {fileID: 21300000, guid: 53b62f19ec72ea04a939b7dd151a303b, type: 3}
   stackSize: 1
   canDiscard: 1
+  microGamePrefab: {fileID: 9062994510645302462, guid: d96241e2e43d30eecbbf35f61f47c0bb,
+    type: 3}
   attackPower: 10

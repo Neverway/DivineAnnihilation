@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Weapon_Crossbow
   m_EditorClassIdentifier: 
   id: Weapon_Crossbow
-  displayName: 
+  displayName: Crossbow
   description: 
   icon: {fileID: 21300000, guid: ffa3ff8cddd0f5011832b8cca1b2de78, type: 3}
   stackSize: 1
   canDiscard: 1
+  microGamePrefab: {fileID: 9062994510645302462, guid: 4243e41fd660d64b1802df6031ba8ee1,
+    type: 3}
   attackPower: 10
