@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
     public class WB_Battle_ItemList : MonoBehaviour
@@ -20,6 +21,7 @@ using UnityEngine;
         #region----------------( Inspector )--------------------------------------------------------------------------//
         [SerializeField] private Color unaffordableColor = new Color(1f, 1f, 1f, 0.2f);
         [SerializeField] private Color unaffordableSelectedColor = new Color(1f, 0.35f, 0.35f, 1f);
+        [SerializeField] private static Color hpScorchingColor = new Color(0.8f, 0.1f, 0.2f, 1f);
         [SerializeField] private string unaffordableIndicator = "X";
         #endregion
 
@@ -115,7 +117,7 @@ using UnityEngine;
         {
             if (_entry.spCost <= 0f) return _entry.name;
             var text = $"{_entry.name}  {_entry.spCost:0} SP";
-            if (_entry.scorchHP > 0f && _entry.affordable) text += $"  <color=#ff6a3d>-{_entry.scorchHP:0.##} HP</color>";
+            if (_entry.scorchHP > 0f && _entry.affordable) text += $"  <color=#{hpScorchingColor.ToHexString()}>-{_entry.scorchHP:0} HP</color>";
             return text;
         }
         #endregion

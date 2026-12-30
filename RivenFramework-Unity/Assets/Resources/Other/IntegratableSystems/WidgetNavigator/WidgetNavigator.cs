@@ -36,6 +36,7 @@ public class WidgetNavigator : MonoBehaviour
 
     [SerializeField] private bool resetSelectedOnInactive;
     
+    [SerializeField] private float initialInputDelayDuration = 0.2f;
     [Tooltip("How far a direction has to be pushed to register an input")]
     [SerializeField] private float inputThreshold = 0.5f;
     [Tooltip("How long an input can be held before it repeats")]
@@ -236,7 +237,7 @@ public class WidgetNavigator : MonoBehaviour
     private IEnumerator StartInitialInputDelay()
     {
         initialInputDelay = true;
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(initialInputDelayDuration);
         initialInputDelay = false;
     }
 

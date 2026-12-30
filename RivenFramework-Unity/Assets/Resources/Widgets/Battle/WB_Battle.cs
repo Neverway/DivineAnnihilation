@@ -403,11 +403,15 @@ public class WB_Battle : MonoBehaviour
         
         private void PushShelfProjections()
         {
-            var projected = battleManager.ProjectSP(battleManager.GetActiveMember(), hoverCost);
+            var active = battleManager.GetActiveMember();
+            var projected = battleManager.ProjectSP(active, hoverCost);
+            var burn = battleManager.ProjectBurn(active, hoverCost);
+
             foreach (var shelf in partyShelves)
             {
                 if (!shelf.gameObject.activeSelf || shelf.member == null) continue;
                 if (projected.TryGetValue(shelf.member, out var amount)) shelf.SetSPProjected(amount);
+                shelf.SetBurnPreview(burn.TryGetValue(shelf.member, out var hp) ? hp : 0f, battleManager.ScorchColor);
             }
         }
 

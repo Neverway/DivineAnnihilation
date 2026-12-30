@@ -46,7 +46,8 @@ using UnityEngine;
         [Tooltip("HP burnt for each missing point of SP")]
         [SerializeField] private float hpPerSP = 1f;
         [Tooltip("The min health a member can be brought down to by scorching")]
-        [SerializeField] private float minHealthAfterScorch = 1f;
+        [SerializeField] private float minHealthAfterScorch = 1f;        
+        [SerializeField] private Color scorchColor = new Color(0.72f, 0.2f, 1f);
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
@@ -75,6 +76,7 @@ using UnityEngine;
         public string FlavourText { get; private set; } = "";
         public event Action<string> OnFlavourTextChanged;
         public event Action<BattleOutcome> OnBattleEnded;
+        public Color ScorchColor => scorchColor;
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
@@ -704,24 +706,48 @@ using UnityEngine;
         
         public Dictionary<PartyMember, float> ProjectSP(PartyMember _extraCaster = null, float _extraCost = 0f)
         {
+            Replay(_extraCaster, _extraCost, out var projected, out _);
+            return projected;
+        }
+        
+        public Dictionary<PartyMember, float> ProjectBurn(PartyMember _extraCaster = null, float _extraCost = 0f)
+        {
+            Replay(_extraCaster, _extraCost, out _, out var burn);
+            return burn;
+        }
+        
+        
+        private void Replay(PartyMember _extraCaster, float _extraCost, out Dictionary<PartyMember, float> _projected, out Dictionary<PartyMember, float> _burn)
+        {
             var party = GameInstance.Get<GI_PartyManager>();
-            var projected = new Dictionary<PartyMember, float>();
-            foreach (var member in party.currentParty) projected[member] = member.currentStats.spiritPower;
+            _projected = new Dictionary<PartyMember, float>();
+            _burn = new Dictionary<PartyMember, float>();
+            foreach (var member in party.currentParty)
+            {
+                _projected[member] = member.currentStats.spiritPower;
+                _burn[member] = 0f;
+            }
 
             foreach (var selection in selections)
             {
                 if (paidSP.Contains(selection)) continue;
 
                 if (selection.type == BattleActionType.Action && selection.act != null)
-                    ProjectSpend(party, projected, selection.member, GetActCost(selection.act, selection.member));
+                    AddBurn(_burn, selection.member, ProjectSpend(party, _projected, selection.member, GetActCost(selection.act, selection.member)));
 
                 var gain = SPGainOf(selection);
-                if (gain > 0f && projected.ContainsKey(selection.member))
-                    projected[selection.member] = Mathf.Min(projected[selection.member] + gain, selection.member.MaxStats.spiritPower);
+                if (gain > 0f && _projected.ContainsKey(selection.member))
+                    _projected[selection.member] = Mathf.Min(_projected[selection.member] + gain, selection.member.MaxStats.spiritPower);
             }
 
-            if (_extraCaster != null && _extraCost > 0f) ProjectSpend(party, projected, _extraCaster, _extraCost);
-            return projected;
+            if (_extraCaster != null && _extraCost > 0f)
+                AddBurn(_burn, _extraCaster, ProjectSpend(party, _projected, _extraCaster, _extraCost));
+        }
+        
+        private void AddBurn(Dictionary<PartyMember, float> _burn, PartyMember _member, float _shortfall)
+        {
+            if (!UsesScorching || _shortfall <= 0.001f || !_burn.ContainsKey(_member)) return;
+            _burn[_member] += _shortfall * hpPerSP;
         }
 
         private float SPGainOf(BattleActionSelection _selection)
@@ -731,23 +757,25 @@ using UnityEngine;
             return 0f;
         }
 
-        private static void ProjectSpend(GI_PartyManager _party, Dictionary<PartyMember, float> _projected, PartyMember _caster, float _cost)
+        private static float ProjectSpend(GI_PartyManager _party, Dictionary<PartyMember, float> _projected, PartyMember _caster, float _cost)
         {
-            if (_cost <= 0f || !_projected.ContainsKey(_caster)) return;
+            if (_cost <= 0f || !_projected.ContainsKey(_caster)) return 0f;
 
             if (!_caster.currentStats.shareSpiritPowerWithParty)
             {
-                _projected[_caster] = Mathf.Max(0f, _projected[_caster] - _cost);
-                return;
+                var taken = Mathf.Min(_projected[_caster], _cost);
+                _projected[_caster] -= taken;
+                return _cost - taken;
             }
 
-            var remaining = _cost - DrainProjected(_projected, _caster, _cost);
+            var remaining = _cost - DrainProjected(_projected, _caster, _cost); // caster pays first
             foreach (var member in _party.currentParty)
             {
                 if (remaining <= 0f) break;
                 if (member == _caster || !member.currentStats.shareSpiritPowerWithParty) continue;
                 remaining -= DrainProjected(_projected, member, remaining);
             }
+            return Mathf.Max(0f, remaining);
         }
 
         private static float DrainProjected(Dictionary<PartyMember, float> _projected, PartyMember _member, float _amount)

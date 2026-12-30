@@ -73,6 +73,23 @@ using UnityEngine;
                 entry.dead = entry.pawn.isDead;
             }
         }
+        
+        private void OnEnable()
+        {
+            BattleCombat.OnScorched += HandleScorched;
+        }
+
+        private void OnDisable()
+        {
+            BattleCombat.OnScorched -= HandleScorched;
+        }
+
+        private void HandleScorched(Pawn _pawn, float _amount)
+        {
+            var manager = GameInstance.Get<GI_BattleManager>();
+            var color = manager != null ? manager.ScorchColor : new Color(0.72f, 0.2f, 1f);
+            damageTints[_pawn] = (color, Time.time + damageTintLifetime);
+        }
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//

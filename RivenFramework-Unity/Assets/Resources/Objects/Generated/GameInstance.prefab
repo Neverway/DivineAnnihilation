@@ -1063,6 +1063,7 @@ MonoBehaviour:
   unarmedAttackPower: 1
   spGainOnAttack: 10
   spGainOnDefend: 10
+  countAttackSPGain: 0
   loopBackToActionPhase: 1
   narrationHoldTime: 2
   defaultAttackMicroGame: {fileID: 9062994510645302462, guid: e2efc341c48c7044ea157e01c88894ff,
@@ -1070,3 +1071,7 @@ MonoBehaviour:
   microGameTimeout: 20
   placeholderEnemyTurnDuration: 8
   enemyTurnTimeout: 60
+  scorchingEnabled: 1
+  hpPerSP: 1
+  minHealthAfterScorch: 1
+  scorchColor: {r: 0.72, g: 0.2, b: 1, a: 1}

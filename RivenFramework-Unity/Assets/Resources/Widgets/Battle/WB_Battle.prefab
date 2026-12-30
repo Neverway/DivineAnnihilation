@@ -496,6 +496,7 @@ MonoBehaviour:
   enableWrapping: 1
   hideIndicatorOnInactive: 0
   resetSelectedOnInactive: 0
+  initialInputDelayDuration: 0.01
   inputThreshold: 0.5
   repeatDelay: 0.4
   repeatInterval: 0.12
@@ -1033,6 +1034,7 @@ MonoBehaviour:
   enableWrapping: 0
   hideIndicatorOnInactive: 0
   resetSelectedOnInactive: 0
+  initialInputDelayDuration: 0.01
   inputThreshold: 0.5
   repeatDelay: 0.4
   repeatInterval: 0.12

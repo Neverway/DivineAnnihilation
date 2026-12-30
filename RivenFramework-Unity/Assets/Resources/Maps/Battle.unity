@@ -2901,6 +2901,11 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5612344658487679200, guid: 4aaa5c606ca25fd3f820848ce5c6fd24,
+        type: 3}
+      propertyPath: enableWrapping
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5937466785349225224, guid: 4aaa5c606ca25fd3f820848ce5c6fd24,
         type: 3}
       propertyPath: m_AnchorMax.y

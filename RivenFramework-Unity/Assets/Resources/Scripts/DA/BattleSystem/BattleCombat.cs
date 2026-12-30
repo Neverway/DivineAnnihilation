@@ -9,6 +9,7 @@
 //
 //====================================================================================================================//
 
+using System;
 using RivenFramework;
 using UnityEngine;
 
@@ -73,6 +74,7 @@ using UnityEngine;
             if (_target.currentStats is not TDPawnStats stats) return false;
             if (stats.health - _amount < _minHealthLeft) return false;
 
+            OnScorched?.Invoke(_target, _amount);
             Damage(_target, _amount);
             stats.scorchedHealth = Mathf.Min(stats.scorchedHealth + _amount, _target.defaultStats.health);
             return true;
@@ -89,6 +91,8 @@ using UnityEngine;
             stats.scorchedHealth -= purified;
             if (_alsoHeal) Heal(_target, purified, false);
         }
+        
+        public static event Action<Pawn, float> OnScorched;
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//

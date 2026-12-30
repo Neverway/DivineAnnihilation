@@ -25,6 +25,14 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         [SerializeField] private float focusDuration = 0.15f;
         [SerializeField] private float downedLowerHeight = 20f;
         [SerializeField] private Color downedColor = new Color(0.35f, 0.05f, 0.05f);
+        
+        [Header("Scorch")]
+        public Image hpbarPreview;
+        private float burnPreview;
+        private Color scorchColor = new Color(0.72f, 0.2f, 1f);
+        private Material scorchMaterial;
+        private Tween burnPreviewTween;
+        private readonly Vector3[] scorchCorners = new Vector3[4];
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
@@ -93,9 +101,7 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         {
             SetDowned(member.currentStats.health <= 0f);
 
-            hp.text = $"HP {Mathf.Round(member.currentStats.health)}/{member.MaxStats.health}";
-            hpbar.fillAmount = member.currentStats.health / member.MaxStats.health;
-            if (hpbarScorch) hpbarScorch.fillAmount = member.currentStats.scorchedHealth / member.MaxStats.health;
+            RefreshHealth();
 
             var usesSP = member.MaxStats.spiritPower > 0;
             sp.gameObject.SetActive(usesSP);
@@ -222,6 +228,87 @@ public class WB_Battle_PartyShelf : MonoBehaviour
             canvasGroup.DOKill();
             rect.DOAnchorPosY(targetY, focusDuration).SetEase(Ease.OutCubic).SetLink(gameObject);
             canvasGroup.DOFade(targetAlpha, focusDuration).SetLink(gameObject);
+        }
+        
+        public void SetBurnPreview(float _hp, Color _color)
+        {
+            burnPreview = _hp;
+            scorchColor = _color;
+        }
+
+        private void RefreshHealth()
+        {
+            var max = member.MaxStats.health;
+            var health = member.currentStats.health;
+            var scorched = member.currentStats.scorchedHealth;
+            var burn = Mathf.Clamp(burnPreview, 0f, health);
+
+            hp.text = $"HP {Mathf.Round(health)}/{max}";
+
+            hpbar.fillAmount = (health - burn) / max;
+            if (hpbarScorch)
+            {
+                hpbarScorch.fillAmount = (scorched + burn) / max;
+                ApplyScorchLook((scorched + burn) / max);
+            }
+
+            if (!hpbarPreview) return;
+            hpbarPreview.enabled = burn > 0f;
+            hpbarPreview.fillAmount = health / max;
+
+            if (burn <= 0f)
+            {
+                burnPreviewTween?.Kill();
+                burnPreviewTween = null;
+                return;
+            }
+
+            if (burnPreviewTween == null || !burnPreviewTween.IsActive())
+            {
+                hpbarPreview.color = Color.Lerp(scorchColor, Color.white, 0.5f);
+                burnPreviewTween = hpbarPreview.DOColor(scorchColor, 0.35f).SetLoops(-1, LoopType.Yoyo).SetLink(hpbarPreview.gameObject);
+            }
+        }
+
+        private void ApplyScorchLook(float _fill)
+        {
+            if (scorchMaterial == null)
+            {
+                if (!hpbarScorch.material.HasProperty("_Fill")) return;
+                scorchMaterial = new Material(hpbarScorch.material);
+                hpbarScorch.material = scorchMaterial;
+            }
+
+            scorchMaterial.SetFloat("_Fill", _fill);
+            scorchMaterial.SetFloat("_Vertical", hpbarScorch.fillMethod == Image.FillMethod.Vertical ? 1f : 0f);
+            scorchMaterial.SetFloat("_FromEnd", hpbarScorch.fillOrigin == 1 ? 1f : 0f);
+
+            scorchMaterial.SetColor("_Base", Color.Lerp(Color.black, scorchColor, 0.12f));
+            scorchMaterial.SetColor("_Outer", Color.Lerp(Color.black, scorchColor, 0.35f));
+            scorchMaterial.SetColor("_Middle", scorchColor);
+            scorchMaterial.SetColor("_Inner", Color.Lerp(scorchColor, Color.white, 0.75f));
+            UpdateScorchRect();
+        }
+
+        private void UpdateScorchRect()
+        {
+            if (scorchMaterial == null || hpbarScorch == null || hpbarScorch.canvas == null) return;
+
+            var root = hpbarScorch.canvas.rootCanvas.transform;
+            hpbarScorch.rectTransform.GetWorldCorners(scorchCorners);
+            var min = root.InverseTransformPoint(scorchCorners[0]);
+            var max = root.InverseTransformPoint(scorchCorners[2]);
+            scorchMaterial.SetVector("_Rect", new Vector4(min.x, min.y, max.x - min.x, max.y - min.y));
+        }
+
+        private void LateUpdate()
+        {
+            UpdateScorchRect();
+        }
+
+        private void OnDestroy()
+        {
+            if (scorchMaterial != null) Destroy(scorchMaterial);
         }
         #endregion
 
