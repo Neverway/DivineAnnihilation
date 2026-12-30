@@ -57,7 +57,7 @@ using UnityEngine;
  
             OpenRows(
                 entries.Count,
-                index => entries[index].spCost > 0f ? $"{entries[index].name}  {entries[index].spCost:0.##} SP" : entries[index].name,
+                index => FormatActRow(entries[index]),
                 index => entries[index].description,
                 index => entries[index].affordable,
                 _onChosen, _onBack, _onHover);
@@ -110,6 +110,14 @@ using UnityEngine;
             navigator.ResetSelectedIndex();
             navigator.SetIsNavigating(true);
         }
+        
+        private static string FormatActRow(ActListEntry _entry)
+        {
+            if (_entry.spCost <= 0f) return _entry.name;
+            var text = $"{_entry.name}  {_entry.spCost:0} SP";
+            if (_entry.scorchHP > 0f && _entry.affordable) text += $"  <color=#ff6a3d>-{_entry.scorchHP:0.##} HP</color>";
+            return text;
+        }
         #endregion
         #endregion
     }
@@ -119,5 +127,6 @@ using UnityEngine;
         public string name;
         public string description;
         public float spCost;
+        public float scorchHP;
         public bool affordable;
     }

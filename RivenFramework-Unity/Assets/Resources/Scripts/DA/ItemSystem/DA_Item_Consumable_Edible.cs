@@ -18,6 +18,7 @@ using UnityEngine;
         #region====================================( Variables )======================================================//
         #region----------------( Inspector )--------------------------------------------------------------------------//
         public float healAmount;
+        public float purifyAmount;
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
@@ -37,6 +38,7 @@ using UnityEngine;
         #region----------------( External )---------------------------------------------------------------------------//
         public override void Use(Pawn _user, Pawn _target)
         {
+            BattleCombat.Purify(_target, purifyAmount);
             BattleCombat.Heal(_target, healAmount);
         }
 

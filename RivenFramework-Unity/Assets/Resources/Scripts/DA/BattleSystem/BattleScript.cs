@@ -173,6 +173,8 @@ using UnityEngine;
         {
             return _act.spCost;
         }
+        
+        public virtual bool? ScorchingOverride => null;
 
         public virtual string GetActDescription(DA_BattleAct _act, PartyMember _member)
         {

@@ -141,6 +141,7 @@ public class WB_Battle : MonoBehaviour
                     name = battleManager.GetActName(_act, member),
                     description = battleManager.FormatActText(battleManager.GetActDescription(_act, member), member, null),
                     spCost = battleManager.GetActCost(_act, member),
+                    scorchHP = battleManager.GetScorchCost(_act, member),
                     affordable = battleManager.CanAfford(_act, member)
                 },
                 _index =>

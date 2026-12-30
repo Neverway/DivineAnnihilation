@@ -48,6 +48,10 @@ using UnityEngine;
         public static void Heal(Pawn _target, float _amount, bool _canRevive = true)
         {
             if (_target == null || _amount <= 0f) return;
+            
+            var room = Mathf.Max(0f, _target.defaultStats.health - GetScorched(_target) - _target.currentStats.health);
+            _amount = Mathf.Min(_amount, room);
+            if (_amount <= 0f) return;
 
             if (_target.isDead)
             {
@@ -56,6 +60,34 @@ using UnityEngine;
             }
 
             _target.ModifyHealth(_amount);
+        }
+        
+        public static float GetScorched(Pawn _target)
+        {
+            return _target != null && _target.currentStats is TDPawnStats stats ? stats.scorchedHealth : 0f;
+        }
+
+        public static bool Scorch(Pawn _target, float _amount, float _minHealthLeft = 1f)
+        {
+            if (_target == null || _target.isDead || _amount <= 0f) return false;
+            if (_target.currentStats is not TDPawnStats stats) return false;
+            if (stats.health - _amount < _minHealthLeft) return false;
+
+            Damage(_target, _amount);
+            stats.scorchedHealth = Mathf.Min(stats.scorchedHealth + _amount, _target.defaultStats.health);
+            return true;
+        }
+
+        public static void Purify(Pawn _target, float _amount, bool _alsoHeal = false)
+        {
+            if (_target == null || _amount <= 0f) return;
+            if (_target.currentStats is not TDPawnStats stats) return;
+
+            var purified = Mathf.Min(stats.scorchedHealth, _amount);
+            if (purified <= 0f) return;
+
+            stats.scorchedHealth -= purified;
+            if (_alsoHeal) Heal(_target, purified, false);
         }
         #endregion
 

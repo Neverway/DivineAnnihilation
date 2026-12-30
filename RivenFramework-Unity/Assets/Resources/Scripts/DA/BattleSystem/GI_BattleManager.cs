@@ -39,6 +39,14 @@ using UnityEngine;
         [SerializeField] private float placeholderEnemyTurnDuration = 8f;
         [Tooltip("An enemy turn that is long than this gets aborted")]
         [SerializeField] private float enemyTurnTimeout = 60f;
+        
+        [Header("Scorching")]
+        [Tooltip("When enabled, SP actions can be cast even if the party SP amount is too low. The remaining cost of the action is BURNT from the caster's HP. Burnt HP can't be healed until the battle ends or it's purified")]
+        [SerializeField] private bool scorchingEnabled = false;
+        [Tooltip("HP burnt for each missing point of SP")]
+        [SerializeField] private float hpPerSP = 1f;
+        [Tooltip("The min health a member can be brought down to by scorching")]
+        [SerializeField] private float minHealthAfterScorch = 1f;
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
@@ -90,6 +98,7 @@ using UnityEngine;
         {
             partyManager = GameInstance.Get<GI_PartyManager>();
             partyManager.ResetSP();
+            ClearScorching();
             OnBattleStarted?.Invoke();
 
             if (battleScript != null) yield return StartCoroutine(battleScript.OnBattleStart());
@@ -256,7 +265,10 @@ using UnityEngine;
 
         public bool CanAfford(DA_BattleAct _act, PartyMember _member)
         {
-            return GetActCost(_act, _member) <= GetAvailableSP(_member) + 0.001f;
+            var shortfall = GetActCost(_act, _member) - GetAvailableSP(_member);
+            if (shortfall <= 0.001f) return true;
+
+            return UsesScorching && shortfall * hpPerSP <= _member.currentStats.health - minHealthAfterScorch + 0.001f;
         }
 
         public string GetActDescription(DA_BattleAct _act, PartyMember _member)
@@ -270,6 +282,22 @@ using UnityEngine;
             var character = _member != null ? _member.DisplayName : "";
             var target = _target != null ? GetPawnName(_target) : "the target";
             return _text.Replace("{character}", character).Replace("{target}", target);
+        }
+        
+        public bool UsesScorching
+        {
+            get
+            {
+                var forced = battleScript != null ? battleScript.ScorchingOverride : null;
+                return forced ?? scorchingEnabled;
+            }
+        }
+
+        public float GetScorchCost(DA_BattleAct _act, PartyMember _member)
+        {
+            if (!UsesScorching) return 0f;
+            var shortfall = GetActCost(_act, _member) - GetAvailableSP(_member);
+            return shortfall > 0.001f ? shortfall * hpPerSP : 0f;
         }
         #endregion
 
@@ -624,6 +652,7 @@ using UnityEngine;
 
             if (_outcome == BattleOutcome.Won) OnAllEnemiesDefeated?.Invoke();
             if (_outcome == BattleOutcome.Lost) OnPartyDefeated?.Invoke();
+            ClearScorching();
             OnBattleEnded?.Invoke(_outcome);
         }
         
@@ -650,14 +679,27 @@ using UnityEngine;
         {
             if (_selection.type != BattleActionType.Action || _selection.act == null) return true;
 
-            var cost = GetActCost(_selection.act, _selection.member);
+            var member = _selection.member;
+            var cost = GetActCost(_selection.act, member);
             if (cost <= 0f) return true;
 
             paidSP.Add(_selection);
-            if (partyManager.TrySpendSP(_selection.member, cost)) return true;
 
-            Debug.Log($"{_selection.member.DisplayName} couldn't afford {_selection.act.displayName}");
-            return false;
+            var pool = member.currentStats.shareSpiritPowerWithParty ? partyManager.GetSharedSP() : member.currentStats.spiritPower;
+            var fromSP = Mathf.Min(cost, pool);
+            var shortfall = cost - fromSP;
+
+            if (shortfall > 0.001f)
+            {
+                if (!UsesScorching || !BattleCombat.Scorch(GetPawn(member), shortfall * hpPerSP, minHealthAfterScorch))
+                {
+                    Debug.Log($"{member.DisplayName} couldn't afford {_selection.act.displayName}");
+                    return false;
+                }
+            }
+
+            if (fromSP > 0f) partyManager.TrySpendSP(member, fromSP);
+            return true;
         }
         
         public Dictionary<PartyMember, float> ProjectSP(PartyMember _extraCaster = null, float _extraCost = 0f)
@@ -713,6 +755,12 @@ using UnityEngine;
             var taken = Mathf.Min(_projected[_member], _amount);
             _projected[_member] -= taken;
             return taken;
+        }
+        
+        private void ClearScorching()
+        {
+            foreach (var member in partyManager.currentParty) member.currentStats.scorchedHealth = 0f;
+            partyManager.NotifyStatsChanged();
         }
         #endregion
         #endregion

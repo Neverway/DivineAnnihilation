@@ -913,7 +913,7 @@ MonoBehaviour:
   actionColor: {r: 0.6784314, g: 0.14509805, b: 0.6784314, a: 1}
   itemColor: {r: 0.3764706, g: 0.15686275, b: 0.65882355, a: 1}
   defendColor: {r: 0.13333334, g: 0.7058824, b: 0.7058824, a: 1}
-  introImage: {fileID: 0}
+  introImage: {fileID: 6616540692110274641}
   partyShelves:
   - {fileID: 5525543100616153565}
   - {fileID: 2335581539947489135}

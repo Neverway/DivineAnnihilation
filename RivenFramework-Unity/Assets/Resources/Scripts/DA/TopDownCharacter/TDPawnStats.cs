@@ -21,8 +21,10 @@ using UnityEngine;
             return MemberwiseClone();
         }
 
+        [Header("DA Stats")]
         public float spiritPower;
         public bool shareSpiritPowerWithParty;
+        public float scorchedHealth;
         
         [Header("Movement")]
         public float moveSpeed = 6f;

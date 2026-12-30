@@ -34,6 +34,7 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         public TMP_Text hp; // "HP {character.currentStats.hp}/{character.currentStats.hpmax}"
         public TMP_Text sp; // "SP {character.currentStats.sp}/{character.currentStats.spmax}"
         public Image hpbar;
+        public Image hpbarScorch;
         public Image spbar;
         public Image spbarPreview;
         [SerializeField] private Color spPreviewColorA = new Color(1f, 1f, 1f, 0.9f);
@@ -94,6 +95,7 @@ public class WB_Battle_PartyShelf : MonoBehaviour
 
             hp.text = $"HP {Mathf.Round(member.currentStats.health)}/{member.MaxStats.health}";
             hpbar.fillAmount = member.currentStats.health / member.MaxStats.health;
+            if (hpbarScorch) hpbarScorch.fillAmount = member.currentStats.scorchedHealth / member.MaxStats.health;
 
             var usesSP = member.MaxStats.spiritPower > 0;
             sp.gameObject.SetActive(usesSP);
