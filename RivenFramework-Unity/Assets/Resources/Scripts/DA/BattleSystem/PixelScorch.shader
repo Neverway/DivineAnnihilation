@@ -3,33 +3,35 @@ Shader "Custom/ScorchBar"
     Properties
     {
         [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
-        _PixelSize ("Pixel size (UI units)", Float) = 3
-        _Reach ("Flame reach from the burn edge (pixels)", Range(1, 24)) = 7
-        _Flicker ("Raggedness", Range(0, 1)) = 0.6
-        _NoiseSize ("Flame blob size (pixels)", Range(1, 12)) = 3
-        _Speed ("Rise speed (pixels per second)", Float) = 18
-        _FPS ("Animation frames per second", Float) = 12
-        _Embers ("Ember density", Range(0, 0.5)) = 0.08
+        _Color ("Tint", Color) = (1,1,1,1)
 
-        // The colours below are overwritten from the battle manager's Scorch Color
-        _Base ("Burnt colour", Color) = (0.08, 0.02, 0.1, 1)
-        _Inner ("Inner colour", Color) = (0.97, 0.73, 1, 1)
-        _Middle ("Middle colour", Color) = (0.7, 0.2, 1, 1)
-        _Outer ("Outer colour", Color) = (0.25, 0.07, 0.35, 1)
+        [Header(Set by code)]
+        _Fill ("Fill", Range(0,1)) = 0.5
+        _Vertical ("Vertical", Float) = 0
+        _FromEnd ("From End", Float) = 1
+        _Rect ("Bar Rect (x y w h)", Vector) = (0,0,100,10)
+        _Heat ("Heat (1 = just ignited)", Range(0,1)) = 0
+        _Cinder ("Cinder Color", Color) = (0.72,0.2,1,1)
 
-        // Set from code by WB_Battle_PartyShelf
-        _Fill ("Fill", Range(0, 1)) = 1
-        [Toggle] _Vertical ("Bar fills vertically", Float) = 0
-        [Toggle] _FromEnd ("Bar fills from the right / top", Float) = 1
-        _Rect ("Bar rect in canvas space (xy = min, zw = size)", Vector) = (0, 0, 100, 10)
+        [Header(Look)]
+        _PixelSize ("Pixel Size", Float) = 3
+        _AshDark ("Ash Dark", Color) = (0.07,0.05,0.09,1)
+        _AshLight ("Ash Light", Color) = (0.2,0.17,0.24,1)
+        _FlameCore ("Flame Core", Color) = (1,0.9,1,1)
+        _FlameEdge ("Flame Edge", Color) = (0.55,0.1,0.9,1)
+        _FlameReach ("Flame Reach (px)", Float) = 14
+        _FlameSpeed ("Flame Speed", Float) = 6
+        _CinderDensity ("Cinder Density", Range(0,0.3)) = 0.05
+        _CinderSpeed ("Cinder Hop Speed", Float) = 2
 
-        [HideInInspector] _StencilComp ("Stencil Comparison", Float) = 8
-        [HideInInspector] _Stencil ("Stencil ID", Float) = 0
-        [HideInInspector] _StencilOp ("Stencil Operation", Float) = 0
-        [HideInInspector] _StencilWriteMask ("Stencil Write Mask", Float) = 255
-        [HideInInspector] _StencilReadMask ("Stencil Read Mask", Float) = 255
-        [HideInInspector] _ColorMask ("Color Mask", Float) = 15
+        _StencilComp ("Stencil Comparison", Float) = 8
+        _Stencil ("Stencil ID", Float) = 0
+        _StencilOp ("Stencil Operation", Float) = 0
+        _StencilWriteMask ("Stencil Write Mask", Float) = 255
+        _StencilReadMask ("Stencil Read Mask", Float) = 255
+        _ColorMask ("Color Mask", Float) = 15
     }
+
     SubShader
     {
         Tags { "Queue"="Transparent" "IgnoreProjector"="True" "RenderType"="Transparent" "PreviewType"="Plane" "CanUseSpriteAtlas"="True" }
@@ -57,70 +59,74 @@ Shader "Custom/ScorchBar"
             #pragma fragment frag
             #include "UnityCG.cginc"
 
-            struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; fixed4 color : COLOR; };
-            struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float2 local : TEXCOORD1; fixed4 color : COLOR; };
-
             sampler2D _MainTex;
-            float _PixelSize, _Reach, _Flicker, _NoiseSize, _Speed, _FPS, _Embers;
-            float _Fill, _Vertical, _FromEnd;
+            fixed4 _Color;
+            float _Fill, _Vertical, _FromEnd, _Heat;
             float4 _Rect;
-            fixed4 _Base, _Inner, _Middle, _Outer;
+            fixed4 _Cinder, _AshDark, _AshLight, _FlameCore, _FlameEdge;
+            float _PixelSize, _FlameReach, _FlameSpeed, _CinderDensity, _CinderSpeed;
 
-            v2f vert (appdata v)
+            struct appdata { float4 vertex : POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
+            struct v2f { float4 pos : SV_POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; float2 local : TEXCOORD1; };
+
+            v2f vert(appdata v)
             {
                 v2f o;
                 o.pos = UnityObjectToClipPos(v.vertex);
                 o.uv = v.uv;
-                o.local = v.vertex.xy;
-                o.color = v.color;
+                o.color = v.color * _Color;
+                o.local = v.vertex.xy; // canvas space, the same space _Rect is given in
                 return o;
             }
 
-            float Hash (float2 p)
+            float hash(float2 p)
             {
                 return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453);
             }
 
-            float Noise (float2 p)
+            fixed4 frag(v2f i) : SV_Target
             {
-                float2 i = floor(p), f = frac(p);
-                f = f * f * (3 - 2 * f);
-                return lerp(lerp(Hash(i), Hash(i + float2(1, 0)), f.x),
-                            lerp(Hash(i + float2(0, 1)), Hash(i + float2(1, 1)), f.x), f.y);
-            }
+                fixed4 tex = tex2D(_MainTex, i.uv);
 
-            fixed4 frag (v2f i) : SV_Target
-            {
-                // Snap to a chunky pixel grid anchored to the bar
-                float2 size = max(_Rect.zw, 0.0001);
-                float2 cell = floor((i.local - _Rect.xy) / _PixelSize);
-                float2 n = (cell + 0.5) * _PixelSize / size;
+                // Everything works on a chunky pixel grid anchored to the bar
+                float2 pos = i.local - _Rect.xy;
+                float2 cell = floor(pos / _PixelSize);
 
-                // How many pixels into the burnt area this is, measured from the burn edge
-                float along = _Vertical > 0.5 ? n.y : n.x;
-                float barLength = _Vertical > 0.5 ? size.y : size.x;
-                float edge = _FromEnd > 0.5 ? 1 - _Fill : _Fill;
-                float dist = (_FromEnd > 0.5 ? along - edge : edge - along) * barLength / _PixelSize;
-                dist = max(dist, 0);
+                // Distance (in pixels) from the burn edge, going into the burnt area
+                float2 size = _Rect.zw;
+                float along = _Vertical > 0.5 ? pos.y / size.y : pos.x / size.x;
+                float length = _Vertical > 0.5 ? size.y : size.x;
+                float edge = _FromEnd > 0.5 ? (1 - _Fill) : _Fill;
+                float d = (_FromEnd > 0.5 ? (along - edge) : (edge - along)) * length;
 
-                float t = fmod(floor(_Time.y * _FPS) / _FPS, 100.0);
-                float2 scroll = float2(0, t * _Speed);
+                // Ash: dark speckled grain
+                float grain = hash(cell);
+                fixed3 col = lerp(_AshDark.rgb, _AshLight.rgb, grain * grain);
 
-                // Flames lick in from the burn edge
-                float blob = Noise((cell - scroll) / _NoiseSize);
-                float heat = saturate(1 - dist / _Reach) * 1.2 - blob * _Flicker;
+                // Cinders: sparse pixels that glow and hop upward
+                float hop = floor(_Time.y * _CinderSpeed);
+                float2 cc = float2(cell.x, cell.y - hop);
+                float spark = hash(cc + 17.0);
+                float density = _CinderDensity + _Heat * 0.1;
+                if (spark > 1.0 - density)
+                {
+                    float glow = 0.5 + 0.5 * sin(_Time.y * 4.0 + spark * 40.0);
+                    col = lerp(col, _Cinder.rgb, 0.4 + 0.6 * glow);
+                }
 
-                // Embers drift up through the burnt area
-                float ember = step(1 - _Embers, Hash(cell - float2(0, floor(t * _Speed * 0.25))));
+                // Flames: only while hot, licking in from the burn edge
+                if (_Heat > 0.001)
+                {
+                    float n = hash(float2(cell.x, cell.y - floor(_Time.y * _FlameSpeed)));
+                    float reach = _FlameReach * _Heat * (0.4 + 0.6 * n);
+                    if (d < reach)
+                    {
+                        float t = saturate(d / max(reach, 0.001));
+                        col = t < 0.4 ? _FlameCore.rgb : _FlameEdge.rgb;
+                    }
+                }
 
-                fixed4 col = _Base;
-                if (ember > 0.5) col = _Middle;
-                if (heat > 0.6) col = _Inner;
-                else if (heat > 0.3) col = _Middle;
-                else if (heat > 0.08) col = _Outer;
-
-                col.a *= tex2D(_MainTex, i.uv).a * i.color.a;
-                return col;
+                return fixed4(col, tex.a * i.color.a);
             }
             ENDCG
         }

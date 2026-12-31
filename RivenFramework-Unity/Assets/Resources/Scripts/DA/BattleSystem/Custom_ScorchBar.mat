@@ -30,12 +30,17 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _CinderDensity: 0.062
+    - _CinderSpeed: 0
     - _ColorMask: 15
     - _Embers: 0.1
     - _FPS: 12
     - _Fill: 1
+    - _FlameReach: 24
+    - _FlameSpeed: 6
     - _Flicker: 0.6
     - _FromEnd: 1
+    - _Heat: 0
     - _NoiseSize: 3
     - _PixelSize: 2
     - _Reach: 8
@@ -45,9 +50,15 @@ Material:
     - _StencilOp: 0
     - _StencilReadMask: 255
     - _StencilWriteMask: 255
-    - _Vertical: 0
+    - _Vertical: 1
     m_Colors:
+    - _AshDark: {r: 0, g: 0, b: 0, a: 1}
+    - _AshLight: {r: 0.15004814, g: 0.085555, b: 0.241, a: 1}
     - _Base: {r: 0.08, g: 0.02, b: 0.1, a: 1}
+    - _Cinder: {r: 0.72435236, g: 0, b: 1, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _FlameCore: {r: 1, g: 0.9, b: 1, a: 1}
+    - _FlameEdge: {r: 0.55, g: 0.1, b: 0.9, a: 1}
     - _Inner: {r: 0.5331292, g: 0, b: 0.6698113, a: 1}
     - _Middle: {r: 0.29952833, g: 0, b: 0.4811321, a: 1}
     - _Outer: {r: 0.1405793, g: 0, b: 0.21698111, a: 1}

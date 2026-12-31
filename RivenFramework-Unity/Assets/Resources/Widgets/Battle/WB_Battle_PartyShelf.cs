@@ -76,6 +76,8 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         private bool downed;
         private ShelfFocus focus = ShelfFocus.Neutral;
         private Tween spPreviewTween;
+        private Tween heatTween;
+        private float lastScorchFill;
         #endregion
 
         #endregion
@@ -83,7 +85,6 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         #region====================================( Functions )====================================================== //
 
         #region----------------( Inherited )-------------------------------------------------------------------------- //
-
         #endregion
 
         #region----------------( External )--------------------------------------------------------------------------- //
@@ -282,12 +283,27 @@ public class WB_Battle_PartyShelf : MonoBehaviour
             scorchMaterial.SetFloat("_Fill", _fill);
             scorchMaterial.SetFloat("_Vertical", hpbarScorch.fillMethod == Image.FillMethod.Vertical ? 1f : 0f);
             scorchMaterial.SetFloat("_FromEnd", hpbarScorch.fillOrigin == 1 ? 1f : 0f);
+            scorchMaterial.SetColor("_Cinder", scorchColor);
 
-            scorchMaterial.SetColor("_Base", Color.Lerp(Color.black, scorchColor, 0.12f));
-            scorchMaterial.SetColor("_Outer", Color.Lerp(Color.black, scorchColor, 0.35f));
-            scorchMaterial.SetColor("_Middle", scorchColor);
-            scorchMaterial.SetColor("_Inner", Color.Lerp(scorchColor, Color.white, 0.75f));
+            if (_fill > lastScorchFill + 0.001f)
+            {
+                heatTween?.Kill();
+                scorchMaterial.SetFloat("_Heat", 1f);
+                heatTween = DOTween.To(() => scorchMaterial.GetFloat("_Heat"), _x => scorchMaterial.SetFloat("_Heat", _x), 0f, 1.5f).SetEase(Ease.OutQuad);
+            }
+            lastScorchFill = _fill;
+
             UpdateScorchRect();
+        }
+
+        private void LateUpdate()
+        {
+            UpdateScorchRect();
+        }
+
+        private void OnDestroy()
+        {
+            heatTween?.Kill();
         }
 
         private void UpdateScorchRect()
@@ -299,16 +315,6 @@ public class WB_Battle_PartyShelf : MonoBehaviour
             var min = root.InverseTransformPoint(scorchCorners[0]);
             var max = root.InverseTransformPoint(scorchCorners[2]);
             scorchMaterial.SetVector("_Rect", new Vector4(min.x, min.y, max.x - min.x, max.y - min.y));
-        }
-
-        private void LateUpdate()
-        {
-            UpdateScorchRect();
-        }
-
-        private void OnDestroy()
-        {
-            if (scorchMaterial != null) Destroy(scorchMaterial);
         }
         #endregion
 
