@@ -37,6 +37,7 @@ public class WB_Battle_PartyShelf : MonoBehaviour
         public Image hpbarPreview;
         public Image hpbarScorchOutline;
         [SerializeField] private float igniteDuration = 1.5f;
+        [SerializeField] private float interiorInset = 3f;
         private float burnPreview;
         private Color scorchColor = new Color(0.72f, 0.2f, 1f);
         private Tween burnPreviewTween;
@@ -316,7 +317,17 @@ public class WB_Battle_PartyShelf : MonoBehaviour
             lastScorchTarget = _fill;
 
             scorchBarTween.Set(hpbarScorch, _fill, _instant);
-            scorchBarTween.Set(hpbarScorchOutline, _fill, _instant);
+            scorchBarTween.Set(hpbarScorchOutline, InteriorFill(_fill), _instant);
+        }
+        private float InteriorFill(float _fill)
+        {
+            if (_fill <= 0f || !hpbarScorchOutline) return _fill;
+
+            var size = hpbarScorchOutline.rectTransform.rect;
+            var length = hpbarScorchOutline.fillMethod == Image.FillMethod.Vertical ? size.height : size.width;
+            if (length <= 0f) return _fill;
+
+            return Mathf.Max(0f, _fill - interiorInset / length);
         }
 
         private void Ignite()

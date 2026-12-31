@@ -868,14 +868,15 @@ MonoBehaviour:
     duration: 0.2
     ease: 9
   hpbarPreview: {fileID: 8759427517123665991}
-  hpbarScorchOutline: {fileID: 6946981808049728368}
+  hpbarScorchOutline: {fileID: 2949708306856900968}
   igniteDuration: 1.5
+  interiorInset: 3
   nameText: {fileID: 7933160079045002689}
   portrait: {fileID: 2626582603317546569}
   hp: {fileID: 1758944726935024854}
   sp: {fileID: 7974579284684596066}
   hpbar: {fileID: 9077891611117782749}
-  hpbarScorch: {fileID: 2949708306856900968}
+  hpbarScorch: {fileID: 6946981808049728368}
   spbar: {fileID: 4563003929694075108}
   spbarPreview: {fileID: 8483350400346066352}
   spPreviewColorA: {r: 0.98039216, g: 0.41960785, b: 0.98039216, a: 0.9019608}
