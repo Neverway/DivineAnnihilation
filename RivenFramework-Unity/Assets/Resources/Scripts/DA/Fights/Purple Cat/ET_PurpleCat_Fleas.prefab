@@ -47,26 +47,28 @@ MonoBehaviour:
   catIndex: 0
   catReturnDuration: 0.4
   catHeightAboveZone: 0.1
-  catMoveDuration: 0.6
-  itchBool: Itching
+  catMoveDuration: 0.5
+  itchBool: Hurt
   furBallPrefab: {fileID: 5937883469563707560, guid: a8ead9c36b3556ad6bba455f0f24e089,
     type: 3}
   furBallInterval: 0.35
-  furBallFallSpeed: 1
-  furBallSway: 3
-  maxBounces: 2
-  dropSpread: 1
+  furBallSpawnOffset: {x: 0, y: 0}
+  furBallSideSpeed: {x: 0, y: 4}
+  furBallUpSpeed: {x: 0.5, y: 3}
+  furBallGravity: 6
+  furBallMaxFallSpeed: 4
+  maxBounces: 3
   furPilePrefab: {fileID: 5937883469563707560, guid: 60773559c36c1953e834492d7462c520,
     type: 3}
-  heightPerFurBall: 0.1
+  heightPerFurBall: 0.05
   pileRiseSpeed: 1
   pileSinkSpeed: 3
-  fleaHeight: 1
+  fleaHeight: 0.35
   fleaPrefab: {fileID: 5937883469563707560, guid: 61d3f8afc84c2de4893200096afa58a8,
     type: 3}
-  fleaCount: 8
+  fleaCount: 16
   fleaInterval: 0.2
-  fleaSideSpeed: {x: 0, y: 0}
-  fleaUpSpeed: {x: 0, y: 0}
-  fleaGravity: 14
+  fleaSideSpeed: {x: 0, y: 1}
+  fleaUpSpeed: {x: 3, y: 6}
+  fleaGravity: 9
   fleaEndDelay: 4

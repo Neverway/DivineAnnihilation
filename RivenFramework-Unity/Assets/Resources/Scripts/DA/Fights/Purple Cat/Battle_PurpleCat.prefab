@@ -47,6 +47,6 @@ MonoBehaviour:
   battleActs: []
   pleadAct: {fileID: 11400000, guid: 09a169dfd6bda9020848daf36fdb8726, type: 2}
   turns:
-  - {fileID: 3316241902438347280, guid: 329d446b5517fb04a94915da4c0d60f0, type: 3}
+  - {fileID: -4259934294744146454, guid: 817f2236b4646c57788829d2cb57a03d, type: 3}
   hitsToOpenUp: 2
   pleasToEnd: 2

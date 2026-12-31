@@ -6,8 +6,7 @@
 //
 //
 // Description
-//  The cat itches above the field. Fur balls rain down and build a pile from the bottom. Once the pile is tall
-//  enough, fleas jump out of it in arcs and the turn ends.
+// 
 //====================================================================================================================//
 
 using System.Collections;
@@ -23,10 +22,12 @@ public class ET_PurpleCat_Fleas : ET_PurpleCat_Base
         [Header("Fur Balls")]
         [SerializeField] private GameObject furBallPrefab;
         [SerializeField] private float furBallInterval = 0.35f;
-        [SerializeField] private float furBallFallSpeed = 2.5f;
-        [SerializeField] private float furBallSway = 2.5f;
+        [SerializeField] private Vector2 furBallSpawnOffset = Vector2.zero;
+        [SerializeField] private Vector2 furBallSideSpeed = new Vector2(0f, 3.5f);
+        [SerializeField] private Vector2 furBallUpSpeed = new Vector2(0.5f, 3f);
+        [SerializeField] private float furBallGravity = 6f;
+        [SerializeField] private float furBallMaxFallSpeed = 4f;
         [SerializeField] private int maxBounces = 2;
-        [SerializeField] private float dropSpread = 1.5f;
 
         [Header("Fur Pile")]
         [SerializeField] private GameObject furPilePrefab;
@@ -45,6 +46,9 @@ public class ET_PurpleCat_Fleas : ET_PurpleCat_Base
         [SerializeField] private float fleaEndDelay = 2f;
 
         private Transform pile;
+        private SpriteRenderer pileSprite;
+        private Transform pileHitbox;
+        private Vector3 pileHitboxScale = Vector3.one;
         private Vector3 pileBaseScale = Vector3.one;
         private float pileHeight;
         private float targetPileHeight;
@@ -101,7 +105,11 @@ public class ET_PurpleCat_Fleas : ET_PurpleCat_Base
             SetCatBool(itchBool, true);
 
             pileBaseScale = furPilePrefab.transform.localScale;
-            pile = Spawn(furPilePrefab, new Vector3(zoneCenterX, zoneBottom, planeZ), Quaternion.identity).transform;
+            var pileObject = Spawn(furPilePrefab, new Vector3(zoneCenterX, zoneBottom, planeZ), Quaternion.identity);
+            pile = pileObject.transform;
+            pileSprite = pileObject.GetComponent<SpriteRenderer>();
+            pileHitbox = pile.childCount > 0 ? pile.GetChild(0) : null;
+            if (pileHitbox != null) pileHitboxScale = pileHitbox.localScale;
             ApplyPile();
 
             while (targetPileHeight + furBallsInFlight * heightPerFurBall < threshold)
@@ -130,24 +138,39 @@ public class ET_PurpleCat_Fleas : ET_PurpleCat_Base
 
         private void ApplyPile()
         {
-            pile.position = new Vector3(zoneCenterX, zoneBottom, planeZ);
-            pile.localScale = new Vector3(zoneWidth, pileHeight, pileBaseScale.z);
+            if (pileSprite != null && pileSprite.drawMode != SpriteDrawMode.Simple)
+            {
+                pile.position = new Vector3(zoneCenterX, zoneBottom + pileHeight * 0.5f, planeZ);
+                pileSprite.size = new Vector2(zoneWidth, pileHeight);
+                if (pileHitbox != null)
+                    pileHitbox.localScale = new Vector3(zoneWidth, Mathf.Max(pileHeight, 0.001f), pileHitboxScale.z);
+            }
+            else
+            {
+                pile.position = new Vector3(zoneCenterX, zoneBottom, planeZ);
+                pile.localScale = new Vector3(zoneWidth, pileHeight, pileBaseScale.z);
+            }
         }
 
         private void SpawnFurBall(Bounds _bounds)
         {
-            var catX = Cat != null ? Cat.position.x : _bounds.center.x;
-            var x = Mathf.Clamp(catX + Random.Range(-dropSpread, dropSpread), _bounds.min.x, _bounds.max.x);
-            var y = Cat != null ? Cat.position.y : _bounds.max.y + 1f;
+            var origin = Cat != null ? (Vector2)Cat.position : new Vector2(_bounds.center.x, _bounds.max.y + 1f);
+            origin += furBallSpawnOffset;
 
-            var instance = Spawn(furBallPrefab, new Vector3(x, y, planeZ), Quaternion.identity);
+            var instance = Spawn(furBallPrefab, new Vector3(origin.x, origin.y, planeZ), Quaternion.identity);
             if (!instance.TryGetComponent(out FurBall furBall)) return;
+
+            var side = Random.value < 0.5f ? -1f : 1f;
+            var velocity = new Vector2(
+                side * Random.Range(furBallSideSpeed.x, furBallSideSpeed.y),
+                Random.Range(furBallUpSpeed.x, furBallUpSpeed.y));
 
             furBallsInFlight++;
             furBall.Launch(
                 _bounds,
-                furBallFallSpeed,
-                Random.Range(-furBallSway, furBallSway),
+                velocity,
+                furBallGravity,
+                furBallMaxFallSpeed,
                 Random.Range(0, maxBounces + 1),
                 () => zoneBottom + pileHeight,
                 () =>
