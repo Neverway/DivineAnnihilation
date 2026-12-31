@@ -218,6 +218,15 @@ using UnityEngine;
             return false;
         }
         
+        public Bounds GetBounds()
+        {
+            if (corners == null || corners.Length == 0) return new Bounds(transform.position, Vector3.zero);
+
+            var bounds = new Bounds(corners[0].position, Vector3.zero);
+            for (var i = 1; i < corners.Length; i++) bounds.Encapsulate(corners[i].position);
+            return bounds;
+        }
+        
         public bool TryGetFootprint(Pawn _pawn, out Bounds _bounds)
         {
             foreach (var occupant in occupants)
