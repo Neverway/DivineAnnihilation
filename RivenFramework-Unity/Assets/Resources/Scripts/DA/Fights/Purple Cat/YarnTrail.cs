@@ -17,8 +17,16 @@ public class YarnTrail
     {
         public float maxLength;
 
+        private class Segment
+        {
+            public Transform root;
+            public SpriteRenderer sprite;
+            public Transform hitbox;
+            public Vector3 hitboxScale;
+        }
+
         private readonly List<Vector2> points = new List<Vector2>();
-        private readonly List<Transform> segments = new List<Transform>();
+        private readonly List<Segment> segments = new List<Segment>();
         private readonly Func<Transform> spawnSegment;
         private readonly Vector3 baseScale;
         private readonly float spacing;
@@ -100,23 +108,45 @@ public class YarnTrail
                 var segment = GetSegment(i);
                 if (length < 0.01f)
                 {
-                    segment.gameObject.SetActive(false);
+                    segment.root.gameObject.SetActive(false);
                     continue;
                 }
 
-                segment.gameObject.SetActive(true);
-                segment.position = new Vector3((a.x + b.x) * 0.5f, (a.y + b.y) * 0.5f, z);
-                segment.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
-                segment.localScale = new Vector3(length + 0.02f, baseScale.y, baseScale.z);
+                segment.root.gameObject.SetActive(true);
+                segment.root.position = new Vector3((a.x + b.x) * 0.5f, (a.y + b.y) * 0.5f, z);
+                segment.root.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
+
+                var total = length + 0.02f;
+                if (segment.sprite != null && segment.sprite.drawMode != SpriteDrawMode.Simple)
+                {
+                    segment.sprite.size = new Vector2(total, segment.sprite.size.y);
+                    if (segment.hitbox != null)
+                        segment.hitbox.localScale = new Vector3(total, segment.hitboxScale.y, segment.hitboxScale.z);
+                }
+                else
+                {
+                    segment.root.localScale = new Vector3(total, baseScale.y, baseScale.z);
+                }
             }
 
             for (var i = points.Count; i < segments.Count; i++)
-                segments[i].gameObject.SetActive(false);
+                segments[i].root.gameObject.SetActive(false);
         }
 
-        private Transform GetSegment(int _index)
+        private Segment GetSegment(int _index)
         {
-            while (segments.Count <= _index) segments.Add(spawnSegment());
+            while (segments.Count <= _index)
+            {
+                var root = spawnSegment();
+                var segment = new Segment
+                {
+                    root = root,
+                    sprite = root.GetComponent<SpriteRenderer>(),
+                    hitbox = root.childCount > 0 ? root.GetChild(0) : null
+                };
+                if (segment.hitbox != null) segment.hitboxScale = segment.hitbox.localScale;
+                segments.Add(segment);
+            }
             return segments[_index];
         }
     }

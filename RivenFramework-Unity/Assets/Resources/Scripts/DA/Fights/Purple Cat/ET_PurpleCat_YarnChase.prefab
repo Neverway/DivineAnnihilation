@@ -50,14 +50,14 @@ MonoBehaviour:
     type: 3}
   stringSegmentPrefab: {fileID: 5937883469563707560, guid: d56fd29f6870d42e4b0f12f915948581,
     type: 3}
-  dashCount: 5
-  dashSpeed: 4
+  dashCount: 12
+  dashSpeed: 6
   turnPause: 0.15
   startDelay: 0.6
   offscreenMargin: 0.1
   minDashDistance: 6
   spinPerUnit: 120
-  stringLength: 10
+  stringLength: 8
   pointSpacing: 0.25
   retractSpeed: 20
   catFollowDistance: 0.5

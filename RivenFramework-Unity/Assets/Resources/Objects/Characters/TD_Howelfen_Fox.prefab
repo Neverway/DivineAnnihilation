@@ -32,6 +32,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
         type: 3}
+      propertyPath: team
+      value: 
+      objectReference: {fileID: 11400000, guid: 06e6148c2f6d1af49a833157105c8665,
+        type: 2}
+    - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
+        type: 3}
       propertyPath: portrait
       value: 
       objectReference: {fileID: 21300000, guid: 95ca2574552831b85b19928d8acc3bf1,

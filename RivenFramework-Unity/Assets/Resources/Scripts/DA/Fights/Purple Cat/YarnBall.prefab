@@ -76,7 +76,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 958a93e9e61547aaf9240aa2725a1abe, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.504717, b: 0.76770973, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -118,7 +118,7 @@ PrefabInstance:
     - target: {fileID: 73287276377360444, guid: c7bccf164f6c03aa18d24b91a5d3de21,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1920198936023266017, guid: c7bccf164f6c03aa18d24b91a5d3de21,
         type: 3}
@@ -198,13 +198,24 @@ PrefabInstance:
     - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
         type: 3}
       propertyPath: affectedActors.filters.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
         type: 3}
       propertyPath: affectedActors.filters.Array.data[0]
-      value: -2
+      value: 8351536994208710659
       objectReference: {fileID: 0}
+    - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
+        type: 3}
+      propertyPath: managedReferences[8351536994208710659]
+      value: RivenFramework RivenFramework.ActorFilter_IsOnTeam
+      objectReference: {fileID: 0}
+    - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
+        type: 3}
+      propertyPath: managedReferences[8351536994208710659].team
+      value: 
+      objectReference: {fileID: 11400000, guid: 06e6148c2f6d1af49a833157105c8665,
+        type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

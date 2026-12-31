@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4156591267542869567
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 976142864832066775}
+  - component: {fileID: 3316241902438347280}
+  m_Layer: 0
+  m_Name: ET_PurpleCat_Fleas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &976142864832066775
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4156591267542869567}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3316241902438347280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4156591267542869567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 617b5a16fae360f3385ce07635a237e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  catIndex: 0
+  catReturnDuration: 0.4
+  catHeightAboveZone: 0.1
+  catMoveDuration: 0.6
+  itchBool: Itching
+  furBallPrefab: {fileID: 5937883469563707560, guid: a8ead9c36b3556ad6bba455f0f24e089,
+    type: 3}
+  furBallInterval: 0.35
+  furBallFallSpeed: 1
+  furBallSway: 3
+  maxBounces: 2
+  dropSpread: 1
+  furPilePrefab: {fileID: 5937883469563707560, guid: 60773559c36c1953e834492d7462c520,
+    type: 3}
+  heightPerFurBall: 0.1
+  pileRiseSpeed: 1
+  pileSinkSpeed: 3
+  fleaHeight: 1
+  fleaPrefab: {fileID: 5937883469563707560, guid: 61d3f8afc84c2de4893200096afa58a8,
+    type: 3}
+  fleaCount: 8
+  fleaInterval: 0.2
+  fleaSideSpeed: {x: 0, y: 0}
+  fleaUpSpeed: {x: 0, y: 0}
+  fleaGravity: 14
+  fleaEndDelay: 4
