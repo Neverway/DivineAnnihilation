@@ -35,15 +35,20 @@ using UnityEngine;
 
         #region----------------( External )---------------------------------------------------------------------------//
         
-        public static void Damage(Pawn _target, float _amount)
+        public static void Damage(Pawn _target, float _amount, bool _ignoreDefense = false)
         {
             if (_target == null || _target.isDead || _amount <= 0f) return;
+
+            var defender = _target as TDPawn;
+            if (defender != null && _ignoreDefense) defender.ignoreDefense = true;
 
             var stats = _target.currentStats;
             var original = stats.invulnerabilityTime;
             stats.invulnerabilityTime = 0f;
             _target.ModifyHealth(-_amount);
             stats.invulnerabilityTime = original;
+
+            if (defender != null) defender.ignoreDefense = false;
         }
 
         public static void Heal(Pawn _target, float _amount, bool _canRevive = true)
@@ -75,7 +80,7 @@ using UnityEngine;
             if (stats.health - _amount < _minHealthLeft) return false;
 
             OnScorched?.Invoke(_target, _amount);
-            Damage(_target, _amount);
+            Damage(_target, _amount, true);
             stats.scorchedHealth = Mathf.Min(stats.scorchedHealth + _amount, _target.defaultStats.health);
             return true;
         }

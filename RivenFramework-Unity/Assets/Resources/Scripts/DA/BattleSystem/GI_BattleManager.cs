@@ -192,6 +192,18 @@ using UnityEngine;
             return _pawn;
         }
         
+        public bool IsDefending(Pawn _pawn)
+        {
+            var selection = GetSelectionFor(_pawn);
+            return selection != null && selection.type == BattleActionType.Defend;
+        }
+
+        private void ApplyDefending(bool _apply)
+        {
+            foreach (var pawn in PartyPawns)
+                if (pawn is TDPawn tdPawn) tdPawn.isDefending = _apply && IsDefending(pawn);
+        }
+        
         public IReadOnlyList<DA_BattleAct> GetActsFor(PartyMember _member)
         {
             return battleScript != null ? battleScript.GetActs(_member) : _member.Acts;
@@ -573,6 +585,7 @@ using UnityEngine;
             var target = ChooseEnemyTarget();
             if (target == null) yield break;
 
+            ApplyDefending(true);
             if (presenter != null) yield return StartCoroutine(presenter.EnterZone(target));
 
             var turnPrefab = battleScript != null ? battleScript.ChooseEnemyTurn() : null;
@@ -605,6 +618,7 @@ using UnityEngine;
             }
 
             if (presenter != null) yield return StartCoroutine(presenter.ExitZone(target));
+            ApplyDefending(false);
             partyManager.NotifyStatsChanged();
         }
 
@@ -654,6 +668,7 @@ using UnityEngine;
 
             if (_outcome == BattleOutcome.Won) OnAllEnemiesDefeated?.Invoke();
             if (_outcome == BattleOutcome.Lost) OnPartyDefeated?.Invoke();
+            ApplyDefending(false);
             ClearScorching();
             OnBattleEnded?.Invoke(_outcome);
         }

@@ -337,13 +337,17 @@ MonoBehaviour:
     consumable: {fileID: 0}
     defense: {fileID: 0}
   battleActs: []
+  minimumDamage: 1
   TDDefaultStats:
     health: 100
-    invulnerabilityTime: 1
+    invulnerabilityTime: 0.6
     team: 
     alliedTeams: []
     opposedTeams: []
+    scorchedHealth: 0
     spiritPower: 100
+    activeDefense: 1
+    passiveDefense: 0
     shareSpiritPowerWithParty: 0
     moveSpeed: 1.9
     acceleration: 80
@@ -358,6 +362,8 @@ MonoBehaviour:
     consumable: {fileID: 0}
     defense: {fileID: 0}
   animator: {fileID: 0}
+  isDefending: 0
+  ignoreDefense: 0
 --- !u!54 &276479557439573204
 Rigidbody:
   m_ObjectHideFlags: 0

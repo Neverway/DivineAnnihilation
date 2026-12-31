@@ -23,6 +23,8 @@ using UnityEngine;
         public TDPawnInventory startingInventory;
         [Tooltip("Acts this character will always have in battle")]
         public List<DA_BattleAct> battleActs = new();
+        [Tooltip("The min amount of damage a character takes when the attack's dmg is subtarct from this character's def")]
+        [SerializeField] private float minimumDamage = 1f;
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
@@ -41,6 +43,8 @@ using UnityEngine;
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
+        [HideInInspector] public bool isDefending;
+        [HideInInspector] public bool ignoreDefense;
         #endregion
         #endregion
 
@@ -64,6 +68,25 @@ using UnityEngine;
         {
             currentStats = _member.currentStats;
             inventory = _member.inventory;
+        }
+        public float TotalActiveDefense => TDCurrentStats.activeDefense + (inventory?.defense != null ? inventory.defense.activeDefense : 0f);
+        public float TotalPassiveDefense => TDCurrentStats.passiveDefense + (inventory?.defense != null ? inventory.defense.passiveDefense : 0f);
+
+        public float CurrentDefense => TotalPassiveDefense + (isDefending ? TotalActiveDefense : 0f);
+
+        public override void ModifyHealth(float _value)
+        {
+            if (_value < 0f && !ignoreDefense)
+            {
+                var incoming = -_value;
+                var reduced = incoming - CurrentDefense;
+                var floor = Mathf.Min(incoming, minimumDamage);
+                _value = -Mathf.Max(floor, reduced);
+
+                if (_value >= 0f) return;
+            }
+
+            base.ModifyHealth(_value);
         }
         #endregion
 

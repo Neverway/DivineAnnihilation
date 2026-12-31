@@ -17,7 +17,8 @@ using UnityEngine;
     {
         #region====================================( Variables )======================================================//
         #region----------------( Inspector )--------------------------------------------------------------------------//
-        public float defense;
+        public float activeDefense;
+        public float passiveDefense;
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//

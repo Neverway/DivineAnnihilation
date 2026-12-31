@@ -1,3 +1,4 @@
+using RivenFramework;
 using UnityEngine;
 
 public class HomingProjectile : MonoBehaviour
@@ -25,6 +26,7 @@ public class HomingProjectile : MonoBehaviour
  
     private void Update()
     {
+        
         if (direction == Vector2.zero) return;
  
         if (context != null && context.target != null)
