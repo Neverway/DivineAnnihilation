@@ -20,7 +20,9 @@ public class WB_Battle : MonoBehaviour
     {
         #region====================================( Variables )======================================================//
         #region----------------( Inspector )--------------------------------------------------------------------------//
-        [SerializeField] private float fillDuration = 0.2f;
+        [Header("Bar Tweening")]
+        [SerializeField] private BarTween partySPBarTween = new BarTween();
+        [SerializeField] private BarTween partySPPreviewBarTween = new BarTween();
 
         [Header("Action Colors")] 
         [SerializeField] private Color attackColor;
@@ -60,7 +62,6 @@ public class WB_Battle : MonoBehaviour
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
-        private Tween partySPTween;
         private bool narrating;
         #endregion
         #endregion
@@ -91,6 +92,15 @@ public class WB_Battle : MonoBehaviour
             InitializePartyShelves();
             RefreshPartySP(true);
         }
+        
+        private void LateUpdate()
+        {
+            if (!partySPBar || !partySPBarFade) return;
+            var gradient = partySPBarFade.rectTransform;
+            var pos = gradient.anchoredPosition;
+            pos.y = partySPBar.fillAmount * partySPBar.rectTransform.rect.height;
+            gradient.anchoredPosition = pos;
+        }
 
         
         private void OnDestroy()
@@ -106,7 +116,6 @@ public class WB_Battle : MonoBehaviour
                 battleManager.OnActionCleared -= HandleActionCleared;
                 battleManager.OnPhaseChanged -= HandlePhaseChanged;
             }
-            partySPTween?.Kill();
         }
 
         #endregion
@@ -210,15 +219,16 @@ public class WB_Battle : MonoBehaviour
             level = Mathf.Clamp(level, 0f, max);
 
             partySP.text = ToVerticalText($"SP {Mathf.CeilToInt(level)}/{Mathf.CeilToInt(max)}");
-            SetPartySPFill(Mathf.Min(current, level) / max, _instant);
+            partySPBarTween.Set(partySPBar, Mathf.Min(current, level) / max, _instant);
             partSPFire.gameObject.SetActive(level / max > 0.9f);
 
             if (!partySPBarPreview) return;
 
             var changing = !Mathf.Approximately(level, current);
             var gaining = level > current;
+            var wasShowing = partySPBarPreview.enabled;
             partySPBarPreview.enabled = changing;
-            partySPBarPreview.fillAmount = Mathf.Max(current, level) / max;
+            partySPPreviewBarTween.Set(partySPBarPreview, Mathf.Max(current, level) / max, _instant || !wasShowing);
 
             if (!changing)
             {
@@ -239,43 +249,17 @@ public class WB_Battle : MonoBehaviour
             }
         }
         
-        private void SetPartySPFill(float _target, bool _instant)
-        {
-            partySPTween?.Kill();
-            if (_instant)
-            {
-                ApplyPartySPFill(_target);
-                return;
-            }
-
-            partySPTween = DOTween
-                .To(() => partySPBar.fillAmount, ApplyPartySPFill, _target, fillDuration)
-                .SetEase(Ease.OutCubic)
-                .SetLink(gameObject);
-        }
-        
-        private void ApplyPartySPFill(float _value)
-        {
-            partySPBar.fillAmount = _value;
-
-            var gradient = partySPBarFade.rectTransform;
-            var pos = gradient.anchoredPosition;
-            pos.y = _value * partySPBar.rectTransform.rect.height;
-            gradient.anchoredPosition = pos;
-        }
-        
         private static string ToVerticalText(string _text)
         {
             return string.Join("\n", _text.Replace(" ", "").ToCharArray());
         }
-        
         
         private void HandleBattleStarted()
         {
             hoverCost = 0f;
             PushShelfProjections();
             foreach (var shelf in partyShelves)
-                if (shelf.gameObject.activeSelf) shelf.Refresh();
+                if (shelf.gameObject.activeSelf) shelf.Refresh(true);
             RefreshPartySP(true);
         }
         
