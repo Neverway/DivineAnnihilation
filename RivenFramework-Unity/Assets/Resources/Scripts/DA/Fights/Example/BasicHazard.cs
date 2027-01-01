@@ -21,7 +21,7 @@ public class BasicHazard : MonoBehaviour
         context = _context;
         if (useHoming) direction = _direction.normalized;
  
-        Destroy(gameObject, lifetime);
+        Destroy(gameObject, lifetime / EnemyTurn.speed);
     }
  
     private void Update()
@@ -36,13 +36,13 @@ public class BasicHazard : MonoBehaviour
                 if (desiredDirection.sqrMagnitude > 0.001f)
                 {
                     var angle = Vector2.SignedAngle(direction, desiredDirection);
-                    var maxTurn = homingStrength * Time.deltaTime;
+                    var maxTurn = homingStrength * EnemyTurn.speed * Time.deltaTime;
                     angle = Mathf.Clamp(angle, -maxTurn, maxTurn);
                     direction = Quaternion.Euler(0f, 0f, angle) * direction;
                 }
             }
         }
  
-        transform.position += (Vector3)(direction * moveSpeed * Time.deltaTime);
+        transform.position += (Vector3)(direction * moveSpeed * EnemyTurn.speed * Time.deltaTime);
     }
 }

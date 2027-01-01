@@ -101,10 +101,12 @@ public class ClipClawImporter : AssetPostprocessor
 
         var masterClips = string.IsNullOrEmpty(sheet.master)
             ? new Dictionary<string, AnimationClip>()
-            : ClipsById(folder + "/" + sheet.master + "_Clips");
+            : ClipsById(MasterClipFolder(folder, sheet.master));
 
         // Each clip remembers its animation id, so renaming an animation keeps the same clip asset.
         var existing = ClipsById(clipFolder).ToDictionary(p => p.Key, p => AssetDatabase.GetAssetPath(p.Value));
+
+        RenameClips(clipFolder, sheet, existing);
 
         foreach (var anim in sheet.animations)
         {
@@ -112,12 +114,6 @@ public class ClipClawImporter : AssetPostprocessor
             AnimationClip clip;
             if (existing.TryGetValue(anim.id, out var path))
             {
-                if (path != target)
-                {
-                    var error = AssetDatabase.RenameAsset(path, anim.name);
-                    if (string.IsNullOrEmpty(error)) path = target;
-                    else Debug.LogWarning("ClipClaw: " + error);
-                }
                 clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
             }
             else
@@ -171,6 +167,47 @@ public class ClipClawImporter : AssetPostprocessor
         }
     }
 
+    // The master can live in a different folder from its variants.
+    static string MasterClipFolder(string folder, string master)
+    {
+        if (!File.Exists(folder + "/" + master + ".sheet.json"))
+        {
+            var found = AssetDatabase.GetAllAssetPaths().Where(p => p.EndsWith("/" + master + ".sheet.json")).ToArray();
+            if (found.Length > 1) Debug.LogWarning("ClipClaw: several exports of " + master + ". Using " + found[0]);
+            if (found.Length > 0) folder = Path.GetDirectoryName(found[0]).Replace('\\', '/');
+        }
+        return folder + "/" + master + "_Clips";
+    }
+
+    // Two passes through temporary names, so animations can swap names.
+    static void RenameClips(string clipFolder, Sheet sheet, Dictionary<string, string> existing)
+    {
+        var waiting = new List<KeyValuePair<Anim, string>>(); // animation, old clip name
+        foreach (var anim in sheet.animations)
+        {
+            if (!existing.TryGetValue(anim.id, out var path) || path == clipFolder + "/" + anim.name + ".anim") continue;
+            var oldName = Path.GetFileNameWithoutExtension(path);
+            var temp = "claw-renaming-" + anim.id;
+            var error = AssetDatabase.RenameAsset(path, temp);
+            if (!string.IsNullOrEmpty(error)) { Debug.LogWarning("ClipClaw: " + error); continue; }
+            existing[anim.id] = clipFolder + "/" + temp + ".anim";
+            waiting.Add(new KeyValuePair<Anim, string>(anim, oldName));
+        }
+        foreach (var pair in waiting)
+        {
+            var anim = pair.Key;
+            var error = AssetDatabase.RenameAsset(existing[anim.id], anim.name);
+            var name = anim.name;
+            if (!string.IsNullOrEmpty(error))
+            {
+                Debug.LogWarning("ClipClaw: " + error);
+                name = pair.Value; // keep the old name rather than the temporary one
+                if (!string.IsNullOrEmpty(AssetDatabase.RenameAsset(existing[anim.id], name))) continue;
+            }
+            existing[anim.id] = clipFolder + "/" + name + ".anim";
+        }
+    }
+
     static Dictionary<string, AnimationClip> ClipsById(string clipFolder)
     {
         var result = new Dictionary<string, AnimationClip>();
@@ -187,7 +224,7 @@ public class ClipClawImporter : AssetPostprocessor
     static void BuildOverrides(string folder, Sheet sheet)
     {
         var name = Path.GetFileNameWithoutExtension(sheet.png);
-        var masterClips = ClipsById(folder + "/" + sheet.master + "_Clips");
+        var masterClips = ClipsById(MasterClipFolder(folder, sheet.master));
         var variantClips = ClipsById(folder + "/" + name + "_Clips");
         var path = folder + "/" + name + ".overrideController";
         var controller = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(path);

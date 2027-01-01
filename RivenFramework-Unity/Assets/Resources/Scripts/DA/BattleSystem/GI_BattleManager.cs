@@ -592,6 +592,7 @@ using UnityEngine;
             var zone = presenter?.Zone;
             if (turnPrefab != null && zone != null)
             {
+                EnemyTurn.speed = Mathf.Max(0.1f, battleScript.EnemyTurnSpeed);   // NEW
                 var turn = Instantiate(turnPrefab, zone.transform);
                 turn.Begin(new EnemyTurnContext
                 {
@@ -608,6 +609,7 @@ using UnityEngine;
                     yield return null;
                 }
                 if (!turn.isFinished) turn.Abort();
+                EnemyTurn.speed = 1f;                                             // NEW
 
                 yield return StartCoroutine(turn.PlayOutro());
                 Destroy(turn.gameObject);

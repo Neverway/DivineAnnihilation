@@ -206,6 +206,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
         type: 3}
+      propertyPath: damageAmount
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
+        type: 3}
       propertyPath: managedReferences[-2]
       value: 
       objectReference: {fileID: 0}

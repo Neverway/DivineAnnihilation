@@ -41,12 +41,12 @@ public class ET_PurpleCat_ZigZagPaws  : EnemyTurn
     
         private IEnumerator SpawnProjectiles()
         {
-            var endTime = Time.time + duration;
+            var endTime = Time.time + duration / speed;
  
             while (Time.time < endTime)
             {
                 SpawnProjectile();
-                yield return new WaitForSeconds(spawnInterval);
+                yield return Wait(spawnInterval);
             }
  
             Finish();

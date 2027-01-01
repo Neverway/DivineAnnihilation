@@ -101,10 +101,11 @@ using UnityEngine;
             return true;
         }
         
-        
         protected virtual void DefineSequence(BattleSequence _sequence)
         {
         }
+        
+        public virtual float EnemyTurnSpeed => 1f;
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//

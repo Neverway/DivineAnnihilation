@@ -64,8 +64,8 @@ public class ET_PurpleCat_Fleas : ET_PurpleCat_Base
         private void Update()
         {
             if (pile == null) return;
-            var speed = sinking ? pileSinkSpeed : pileRiseSpeed;
-            pileHeight = Mathf.MoveTowards(pileHeight, targetPileHeight, speed * Time.deltaTime);
+            var rate = sinking ? pileSinkSpeed : pileRiseSpeed * speed;
+            pileHeight = Mathf.MoveTowards(pileHeight, targetPileHeight, rate * Time.deltaTime);
             ApplyPile();
         }
 
@@ -115,7 +115,7 @@ public class ET_PurpleCat_Fleas : ET_PurpleCat_Base
             while (targetPileHeight + furBallsInFlight * heightPerFurBall < threshold)
             {
                 SpawnFurBall(bounds);
-                yield return new WaitForSeconds(furBallInterval);
+                yield return Wait(furBallInterval);
             }
 
             var waited = 0f;
@@ -129,10 +129,10 @@ public class ET_PurpleCat_Fleas : ET_PurpleCat_Base
             for (var i = 0; i < fleaCount; i++)
             {
                 SpawnFlea(bounds);
-                yield return new WaitForSeconds(fleaInterval);
+                yield return Wait(fleaInterval);
             }
 
-            yield return new WaitForSeconds(fleaEndDelay);
+            yield return Wait(fleaEndDelay);
             Finish();
         }
 

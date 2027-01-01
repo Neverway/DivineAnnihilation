@@ -95,7 +95,7 @@ public class ET_PurpleCat_YarnChase : ET_PurpleCat_Base
 
             if (Cat != null) yield return MoveCat(new Vector3(start.x, start.y, Cat.position.z), catArriveDuration);
             catFollowing = true;
-            yield return new WaitForSeconds(startDelay);
+            yield return Wait(startDelay);
 
             for (var dash = 0; dash < dashCount; dash++)
             {
@@ -111,19 +111,19 @@ public class ET_PurpleCat_YarnChase : ET_PurpleCat_Base
                 while (Vector2.Distance(yarn.position, destination) > 0.01f)
                 {
                     var before = yarn.position;
-                    yarn.position = Vector3.MoveTowards(yarn.position, destination, dashSpeed * Time.deltaTime);
+                    yarn.position = Vector3.MoveTowards(yarn.position, destination, dashSpeed * speed * Time.deltaTime);
                     yarn.Rotate(0f, 0f, -(yarn.position.x - before.x) * spinPerUnit);
                     yield return null;
                 }
 
                 edge = nextEdge;
-                yield return new WaitForSeconds(turnPause);
+                yield return Wait(turnPause);
             }
 
             addingPoints = false;
             while (trail.maxLength > 0.01f)
             {
-                trail.maxLength = Mathf.MoveTowards(trail.maxLength, 0f, retractSpeed * Time.deltaTime);
+                trail.maxLength = Mathf.MoveTowards(trail.maxLength, 0f, retractSpeed * speed * Time.deltaTime);
                 yield return null;
             }
 

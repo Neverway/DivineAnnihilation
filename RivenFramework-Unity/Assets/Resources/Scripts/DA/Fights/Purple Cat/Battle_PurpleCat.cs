@@ -6,118 +6,155 @@
 //
 //
 // Description
+//  Four stage fight. A stage is passed once BOTH of its conditions are met, and the fight moves on after that
+//  round's enemy turn starts. Stage 4 (quantum box) is still to do.
 //
 //====================================================================================================================//
 
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
     public class Battle_PurpleCat : BattleScript
     {
         #region====================================( Variables )======================================================//
         #region----------------( Inspector )--------------------------------------------------------------------------//
-        [SerializeField] private DA_BattleAct pleadAct;
-        [SerializeField] private EnemyTurn[] turns;
-        [SerializeField] private int hitsToOpenUp = 2;
-        [SerializeField] private int pleasToEnd = 2;
+        [Header("Stage 1")]
+        [Tooltip("Shoo, Pspsps, Hiss, and Bark")]
+        [SerializeField] private DA_BattleAct[] stage1Acts;
+        [SerializeField] private EnemyTurn[] stage1Turns;
+        [SerializeField] private int stage1Hits = 4;
+        [SerializeField] private int stage1Casters = 4;
+
+        [Header("Stage 2")]
+        [SerializeField] private DA_BattleAct sleepAct;
+        [SerializeField] private DA_BattleAct lullabyAct;
+        [SerializeField] private EnemyTurn[] stage2Turns;
+        [SerializeField] private int stage2Hits = 4;
+        [SerializeField] private int lullabySingers = 2;
+        [SerializeField, Range(0.1f, 1f)] private float drowsySpeed = 0.5f;
+
+        [Header("Stage 3")]
+        [SerializeField] private DA_BattleAct focusAct;
+        [SerializeField] private EnemyTurn[] stage3Turns;
+        [SerializeField] private int stage3Hits = 2;
+        [SerializeField] private int stage3Casters = 2;
+
+        [Header("Stage 4")]
+        [SerializeField] private EnemyTurn[] stage4Turns;
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
         #endregion
 
         #region----------------( External )---------------------------------------------------------------------------//
+        public override float EnemyTurnSpeed => drowsy ? drowsySpeed : 1f;
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
-        private bool WantsToTalk => state.Get("hits") >= hitsToOpenUp;
+        private const int PhaseIn = 0, Fleas = 1, Blurry = 2, Quantum = 3;
+
+        private bool sleepCast;
+        private readonly HashSet<PartyMember> singers = new();
+        private bool drowsy;
         #endregion
         #endregion
 
         #region====================================( Functions )======================================================//
         #region----------------( Inherited )--------------------------------------------------------------------------//
-        
         public override string GetFlavourText()
         {
-            if (round == 1) return "Purple Cat approaches!";
-            if (WantsToTalk && state.Get("mercy") == 0) return "Purple Cat looks like they want to say something...";
-            return progressedLastRound ? "Purple Cat shifts uncomfortably." : "Purple Cat glares at you.";
+            switch (stage)
+            {
+                case PhaseIn: return "Purple Cat phases in blocking your path!";
+                case Fleas: return "Looks like they're getting irritated! Wait, never mind it's just fleas...";
+                case Blurry: return "You've really rubbed them the wrong way now! They seem to be... getting blurry?";
+                default: return "Uh Oh! The cat's <s>out of the bag</s> in the box!";
+            }
         }
 
         public override IEnumerator OnActionPerformed(BattleActionSelection _selection, MicroGameResult _result)
         {
-            // Fight Route
             if (_selection.type == BattleActionType.Attack && _result.grade != MicroGameGrade.Miss)
+                state.Add(HitsKey(stage));
+
+            if (_selection.type == BattleActionType.Action && _selection.act != null)
             {
-                if (state.Add("hits") == hitsToOpenUp) MarkProgress();
+                var act = _selection.act;
+                var member = _selection.member;
+
+                if (stage == PhaseIn && IsStage1Act(act)) RecordCaster(member);
+                else if (stage == Fleas && act == sleepAct) sleepCast = true;
+                else if (stage == Fleas && act == lullabyAct) singers.Add(member);
+                else if (stage == Blurry && act == focusAct) RecordCaster(member);
             }
 
-            // Talk Route
-            if (_selection.type == BattleActionType.Action && _selection.act == pleadAct)
-            {
-                var member = _selection.member;
-                if (WantsToTalk)
-                {
-                    state.Add("mercy");
-                    MarkProgress();
-                    yield return ShowLine(member, "*Please, I don't want to fight you!");
-                    yield return ShowLine(Enemy(), "*...");
-                }
-                else
-                {
-                    state.Set("pleadRefused", 1);
-                    yield return ShowLine(Enemy(), "*You had your chance to end this peacefully.");
-                }
-            }
+            yield break;
         }
 
         public override EnemyTurn ChooseEnemyTurn()
         {
-            if (turns == null || turns.Length == 0) return null;
-            return turns[Mathf.Min(stage, turns.Length - 1)];
+            var turn = PickRandom(TurnsFor(stage));
+
+            drowsy = sleepCast;
+            if (sleepCast && singers.Count >= lullabySingers) state.Set("catAsleep", 1);
+            sleepCast = false;
+            singers.Clear();
+
+            if (StagePassed()) MarkProgress();
+            return turn;
         }
 
-        public override BattleOutcome CheckOutcome()
-        {
-            return state.Get("mercy") >= pleasToEnd ? BattleOutcome.Resolved : BattleOutcome.None;
-        }
-        
         protected override bool IsActAllowed(DA_BattleAct _act, PartyMember _member)
         {
-            if (_act == pleadAct) return !state.Has("pleadRefused") || WantsToTalk;
+            if (IsStage1Act(_act)) return stage == PhaseIn;
+            if (_act == sleepAct || _act == lullabyAct) return stage == Fleas;
+            if (_act == focusAct) return stage == Blurry;
             return true;
         }
 
-        public override string GetActName(DA_BattleAct _act, PartyMember _member)
-        {
-            if (_act == pleadAct && state.Has("pleadRefused")) return "Plead again";
-            return base.GetActName(_act, _member);
-        }
-        
         protected override void DefineSequence(BattleSequence _sequence)
         {
-            // Fight route
-            _sequence.Node("hits", "Land hits")
-                .InLane("Fight")
+            _sequence.Node("hits1", "Stage 1 hits")
+                .InLane("Attack")
                 .Via("Attack (not a miss)")
-                .Counts("hits", hitsToOpenUp)
-                .Note("Landing enough hits makes Purple Cat willing to talk");
-            _sequence.Ending("won", "Purple Cat defeated", BattleOutcome.Won)
-                .InLane("Fight");
+                .Counts(HitsKey(PhaseIn), stage1Hits);
+            _sequence.Node("acts1", "Everyone reacts to the cat")
+                .InLane("Act")
+                .Via("Shoo / Pspsps / Hiss / Bark")
+                .Counts(CastersKey(PhaseIn), stage1Casters);
 
-            // Talk route
-            _sequence.Node("refused", "Plead too early")
-                .InLane("Talk")
-                .Via(pleadAct)
-                .Flag("pleadRefused")
-                .Note("Plead disappears until they're ready to listen, then comes back as Plead again");
-            _sequence.Node("plead", "Plead")
-                .InLane("Talk")
-                .Needs("hits")
-                .Via(pleadAct)
-                .Counts("mercy", pleasToEnd);
-            _sequence.Ending("resolved", "Peaceful ending", BattleOutcome.Resolved)
-                .InLane("Talk")
-                .Needs("plead");
+            _sequence.Node("hits2", "Stage 2 hits")
+                .InLane("Attack")
+                .Needs("hits1", "acts1")
+                .Via("Attack (not a miss)")
+                .Counts(HitsKey(Fleas), stage2Hits);
+            _sequence.Node("sleep2", "Put the cat to sleep")
+                .InLane("Act")
+                .Needs("hits1", "acts1")
+                .Via("Sleep Spell + Lullaby x2")
+                .Flag("catAsleep")
+                .Note("All three casts have to happen in the same turn");
+
+            _sequence.Node("hits3", "Stage 3 hits")
+                .InLane("Attack")
+                .Needs("hits2", "sleep2")
+                .Via("Attack (not a miss)")
+                .Counts(HitsKey(Blurry), stage3Hits);
+            _sequence.Node("focus3", "Focus on the cat")
+                .InLane("Act")
+                .Needs("hits2", "sleep2")
+                .Via(focusAct)
+                .Counts(CastersKey(Blurry), stage3Casters);
+
+            // TODO: Quantum box stage
+            _sequence.Node("quantum", "Quantum box")
+                .InLane("Act")
+                .Needs("hits3", "focus3")
+                .Note("Not built yet");
+
+            _sequence.Ending("won", "Purple Cat defeated", BattleOutcome.Won)
+                .InLane("Attack");
         }
         #endregion
 
@@ -125,6 +162,46 @@ using UnityEngine;
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
+        private static string HitsKey(int _stage) => "hits" + (_stage + 1);
+        private static string CastersKey(int _stage) => "casters" + (_stage + 1);
+
+        private bool IsStage1Act(DA_BattleAct _act) => System.Array.IndexOf(stage1Acts, _act) >= 0;
+
+        private void RecordCaster(PartyMember _member)
+        {
+            var key = CastersKey(stage) + ":" + _member.DisplayName;
+            if (state.Has(key)) return;
+            state.Set(key, 1);
+            state.Add(CastersKey(stage));
+        }
+
+        private bool StagePassed()
+        {
+            switch (stage)
+            {
+                case PhaseIn: return state.Get(HitsKey(stage)) >= stage1Hits && state.Get(CastersKey(stage)) >= stage1Casters;
+                case Fleas: return state.Get(HitsKey(stage)) >= stage2Hits && state.Has("catAsleep");
+                case Blurry: return state.Get(HitsKey(stage)) >= stage3Hits && state.Get(CastersKey(stage)) >= stage3Casters;
+                default: return false;
+            }
+        }
+
+        private EnemyTurn[] TurnsFor(int _stage)
+        {
+            switch (_stage)
+            {
+                case PhaseIn: return stage1Turns;
+                case Fleas: return stage2Turns;
+                case Blurry: return stage3Turns;
+                default: return stage4Turns;
+            }
+        }
+
+        private static EnemyTurn PickRandom(EnemyTurn[] _turns)
+        {
+            if (_turns == null || _turns.Length == 0) return null;
+            return _turns[Random.Range(0, _turns.Length)];
+        }
         #endregion
         #endregion
     }

@@ -44,9 +44,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 299e60e1416448cba73489b4f0b70eea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  battleActs: []
-  pleadAct: {fileID: 11400000, guid: 09a169dfd6bda9020848daf36fdb8726, type: 2}
-  turns:
+  battleActs:
+  - {fileID: 11400000, guid: 77e3d480e11be92e3b0f955d14312eec, type: 2}
+  - {fileID: 11400000, guid: 4f54aa90643e6127693f0b05bb6658a7, type: 2}
+  - {fileID: 11400000, guid: ea779f76620e93cbf9289cd7af9bc3e0, type: 2}
+  - {fileID: 11400000, guid: 080cb42b943bb3e328b2b8da57e12d3f, type: 2}
+  - {fileID: 11400000, guid: c6da8cc5e5704d2fba71673d166e5612, type: 2}
+  - {fileID: 11400000, guid: c94514279a4f79d47992dd365511cf6f, type: 2}
+  - {fileID: 11400000, guid: c87fe0cec725ae0bf875f42bf7f1472a, type: 2}
+  stage1Acts:
+  - {fileID: 11400000, guid: c94514279a4f79d47992dd365511cf6f, type: 2}
+  - {fileID: 11400000, guid: c6da8cc5e5704d2fba71673d166e5612, type: 2}
+  - {fileID: 11400000, guid: ea779f76620e93cbf9289cd7af9bc3e0, type: 2}
+  - {fileID: 11400000, guid: 77e3d480e11be92e3b0f955d14312eec, type: 2}
+  stage1Turns:
+  - {fileID: -739484082974365931, guid: 017ea052d139b95ceb57276596406826, type: 3}
+  - {fileID: -4937070839676258694, guid: 558de5efff001f2b98d1939aa4556a83, type: 3}
+  stage1Hits: 4
+  stage1Casters: 4
+  sleepAct: {fileID: 11400000, guid: c87fe0cec725ae0bf875f42bf7f1472a, type: 2}
+  lullabyAct: {fileID: 11400000, guid: 080cb42b943bb3e328b2b8da57e12d3f, type: 2}
+  stage2Turns:
+  - {fileID: 3316241902438347280, guid: 329d446b5517fb04a94915da4c0d60f0, type: 3}
+  - {fileID: -87047211798791797, guid: 360d3d0d97d636407b5084626a3e6d12, type: 3}
+  stage2Hits: 4
+  lullabySingers: 2
+  drowsySpeed: 0.5
+  focusAct: {fileID: 11400000, guid: 4f54aa90643e6127693f0b05bb6658a7, type: 2}
+  stage3Turns:
   - {fileID: -4259934294744146454, guid: 817f2236b4646c57788829d2cb57a03d, type: 3}
-  hitsToOpenUp: 2
-  pleasToEnd: 2
+  - {fileID: -87047211798791797, guid: 360d3d0d97d636407b5084626a3e6d12, type: 3}
+  - {fileID: -4937070839676258694, guid: 558de5efff001f2b98d1939aa4556a83, type: 3}
+  stage3Hits: 2
+  stage3Casters: 2
+  stage4Turns: []

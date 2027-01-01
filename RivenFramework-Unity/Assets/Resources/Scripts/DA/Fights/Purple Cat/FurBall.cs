@@ -37,11 +37,12 @@ public class FurBall : MonoBehaviour
 
         private void Update()
         {
-            velocity.y = Mathf.Max(velocity.y - gravity * Time.deltaTime, -maxFallSpeed);
+            var deltaTime = Time.deltaTime * EnemyTurn.speed;
+            velocity.y = Mathf.Max(velocity.y - gravity * deltaTime, -maxFallSpeed);
 
             var position = transform.position;
-            position.x += velocity.x * Time.deltaTime;
-            position.y += velocity.y * Time.deltaTime;
+            position.x += velocity.x * deltaTime;
+            position.y += velocity.y * deltaTime;
 
             if (position.x < area.min.x || position.x > area.max.x)
             {
@@ -51,7 +52,7 @@ public class FurBall : MonoBehaviour
             }
 
             transform.position = position;
-            transform.Rotate(0f, 0f, spinSpeed * Time.deltaTime);
+            transform.Rotate(0f, 0f, spinSpeed * deltaTime);
 
             if (floorY != null && position.y <= floorY())
             {

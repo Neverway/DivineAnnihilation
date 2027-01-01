@@ -27,6 +27,7 @@ using UnityEngine;
         #region----------------( External )---------------------------------------------------------------------------//
         public EnemyTurnContext context { get; private set; }
         public bool isFinished { get; private set; }
+        public static float speed { get; set; } = 1f;
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
@@ -93,6 +94,7 @@ using UnityEngine;
         #endregion
 
         #region----------------( Internal )---------------------------------------------------------------------------//
+        protected static WaitForSeconds Wait(float _seconds) => new(_seconds / speed);
         protected GameObject Spawn(GameObject _prefab, Vector3 _position, Quaternion _rotation)
         {
             var instance = Instantiate(_prefab, _position, _rotation);

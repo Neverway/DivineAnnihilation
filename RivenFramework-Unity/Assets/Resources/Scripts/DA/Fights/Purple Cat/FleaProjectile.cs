@@ -26,8 +26,9 @@ public class FleaProjectile : MonoBehaviour
 
     private void Update()
     {
-        velocity.y -= gravity * Time.deltaTime;
-        transform.position += (Vector3)(velocity * Time.deltaTime);
+        var deltaTime = Time.deltaTime * EnemyTurn.speed;
+        velocity.y -= gravity * deltaTime;
+        transform.position += (Vector3)(velocity * deltaTime);
 
         if (transform.position.y < killY) Destroy(gameObject);
     }

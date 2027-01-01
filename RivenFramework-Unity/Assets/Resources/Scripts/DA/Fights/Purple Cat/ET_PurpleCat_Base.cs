@@ -64,7 +64,7 @@ public abstract class ET_PurpleCat_Base : EnemyTurn
         {
             var cat = Cat;
             if (cat == null) yield break;
-            yield return cat.DOMove(_to, _duration).SetEase(Ease.InOutCubic).SetLink(cat.gameObject).WaitForCompletion();
+            yield return cat.DOMove(_to, _duration / speed).SetEase(Ease.InOutCubic).SetLink(cat.gameObject).WaitForCompletion();        
         }
 
         protected void SetCatBool(string _name, bool _value)

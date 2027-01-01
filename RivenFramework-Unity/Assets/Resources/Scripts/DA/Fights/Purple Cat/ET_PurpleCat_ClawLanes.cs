@@ -50,7 +50,7 @@ public class ET_PurpleCat_ClawLanes : EnemyTurn
                 yield break;
             }
 
-            yield return new WaitForSeconds(startDelay);
+            yield return Wait(startDelay);
 
             var bounds = context.zone.GetBounds();
             var z = context.target != null ? context.target.transform.position.z : 0f;
@@ -71,10 +71,10 @@ public class ET_PurpleCat_ClawLanes : EnemyTurn
                     paws.Add(paw);
                 }
 
-                yield return new WaitForSeconds(telegraphTime);
+                yield return Wait(telegraphTime);
 
                 foreach (var paw in paws) if (paw != null) paw.Extend();
-                yield return new WaitForSeconds(clawsHoldTime);
+                yield return Wait(clawsHoldTime);
 
                 foreach (var paw in paws)
                 {
@@ -82,10 +82,10 @@ public class ET_PurpleCat_ClawLanes : EnemyTurn
                     paw.Swipe(new Vector3(paw.transform.position.x, bounds.min.y - swipeOvershoot, z), swipeDuration);
                 }
 
-                yield return new WaitForSeconds(swipeDuration + volleyInterval);
+                yield return Wait(swipeDuration + volleyInterval);
             }
 
-            yield return new WaitForSeconds(endDelay);
+            yield return Wait(endDelay);
             Finish();
         }
 

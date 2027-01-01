@@ -30,13 +30,13 @@ public class ClawPaw : MonoBehaviour
     {
         var scale = transform.localScale;
         transform.localScale = Vector3.zero;
-        transform.DOScale(scale, _duration).SetEase(Ease.OutBack).SetLink(gameObject);
+        transform.DOScale(scale, _duration / EnemyTurn.speed).SetEase(Ease.OutBack).SetLink(gameObject);
     }
 
     public void Shake(float _duration)
     {
         if (!spriteRenderer) return;
-        spriteRenderer.transform.DOShakePosition(_duration, new Vector3(shakeStrength, 0f, 0f), 30, 90f, false, true).SetLink(gameObject);
+        spriteRenderer.transform.DOShakePosition(_duration / EnemyTurn.speed, new Vector3(shakeStrength, 0f, 0f), 30, 90f, false, true).SetLink(gameObject);
     }
 
     public void Extend()
@@ -47,6 +47,6 @@ public class ClawPaw : MonoBehaviour
 
     public void Swipe(Vector3 _to, float _duration)
     {
-        transform.DOMove(_to, _duration).SetEase(Ease.InQuad).SetLink(gameObject).OnComplete(() => Destroy(gameObject));
+        transform.DOMove(_to, _duration / EnemyTurn.speed).SetEase(Ease.InQuad).SetLink(gameObject).OnComplete(() => Destroy(gameObject));
     }
 }

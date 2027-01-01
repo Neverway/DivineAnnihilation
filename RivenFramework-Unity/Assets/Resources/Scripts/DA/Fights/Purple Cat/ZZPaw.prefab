@@ -201,8 +201,34 @@ PrefabInstance:
     - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
         type: 3}
       propertyPath: damageAmount
-      value: 15
+      value: 32
       objectReference: {fileID: 0}
+    - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
+        type: 3}
+      propertyPath: managedReferences[-2]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
+        type: 3}
+      propertyPath: affectedActors.filters.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
+        type: 3}
+      propertyPath: affectedActors.filters.Array.data[0]
+      value: 8351537002397040643
+      objectReference: {fileID: 0}
+    - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
+        type: 3}
+      propertyPath: managedReferences[8351537002397040643]
+      value: RivenFramework RivenFramework.ActorFilter_IsOnTeam
+      objectReference: {fileID: 0}
+    - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
+        type: 3}
+      propertyPath: managedReferences[8351537002397040643].team
+      value: 
+      objectReference: {fileID: 11400000, guid: 06e6148c2f6d1af49a833157105c8665,
+        type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

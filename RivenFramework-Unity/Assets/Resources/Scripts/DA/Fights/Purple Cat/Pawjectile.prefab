@@ -102,7 +102,6 @@ MonoBehaviour:
   speed: 1
   homingStrength: 32
   lifetime: 2
-  pain: {fileID: 3464819154516616016}
 --- !u!114 &6204624250179020807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204,36 +203,40 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
         type: 3}
+      propertyPath: damageAmount
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
+        type: 3}
       propertyPath: managedReferences[-2]
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
         type: 3}
       propertyPath: affectedActors.filters.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
         type: 3}
       propertyPath: affectedActors.filters.Array.data[0]
-      value: -2
+      value: 8351537002397040642
       objectReference: {fileID: 0}
+    - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
+        type: 3}
+      propertyPath: managedReferences[8351537002397040642]
+      value: RivenFramework RivenFramework.ActorFilter_IsOnTeam
+      objectReference: {fileID: 0}
+    - target: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
+        type: 3}
+      propertyPath: managedReferences[8351537002397040642].team
+      value: 
+      objectReference: {fileID: 11400000, guid: 06e6148c2f6d1af49a833157105c8665,
+        type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c7bccf164f6c03aa18d24b91a5d3de21, type: 3}
---- !u!114 &3464819154516616016 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4686513910315184562, guid: c7bccf164f6c03aa18d24b91a5d3de21,
-    type: 3}
-  m_PrefabInstance: {fileID: 8150483141160456930}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c312231c694249a789afee3823866488, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &7762446512928464899 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1920198936023266017, guid: c7bccf164f6c03aa18d24b91a5d3de21,
