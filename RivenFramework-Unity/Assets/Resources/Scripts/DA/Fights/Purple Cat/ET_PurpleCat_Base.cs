@@ -47,6 +47,11 @@ public abstract class ET_PurpleCat_Base : EnemyTurn
             }
             OnTurnBegin();
         }
+        
+        protected override void OnFinished()
+        {
+            StopAllCoroutines();
+        }
 
         protected abstract void OnTurnBegin();
 

@@ -383,6 +383,7 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
     private void BindAttacker(Pawn _pawn)
     {
         var anim = AnimatorOf(_pawn);
+        if (hitNumbers && attackerPawn != null && attackerPawn != _pawn) hitNumbers.ClearAnchor(attackerPawn);
         attackerPawn = _pawn;
         attackerSource = anim.Sprite;
         anim.SetFacingDirection(attackerFacing);
@@ -484,6 +485,7 @@ public class LB_Battle : MonoBehaviour, IBattlePresenter
     
     public IEnumerator EnterZone(Pawn _pawn)
     {
+        if (hitNumbers) hitNumbers.ClearAllAnchors();
         if (zone == null || _pawn == null) yield break;
         
         foreach (var member in spawnedParty) SetHittable(member, false);

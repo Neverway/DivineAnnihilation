@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d968bd49bd5a498d8ac81e3b4becbff6, type: 3}
   m_Name: Act_SleepSpell
   m_EditorClassIdentifier: 
-  id: 
-  displayName: 
-  description: 
-  onlyFor: []
+  id: Act_SleepSpell
+  displayName: Sleep Spell
+  description: '{character} casts Sleep Spell! {target} is now tired!'
+  onlyFor:
+  - {fileID: 7924498750467711394, guid: 2f8953fb1b01a6e6196d4ebbddc5318a, type: 3}
   requiresTarget: 1
   defaultTarget: 2
-  spCost: 0
+  spCost: 100
   usePerspectiveView: 0
   microGamePrefab: {fileID: 0}

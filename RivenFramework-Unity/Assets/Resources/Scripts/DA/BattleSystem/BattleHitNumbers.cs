@@ -107,6 +107,8 @@ using UnityEngine;
 
         public void ClearAnchor(Pawn _pawn) => anchors.Remove(_pawn);
         
+        public void ClearAllAnchors() => anchors.Clear();
+        
         public void ShowGrade(Pawn _pawn, MicroGameGrade _grade)
         {
             if (_pawn == null) return;

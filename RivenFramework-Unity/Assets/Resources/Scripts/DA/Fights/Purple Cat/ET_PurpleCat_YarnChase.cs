@@ -46,6 +46,12 @@ public class ET_PurpleCat_YarnChase : ET_PurpleCat_Base
         {
             StartCoroutine(Run());
         }
+        
+        protected override void OnFinished()
+        {
+            catFollowing = false;
+            base.OnFinished();
+        }
 
         private void Update()
         {

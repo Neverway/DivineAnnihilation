@@ -92,6 +92,11 @@ using UnityEngine;
         {
             yield break;
         }
+        
+        public virtual IEnumerator AfterEnemyTurn()
+        {
+            yield break;
+        }
 
         /// <summary>
         /// This is used to disable a character's acts that don't make sense for this fight
@@ -225,6 +230,8 @@ using UnityEngine;
 
             yield return null;
             while (textbox.HasActiveTextEvent) yield return null;
+            
+            yield return null;
         }
 
         protected IEnumerator ShowLine(string _speaker, string _text)

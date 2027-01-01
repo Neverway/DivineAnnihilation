@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d968bd49bd5a498d8ac81e3b4becbff6, type: 3}
   m_Name: Act_ShooCat
   m_EditorClassIdentifier: 
-  id: 
-  displayName: 
-  description: 
-  onlyFor: []
+  id: Act_ShooCat
+  displayName: Shoo cat
+  description: '{character} attempts to shoo the cat!'
+  onlyFor:
+  - {fileID: 3347336451837875586, guid: 24ef9a120afcfd89d87e25788db60fb9, type: 3}
   requiresTarget: 0
-  defaultTarget: 2
+  defaultTarget: 0
   spCost: 0
   usePerspectiveView: 0
   microGamePrefab: {fileID: 0}

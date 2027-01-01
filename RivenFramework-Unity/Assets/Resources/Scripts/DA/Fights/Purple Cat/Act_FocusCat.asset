@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d968bd49bd5a498d8ac81e3b4becbff6, type: 3}
   m_Name: Act_FocusCat
   m_EditorClassIdentifier: 
-  id: 
+  id: Act_FocusCat
   displayName: Focus Cat
-  description: 
+  description: '{character} attempts to bring the cat into focus!'
   onlyFor:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 3347336451837875586, guid: 24ef9a120afcfd89d87e25788db60fb9, type: 3}
+  - {fileID: 7924498750467711394, guid: 2f8953fb1b01a6e6196d4ebbddc5318a, type: 3}
   requiresTarget: 0
-  defaultTarget: 2
-  spCost: 0
+  defaultTarget: 0
+  spCost: 50
   usePerspectiveView: 0
   microGamePrefab: {fileID: 0}

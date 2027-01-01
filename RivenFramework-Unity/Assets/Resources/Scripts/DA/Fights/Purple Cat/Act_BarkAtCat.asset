@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d968bd49bd5a498d8ac81e3b4becbff6, type: 3}
   m_Name: Act_BarkAtCat
   m_EditorClassIdentifier: 
-  id: 
+  id: Act_BarkAtCat
   displayName: Bark at cat
-  description: 
+  description: '{character} attempts to bark at the cat!'
   onlyFor:
-  - {fileID: 0}
+  - {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf, type: 3}
   requiresTarget: 0
-  defaultTarget: 2
+  defaultTarget: 0
   spCost: 0
   usePerspectiveView: 0
   microGamePrefab: {fileID: 0}

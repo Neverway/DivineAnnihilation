@@ -410,6 +410,8 @@ using UnityEngine;
                 yield return StartCoroutine(FinishBattle(afterTurn));
                 yield break;
             }
+            
+            if (battleScript != null) yield return StartCoroutine(battleScript.AfterEnemyTurn());
 
             if (battleScript != null) battleScript.EndRound();
 

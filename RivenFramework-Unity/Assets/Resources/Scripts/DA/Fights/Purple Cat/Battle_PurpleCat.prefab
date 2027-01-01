@@ -52,6 +52,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c6da8cc5e5704d2fba71673d166e5612, type: 2}
   - {fileID: 11400000, guid: c94514279a4f79d47992dd365511cf6f, type: 2}
   - {fileID: 11400000, guid: c87fe0cec725ae0bf875f42bf7f1472a, type: 2}
+  fox: {fileID: 3347336451837875586, guid: 24ef9a120afcfd89d87e25788db60fb9, type: 3}
+  miyu: {fileID: 7924498750467711394, guid: 2f8953fb1b01a6e6196d4ebbddc5318a, type: 3}
+  casey: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3, type: 3}
+  sam: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf, type: 3}
   stage1Acts:
   - {fileID: 11400000, guid: c94514279a4f79d47992dd365511cf6f, type: 2}
   - {fileID: 11400000, guid: c6da8cc5e5704d2fba71673d166e5612, type: 2}
@@ -66,7 +70,6 @@ MonoBehaviour:
   lullabyAct: {fileID: 11400000, guid: 080cb42b943bb3e328b2b8da57e12d3f, type: 2}
   stage2Turns:
   - {fileID: 3316241902438347280, guid: 329d446b5517fb04a94915da4c0d60f0, type: 3}
-  - {fileID: -87047211798791797, guid: 360d3d0d97d636407b5084626a3e6d12, type: 3}
   stage2Hits: 4
   lullabySingers: 2
   drowsySpeed: 0.5
@@ -75,6 +78,7 @@ MonoBehaviour:
   - {fileID: -4259934294744146454, guid: 817f2236b4646c57788829d2cb57a03d, type: 3}
   - {fileID: -87047211798791797, guid: 360d3d0d97d636407b5084626a3e6d12, type: 3}
   - {fileID: -4937070839676258694, guid: 558de5efff001f2b98d1939aa4556a83, type: 3}
-  stage3Hits: 2
-  stage3Casters: 2
+  stage3Hits: 5
+  stage3Focuses: 2
   stage4Turns: []
+  hintEveryRounds: 2
