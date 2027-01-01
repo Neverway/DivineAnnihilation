@@ -30,8 +30,12 @@ using UnityEngine;
         public TargetDefault defaultTarget = TargetDefault.Enemies;
         [Tooltip("The amount of spirit power required to perform this action")]
         public float spCost;
+        [Tooltip("What sort of thing this act is. Drives how the party reacts when it's aimed at a friend. Unset counts as Utility")]
+        public ActKind kind;
         [Tooltip("Moves the battle view over to the perspective view when performing the action")]
         public bool usePerspectiveView;
+        [Tooltip("If enabled this act executes on targets even if they are dead")]
+        public bool canUseOnDowned;
         [Tooltip("Optional micro game for this act")]
         public MicroGame microGamePrefab;
         #endregion

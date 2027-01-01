@@ -391,7 +391,11 @@ using UnityEngine;
             if (battleScript != null)
             {
                 foreach (var step in performed)
+                {
                     yield return StartCoroutine(battleScript.OnActionPerformed(step.selection, step.result));
+                    yield return StartCoroutine(battleScript.RunConduct(step.selection, step.result));
+                }
+                yield return StartCoroutine(battleScript.AfterActions());
             }
 
             var outcome = EvaluateOutcome();
@@ -556,7 +560,8 @@ using UnityEngine;
         {
             if (_selection.target == null) return _selection.type == BattleActionType.Action && _selection.act != null && !_selection.act.requiresTarget;
             if (!_selection.target.isDead) return true;
-            return _selection.type == BattleActionType.Item && _selection.item != null && _selection.item.CanUseOnDowned;
+            if (_selection.type == BattleActionType.Item && _selection.item != null && _selection.item.CanUseOnDowned) return true;
+            return _selection.type == BattleActionType.Action && _selection.act != null && _selection.act.canUseOnDowned;
         }
         
         private bool CanPerform(BattleActionSelection _selection, Pawn _actor)
@@ -664,6 +669,9 @@ using UnityEngine;
 
         private IEnumerator FinishBattle(BattleOutcome _outcome)
         {
+            var conduct = GameInstance.Get<GI_ConductManager>();
+            if (conduct != null) conduct.RecoverAfterBattle();
+            
             if (battleScript != null)
             {
                 battleScript.SetOutcome(_outcome);

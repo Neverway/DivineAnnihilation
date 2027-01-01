@@ -66,15 +66,6 @@ public class Battle_PurpleCat : BattleScript
 
         private int introducedStage = -1;
         private int roundsInStage;
-
-        private class Reaction
-        {
-            public DA_BattleAct act;
-            public TDPawn caster;
-            public TDPawn target;
-            public (TDPawn who, string text)[] lines;
-        }
-        private List<Reaction> reactions;
         
         private int lastReactionRound = -1;
         private int lastReactionLine = -1;
@@ -110,26 +101,21 @@ public class Battle_PurpleCat : BattleScript
 
         public override IEnumerator OnActionPerformed(BattleActionSelection _selection, MicroGameResult _result)
         {
+            var aimedAtCat = _selection.target == null || IsEnemy(_selection.target);
+            if (!aimedAtCat) yield break;
+
             if (_selection.type == BattleActionType.Attack && _result.grade != MicroGameGrade.Miss)
                 state.Add(HitsKey(stage));
 
             if (_selection.type != BattleActionType.Action || _selection.act == null) yield break;
-
             var act = _selection.act;
             var member = _selection.member;
             if (!IsCatAct(act)) yield break;
-
-            if (_selection.target != null && !IsEnemy(_selection.target))
-            {
-                yield return OffTarget(_selection);
-                yield break;
-            }
 
             if (stage == PhaseIn && IsStage1Act(act))
             {
                 RecordCaster(member);
                 state.Set("used:" + act.name, 1);
-
                 if (lastReactionRound != round)
                 {
                     lastReactionRound = round;
@@ -153,17 +139,10 @@ public class Battle_PurpleCat : BattleScript
             }
         }
 
+        
         public override EnemyTurn ChooseEnemyTurn()
         {
-            var turn = PickRandom(TurnsFor(stage));
-
-            drowsy = sleepCast;
-            if (sleepCast && singers.Count >= lullabySingers) state.Set("catAsleep", 1);
-            sleepCast = false;
-            singers.Clear();
-
-            if (StagePassed()) MarkProgress();
-            return turn;
+            return PickRandom(TurnsFor(stage));
         }
 
         public override IEnumerator AfterEnemyTurn()
@@ -171,23 +150,10 @@ public class Battle_PurpleCat : BattleScript
             var wasDrowsy = drowsy;
             drowsy = false;
 
-            if (state.Has("catAsleep") && !state.Has("asleepShown"))
-            {
-                state.Set("asleepShown", 1);
-                yield return Narrate("*Purple Cat is beginning to fall asleep!");
-            }
-            else if (wasDrowsy && stage == Fleas)
+            if (wasDrowsy && stage == Fleas)
             {
                 yield return Narrate("*Purple cat shook off their drowsiness!");
-                yield return Say(miyu, "That was close! Sam, Casey, can you guys both try singing?");
-            }
-
-            if (stage != introducedStage)
-            {
-                introducedStage = stage;
-                roundsInStage = 0;
-                yield return StageIntro(stage);
-                yield break;
+                yield return Say(miyu, "That was close! Sam, Casey, can you both try singing?");
             }
 
             roundsInStage++;
@@ -201,6 +167,28 @@ public class Battle_PurpleCat : BattleScript
             if (_act == sleepAct || _act == lullabyAct) return stage == Fleas;
             if (_act == focusAct) return stage == Blurry;
             return true;
+        }
+        
+        public override IEnumerator AfterActions()
+        {
+            var fellAsleep = sleepCast && singers.Count >= lullabySingers;
+            if (fellAsleep)
+            {
+                state.Set("catAsleep", 1);
+                yield return Narrate("*Purple Cat is beginning to fall asleep!");
+            }
+            drowsy = sleepCast && !fellAsleep;
+            sleepCast = false;
+            singers.Clear();
+
+            if (StagePassed()) MarkProgress();
+
+            if (stage != introducedStage)
+            {
+                introducedStage = stage;
+                roundsInStage = 0;
+                yield return StageIntro(stage);
+            }
         }
 
         protected override void DefineSequence(BattleSequence _sequence)
@@ -323,15 +311,6 @@ public class Battle_PurpleCat : BattleScript
                 if (enemies[i] == _pawn) return true;
             return false;
         }
-
-        private TDPawn PrefabOf(Pawn _pawn)
-        {
-            var scenePawn = _pawn as TDPawn;
-            if (scenePawn == null) return null;
-            foreach (var candidate in new[] { fox, miyu, casey, sam })
-                if (candidate != null && candidate.displayName == scenePawn.displayName) return candidate;
-            return null;
-        }
         #endregion
 
         #region----------------( Dialogue )---------------------------------------------------------------------------//
@@ -406,70 +385,6 @@ public class Battle_PurpleCat : BattleScript
                     }
                     break;
             }
-        }
-
-        private IEnumerator OffTarget(BattleActionSelection _selection)
-        {
-            var caster = _selection.member.prefab;
-            var target = PrefabOf(_selection.target);
-
-            var reaction = FindReaction(_selection.act, caster, target);
-            if (reaction != null)
-            {
-                foreach (var line in reaction.lines)
-                    yield return Say(line.who, line.text);
-                yield break;
-            }
-
-            if (target != null && target != caster) yield return Say(target, "Uh... I think that was meant for the cat.");
-            else yield return Say(caster, "...Wait, that was meant for the cat, wasn't it?");
-        }
-
-        private Reaction FindReaction(DA_BattleAct _act, TDPawn _caster, TDPawn _target)
-        {
-            if (reactions == null) BuildReactions();
-
-            Reaction anyCaster = null;
-            foreach (var reaction in reactions)
-            {
-                if (reaction.act != _act || reaction.target != _target) continue;
-                if (reaction.caster == _caster) return reaction;
-                if (reaction.caster == null) anyCaster = reaction;
-            }
-            return anyCaster;
-        }
-
-        private void AddReaction(DA_BattleAct _act, TDPawn _caster, TDPawn _target, params (TDPawn who, string text)[] _lines)
-        {
-            reactions.Add(new Reaction { act = _act, caster = _caster, target = _target, lines = _lines });
-        }
-
-        private void BuildReactions()
-        {
-            reactions = new List<Reaction>();
-
-            // Lullaby sung at the party
-            AddReaction(lullabyAct, casey, fox,
-                (fox, "Uh, I meant for you to sing to the cat."),
-                (casey, "I know. Sounds nice though, right?"));
-
-            AddReaction(lullabyAct, casey, miyu,
-                (miyu, "I think that'd be better used on the cat, but I'm not gonna stop you."));
-
-            AddReaction(lullabyAct, casey, sam,
-                (sam, "Oh! Uh, thanks? Shouldn't that be for the cat?"),
-                (casey, "Can't I sing to my friends too?"));
-
-            AddReaction(lullabyAct, sam, fox,
-                (fox, "Uh, I meant for you to sing to the cat."),
-                (sam, "Oh, uh, right."));
-
-            AddReaction(lullabyAct, sam, miyu,
-                (miyu, "I think that'd be better used on the cat, but I'm not gonna stop you."));
-
-            AddReaction(lullabyAct, sam, casey,
-                (casey, "You sound lovely, but I think you should try that on the purple cat."),
-                (sam, "Right, right, sorry. <i>(Wait, you think I sound lovely?)</i>"));
         }
         #endregion
 

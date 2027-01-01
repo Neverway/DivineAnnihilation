@@ -20,6 +20,8 @@ using UnityEngine;
         #region----------------( Inspector )--------------------------------------------------------------------------//
         [Tooltip("Acts that only exist for this fight")]
         [SerializeField] private List<DA_BattleAct> battleActs = new();
+        [Tooltip("This fight's own reactions")]
+        [SerializeField] private DA_ReactionSet fightReactions;
         #endregion
 
         #region----------------( Reference )--------------------------------------------------------------------------//
@@ -96,6 +98,36 @@ using UnityEngine;
         public virtual IEnumerator AfterEnemyTurn()
         {
             yield break;
+        }
+        
+        /// <summary>Runs once after every action has played out, before the enemy turn. Stage changes belong here</summary>
+        public virtual IEnumerator AfterActions()
+        {
+            yield break;
+        }
+
+        /// <summary>Return true for things that make sense in this fight even though they'd normally upset the party (mind control, etc.)</summary>
+        public virtual bool IsJustified(BattleEvent _event) => false;
+
+        /// <summary>Logs what the player did, then plays the party's reactions to it</summary>
+        public virtual IEnumerator RunConduct(BattleActionSelection _selection, MicroGameResult _result)
+        {
+            var conduct = GameInstance.Get<GI_ConductManager>();
+            if (conduct == null) yield break;
+            var battleEvent = conduct.Build(_selection, _result);
+            if (battleEvent == null) yield break;
+
+            var outcome = conduct.Record(battleEvent, IsJustified(battleEvent));
+            yield return PlayLines(conduct.PickConduct(battleEvent, fightReactions));
+            if (outcome.rewardGiven) yield return PlayLines(conduct.PickReward(battleEvent, fightReactions));
+            foreach (var change in outcome.tierChanges)
+                if (change.to > change.from) yield return PlayLines(conduct.PickTier(change.id, change.to, fightReactions));
+        }
+
+        protected IEnumerator PlayLines(List<ResolvedLine> _lines)
+        {
+            if (_lines == null) yield break;
+            foreach (var line in _lines) yield return ShowLine(line.who, line.text);
         }
 
         /// <summary>

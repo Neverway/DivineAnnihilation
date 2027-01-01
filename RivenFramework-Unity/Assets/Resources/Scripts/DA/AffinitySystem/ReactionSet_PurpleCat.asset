@@ -1,0 +1,210 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 353856d504c518acfa536981256d6fa6, type: 3}
+  m_Name: ReactionSet_PurpleCat
+  m_EditorClassIdentifier: 
+  entries:
+  - note: Casey->Fox Lullaby
+    trigger: 0
+    act: {fileID: 11400000, guid: 080cb42b943bb3e328b2b8da57e12d3f, type: 2}
+    kind: 4
+    scope: 2
+    caster: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3, type: 3}
+    target: {fileID: 3347336451837875586, guid: 24ef9a120afcfd89d87e25788db60fb9,
+      type: 3}
+    minTier: 0
+    minCount: 0
+    minBond: 0
+    variants:
+    - lines:
+      - speaker: 1
+        who: {fileID: 3347336451837875586, guid: 24ef9a120afcfd89d87e25788db60fb9,
+          type: 3}
+        text: Uh, I meant for you to sing to the cat.
+      - speaker: 0
+        who: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3,
+          type: 3}
+        text: I know. Sounds nice though, right?
+  - note: Casey->Miyu Lullaby
+    trigger: 0
+    act: {fileID: 11400000, guid: 080cb42b943bb3e328b2b8da57e12d3f, type: 2}
+    kind: 4
+    scope: 2
+    caster: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3, type: 3}
+    target: {fileID: 7924498750467711394, guid: 2f8953fb1b01a6e6196d4ebbddc5318a,
+      type: 3}
+    minTier: 0
+    minCount: 0
+    minBond: 0
+    variants:
+    - lines:
+      - speaker: 1
+        who: {fileID: 7924498750467711394, guid: 2f8953fb1b01a6e6196d4ebbddc5318a,
+          type: 3}
+        text: I think that'd be better used on the cat, but I'm not gonna stop you.
+  - note: Casey->Sam Lullaby
+    trigger: 0
+    act: {fileID: 11400000, guid: 080cb42b943bb3e328b2b8da57e12d3f, type: 2}
+    kind: 4
+    scope: 2
+    caster: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3, type: 3}
+    target: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf, type: 3}
+    minTier: 0
+    minCount: 0
+    minBond: 0
+    variants:
+    - lines:
+      - speaker: 1
+        who: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf,
+          type: 3}
+        text: Oh! Uh, thanks? Shouldn't that be for the cat?
+      - speaker: 0
+        who: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3,
+          type: 3}
+        text: Can't I sing to my friends too?
+  - note: Casey->Sam X Lullaby
+    trigger: 0
+    act: {fileID: 11400000, guid: 080cb42b943bb3e328b2b8da57e12d3f, type: 2}
+    kind: 4
+    scope: 2
+    caster: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3, type: 3}
+    target: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf, type: 3}
+    minTier: 0
+    minCount: 2
+    minBond: 0
+    variants:
+    - lines:
+      - speaker: 1
+        who: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf,
+          type: 3}
+        text: You sound very nice, but you're making me blush!
+      - speaker: 0
+        who: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3,
+          type: 3}
+        text: I can keep going.
+  - note: Casey->Sam XX Lullaby
+    trigger: 0
+    act: {fileID: 11400000, guid: 080cb42b943bb3e328b2b8da57e12d3f, type: 2}
+    kind: 4
+    scope: 2
+    caster: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3, type: 3}
+    target: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf, type: 3}
+    minTier: 0
+    minCount: 3
+    minBond: 0
+    variants:
+    - lines:
+      - speaker: 3
+        who: {fileID: 0}
+        text: '*Sam hums along with Casey'
+    - lines:
+      - speaker: 3
+        who: {fileID: 0}
+        text: '*Sam listens to Casey sing peacfully'
+  - note: Sam->Fox Lullaby
+    trigger: 0
+    act: {fileID: 11400000, guid: 080cb42b943bb3e328b2b8da57e12d3f, type: 2}
+    kind: 4
+    scope: 2
+    caster: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf, type: 3}
+    target: {fileID: 7924498750467711394, guid: 2f8953fb1b01a6e6196d4ebbddc5318a,
+      type: 3}
+    minTier: 0
+    minCount: 0
+    minBond: 0
+    variants:
+    - lines:
+      - speaker: 1
+        who: {fileID: 3347336451837875586, guid: 24ef9a120afcfd89d87e25788db60fb9,
+          type: 3}
+        text: Uh, I meant for you to sing to the cat.
+      - speaker: 0
+        who: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf,
+          type: 3}
+        text: Oh, uh, right.
+  - note: Sam->Miyu Lullaby
+    trigger: 0
+    act: {fileID: 11400000, guid: 080cb42b943bb3e328b2b8da57e12d3f, type: 2}
+    kind: 4
+    scope: 2
+    caster: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf, type: 3}
+    target: {fileID: 7924498750467711394, guid: 2f8953fb1b01a6e6196d4ebbddc5318a,
+      type: 3}
+    minTier: 0
+    minCount: 0
+    minBond: 0
+    variants:
+    - lines:
+      - speaker: 1
+        who: {fileID: 7924498750467711394, guid: 2f8953fb1b01a6e6196d4ebbddc5318a,
+          type: 3}
+        text: I think that'd be better used on the cat, but I'm not gonna stop you.
+  - note: Sam->Casey Lullaby
+    trigger: 0
+    act: {fileID: 11400000, guid: 080cb42b943bb3e328b2b8da57e12d3f, type: 2}
+    kind: 4
+    scope: 2
+    caster: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf, type: 3}
+    target: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3, type: 3}
+    minTier: 0
+    minCount: 0
+    minBond: 0
+    variants:
+    - lines:
+      - speaker: 1
+        who: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3,
+          type: 3}
+        text: You sound lovely, but I think you should try that on the purple cat.
+      - speaker: 0
+        who: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf,
+          type: 3}
+        text: Right, I know. I just like singing to you is all.
+      - speaker: 0
+        who: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf,
+          type: 3}
+        text: <i>(Wait, you think I sound lovely?)</i>
+  - note: Sam->Casey X Lullaby
+    trigger: 0
+    act: {fileID: 11400000, guid: 080cb42b943bb3e328b2b8da57e12d3f, type: 2}
+    kind: 4
+    scope: 2
+    caster: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf, type: 3}
+    target: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3, type: 3}
+    minTier: 0
+    minCount: 2
+    minBond: 0
+    variants:
+    - lines:
+      - speaker: 1
+        who: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3,
+          type: 3}
+        text: Haha alright silly, If you wanna sing to me so bad. Go right ahead,
+          but I'm going to expect this later when I need a nap!
+  - note: Sam->Casey XX Lullaby
+    trigger: 0
+    act: {fileID: 11400000, guid: 080cb42b943bb3e328b2b8da57e12d3f, type: 2}
+    kind: 4
+    scope: 2
+    caster: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf, type: 3}
+    target: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3, type: 3}
+    minTier: 0
+    minCount: 3
+    minBond: 0
+    variants:
+    - lines:
+      - speaker: 3
+        who: {fileID: 0}
+        text: '*Casey hums along with Sam'
+    - lines:
+      - speaker: 3
+        who: {fileID: 0}
+        text: '*Casey listens to Sam sing peacfully'

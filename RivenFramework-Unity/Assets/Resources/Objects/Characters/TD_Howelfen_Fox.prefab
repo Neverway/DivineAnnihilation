@@ -50,13 +50,13 @@ PrefabInstance:
     - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
         type: 3}
       propertyPath: battleActs.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
         type: 3}
       propertyPath: battleActs.Array.data[0]
       value: 
-      objectReference: {fileID: 11400000, guid: 5042cd211e8d9406683643ac24c0b5c7,
+      objectReference: {fileID: 11400000, guid: 79f2dd24719953c7e83b8f811c17ebb0,
         type: 2}
     - target: {fileID: 1956832168465236650, guid: d20f34b4966d6ef87a7aa0eae242ff9f,
         type: 3}

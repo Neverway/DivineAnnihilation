@@ -27,6 +27,7 @@ GameObject:
   - component: {fileID: 5663611723246624689}
   - component: {fileID: 4316793722065082032}
   - component: {fileID: 6524215442768372709}
+  - component: {fileID: 1832740269539891996}
   m_Layer: 0
   m_Name: GameInstance
   m_TagString: Untagged
@@ -1074,4 +1075,20 @@ MonoBehaviour:
   scorchingEnabled: 1
   hpPerSP: 1
   minHealthAfterScorch: 1
-  scorchColor: {r: 0.72, g: 0.2, b: 1, a: 1}
+  scorchColor: {r: 0.19507883, g: 0, b: 0.24528301, a: 1}
+--- !u!114 &1832740269539891996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4298151654670827244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f6c5287a440187d5a60c629eef0cfd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rules: {fileID: 11400000, guid: e9d2497d38c7a80a29ae2b734d0f1482, type: 2}
+  globalReactions: {fileID: 11400000, guid: 78cfefb364958a9eeb35fec4815c8695, type: 2}
+  ledger:
+    saved: []

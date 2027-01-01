@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfa3847b1065f79e1989fe26ffed89ce, type: 3}
+  m_Name: ConductRules
+  m_EditorClassIdentifier: 
+  rules:
+  - kind: 2
+    scope: 2
+    ignoredWhenJustified: 1
+    targetTrust: -10
+    actorTrust: -3
+    witnessTrust: -2
+    targetBondToActor: -4
+    actorBondToTarget: -1
+  - kind: 3
+    scope: 2
+    ignoredWhenJustified: 0
+    targetTrust: 2
+    actorTrust: 0
+    witnessTrust: 0
+    targetBondToActor: 1
+    actorBondToTarget: 1
+  - kind: 4
+    scope: 2
+    ignoredWhenJustified: 0
+    targetTrust: 2
+    actorTrust: 0
+    witnessTrust: 0
+    targetBondToActor: 3
+    actorBondToTarget: 2
+  - kind: 3
+    scope: 1
+    ignoredWhenJustified: 1
+    targetTrust: 0
+    actorTrust: 0
+    witnessTrust: -1
+    targetBondToActor: 0
+    actorBondToTarget: 0
+  tier1Trust: -10
+  tier2Trust: -30
+  trustMin: -100
+  trustMax: 100
+  bondMin: -100
+  bondMax: 100
+  recoverPerBattle: 3
+  rewardAtCounts: 03000000080000000f000000
+  rewardSP: 5

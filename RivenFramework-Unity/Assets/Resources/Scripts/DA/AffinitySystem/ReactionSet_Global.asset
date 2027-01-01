@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 353856d504c518acfa536981256d6fa6, type: 3}
+  m_Name: ReactionSet_Global
+  m_EditorClassIdentifier: 
+  entries:
+  - note: Casey Harm T1 - Warn
+    trigger: 1
+    act: {fileID: 0}
+    kind: 2
+    scope: 2
+    caster: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3, type: 3}
+    target: {fileID: 0}
+    minTier: 1
+    minCount: 0
+    minBond: 0
+    variants:
+    - lines:
+      - speaker: 0
+        who: {fileID: 0}
+        text: Stop it!
+    - lines:
+      - speaker: 0
+        who: {fileID: 0}
+        text: I said cut it out!
+  - note: Casey Harm T2 - SP Removal
+    trigger: 1
+    act: {fileID: 0}
+    kind: 2
+    scope: 2
+    caster: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3, type: 3}
+    target: {fileID: 0}
+    minTier: 2
+    minCount: 0
+    minBond: 0
+    variants:
+    - lines:
+      - speaker: 0
+        who: {fileID: 0}
+        text: I'm not gonna get burnt if you can't get your shit together.
+      - speaker: 0
+        who: {fileID: 0}
+        text: The hell's wrong with you?! I'm done getting scorched!
+  - note: Sam Harm T1 - Warn
+    trigger: 1
+    act: {fileID: 0}
+    kind: 2
+    scope: 2
+    caster: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf, type: 3}
+    target: {fileID: 0}
+    minTier: 1
+    minCount: 0
+    minBond: 0
+    variants:
+    - lines:
+      - speaker: 0
+        who: {fileID: 0}
+        text: Stop it!
+    - lines:
+      - speaker: 0
+        who: {fileID: 0}
+        text: I said cut it out!
+  - note: Sam Harm T2 - SP Removal
+    trigger: 1
+    act: {fileID: 0}
+    kind: 2
+    scope: 2
+    caster: {fileID: 339792200029403675, guid: a77b9d37af20d0b419f2b2bcaaf96baf, type: 3}
+    target: {fileID: 0}
+    minTier: 1
+    minCount: 0
+    minBond: 0
+    variants:
+    - lines:
+      - speaker: 0
+        who: {fileID: 0}
+        text: I'm not gonna get burnt if you can't get your shit together.
+      - speaker: 0
+        who: {fileID: 0}
+        text: The hell's wrong with you?! I'm done getting scorched!

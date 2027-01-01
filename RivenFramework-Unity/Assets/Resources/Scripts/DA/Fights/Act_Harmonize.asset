@@ -20,5 +20,6 @@ MonoBehaviour:
   requiresTarget: 1
   defaultTarget: 0
   spCost: 15
+  kind: 4
   usePerspectiveView: 0
   microGamePrefab: {fileID: 0}

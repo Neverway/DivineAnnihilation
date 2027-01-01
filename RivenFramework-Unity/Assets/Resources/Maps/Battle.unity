@@ -3398,7 +3398,7 @@ GameObject:
   - component: {fileID: 732258917}
   - component: {fileID: 732258916}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: Leaves
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6408,6 +6408,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1901443181}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1880686370
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1880686372}
+  - component: {fileID: 1880686371}
+  m_Layer: 0
+  m_Name: DebugAffinity
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1880686371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1880686370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7855bec1971063c2081c988d6cc560c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  visible: 0
+--- !u!4 &1880686372
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1880686370}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.6177382, y: 3.7914839, z: 8.521854}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1899628987
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6420,21 +6465,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: GameInstance
-      objectReference: {fileID: 0}
-    - target: {fileID: 6524215442768372709, guid: 49441bef8d2256233a0f4f3fed7dfb2f,
-        type: 3}
-      propertyPath: scorchColor.b
-      value: 0.24528301
-      objectReference: {fileID: 0}
-    - target: {fileID: 6524215442768372709, guid: 49441bef8d2256233a0f4f3fed7dfb2f,
-        type: 3}
-      propertyPath: scorchColor.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6524215442768372709, guid: 49441bef8d2256233a0f4f3fed7dfb2f,
-        type: 3}
-      propertyPath: scorchColor.r
-      value: 0.19507883
       objectReference: {fileID: 0}
     - target: {fileID: 8250020033609799064, guid: 49441bef8d2256233a0f4f3fed7dfb2f,
         type: 3}
@@ -6720,3 +6750,4 @@ SceneRoots:
   - {fileID: 900953162}
   - {fileID: 1639143034}
   - {fileID: 732258917}
+  - {fileID: 1880686372}

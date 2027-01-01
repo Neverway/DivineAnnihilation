@@ -79,13 +79,14 @@ using UnityEngine;
             OnPartyChanged?.Invoke();
         }
         
+        private static bool Shares(PartyMember _member) => _member.currentStats.shareSpiritPowerWithParty && !_member.withholdingSP;
+
         public float GetSharedSP()
         {
             float total = 0;
             foreach (var member in currentParty)
             {
-                if (member.currentStats.shareSpiritPowerWithParty) 
-                    total += member.currentStats.spiritPower;
+                if (Shares(member)) total += member.currentStats.spiritPower;
             }
             return total;
         }
@@ -95,22 +96,21 @@ using UnityEngine;
             float total = 0;
             foreach (var member in currentParty)
             {
-                if (member.currentStats.shareSpiritPowerWithParty) 
-                    total += member.MaxStats.spiritPower;
+                if (Shares(member)) total += member.MaxStats.spiritPower;
             }
             return total;
         }
 
         public bool TrySpendSP(PartyMember _caster, float _cost)
         {
-            if (_caster.currentStats.shareSpiritPowerWithParty)
+            if (Shares(_caster))
             {
                 if (GetSharedSP() < _cost) return false;
                 var remaining = _cost - DrainSP(_caster, _cost); // caster pays first
                 foreach (var member in currentParty)
                 {
                     if (remaining <= 0) break;
-                    if (member == _caster || !member.currentStats.shareSpiritPowerWithParty) continue;
+                    if (member == _caster || !Shares(member)) continue;
                     remaining -= DrainSP(member, remaining);
                 }
             }
@@ -119,7 +119,6 @@ using UnityEngine;
                 if (_caster.currentStats.spiritPower < _cost) return false;
                 _caster.currentStats.spiritPower -= _cost;
             }
-
             NotifyStatsChanged();
             return true;
         }
@@ -165,6 +164,7 @@ using UnityEngine;
 
         [NonSerialized] public TDPawn prefab;
 
+        [NonSerialized] public bool withholdingSP; // Set by GI_ConductManager when trust hits tier 2
         public TDPawnStats MaxStats => prefab.TDDefaultStats;
         public IReadOnlyList<DA_BattleAct> Acts => prefab != null ? prefab.battleActs : System.Array.Empty<DA_BattleAct>();
         public string DisplayName => prefab.displayName;

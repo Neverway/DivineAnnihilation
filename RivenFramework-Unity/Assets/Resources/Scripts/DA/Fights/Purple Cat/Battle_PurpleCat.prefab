@@ -52,6 +52,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c6da8cc5e5704d2fba71673d166e5612, type: 2}
   - {fileID: 11400000, guid: c94514279a4f79d47992dd365511cf6f, type: 2}
   - {fileID: 11400000, guid: c87fe0cec725ae0bf875f42bf7f1472a, type: 2}
+  fightReactions: {fileID: 11400000, guid: df5dbc12c99634f8cad707e7ea129db5, type: 2}
   fox: {fileID: 3347336451837875586, guid: 24ef9a120afcfd89d87e25788db60fb9, type: 3}
   miyu: {fileID: 7924498750467711394, guid: 2f8953fb1b01a6e6196d4ebbddc5318a, type: 3}
   casey: {fileID: 533432008271977689, guid: abc9d00a7d052ba4a916d9553fb9b1a3, type: 3}
